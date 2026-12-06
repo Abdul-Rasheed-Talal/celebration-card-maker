@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Freedom Day greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
-    "x": 15,
-    "y": 15,
-    "width": 70,
-    "height": 60,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Freedom Day greeting card featuring ornate floral frame, design 1"
+  }
 }

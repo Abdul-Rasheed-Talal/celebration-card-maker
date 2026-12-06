@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Christmas greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 8,
-    "y": 8,
-    "width": 84,
-    "height": 54,
+    "x": 12,
+    "y": 5,
+    "width": 76,
+    "height": 75,
     "shape": "diamond"
-  },
-  "alt": "Christmas greeting card featuring celebration portrait, design 5"
+  }
 }

@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Anniversary greeting card featuring classic photo border, design 4",
   "photoWindow": {
     "x": 19,
-    "y": 24,
+    "y": 16,
     "width": 62,
-    "height": 45,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Anniversary greeting card featuring classic photo border, design 4"
+  }
 }

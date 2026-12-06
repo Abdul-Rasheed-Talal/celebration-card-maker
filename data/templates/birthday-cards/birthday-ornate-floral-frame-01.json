@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Birthday greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
     "x": 19,
-    "y": 13,
+    "y": 12,
     "width": 62,
-    "height": 74,
+    "height": 58,
     "shape": "arch"
-  },
-  "alt": "Birthday greeting card featuring ornate floral frame, design 1"
+  }
 }

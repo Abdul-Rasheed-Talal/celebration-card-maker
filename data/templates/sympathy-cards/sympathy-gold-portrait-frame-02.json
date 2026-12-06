@@ -56,13 +56,13 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Sympathy greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 22,
-    "y": 27,
-    "width": 56,
-    "height": 49,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Sympathy greeting card featuring golden portrait frame, design 2"
+    "x": 20,
+    "y": 20,
+    "width": 60,
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

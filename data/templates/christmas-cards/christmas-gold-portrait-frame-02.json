@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Christmas greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 19,
-    "y": 20,
+    "y": 16,
     "width": 62,
-    "height": 50,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Christmas greeting card featuring golden portrait frame, design 2"
+  }
 }

@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "New Year greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 9,
-    "y": 11,
-    "width": 82,
-    "height": 58,
-    "shape": "diamond"
-  },
-  "alt": "New Year greeting card featuring celebration portrait, design 5"
+    "x": 8,
+    "y": 6,
+    "width": 84,
+    "height": 75,
+    "shape": "star"
+  }
 }

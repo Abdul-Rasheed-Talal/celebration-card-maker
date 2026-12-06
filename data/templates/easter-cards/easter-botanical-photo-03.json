@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Easter greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 18,
-    "y": 22,
-    "width": 64,
-    "height": 47,
+    "x": 19,
+    "y": 16,
+    "width": 62,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Easter greeting card featuring botanical photo, design 3"
+  }
 }

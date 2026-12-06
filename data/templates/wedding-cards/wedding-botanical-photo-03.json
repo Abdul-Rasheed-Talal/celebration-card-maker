@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Wedding greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 13,
+    "x": 19,
     "y": 16,
-    "width": 74,
-    "height": 61,
-    "shape": "heart"
-  },
-  "alt": "Wedding greeting card featuring botanical photo, design 3"
+    "width": 62,
+    "height": 55,
+    "shape": "oval"
+  }
 }

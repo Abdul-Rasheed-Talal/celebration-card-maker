@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Graduation greeting card featuring botanical photo, design 3",
   "photoWindow": {
     "x": 12,
-    "y": 13,
+    "y": 18,
     "width": 76,
-    "height": 56,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Graduation greeting card featuring botanical photo, design 3"
+  }
 }

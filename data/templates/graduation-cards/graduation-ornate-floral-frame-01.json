@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Graduation greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
-    "x": 7,
-    "y": 22,
-    "width": 86,
-    "height": 52,
+    "x": 8,
+    "y": 6,
+    "width": 84,
+    "height": 75,
     "shape": "star"
-  },
-  "alt": "Graduation greeting card featuring ornate floral frame, design 1"
+  }
 }

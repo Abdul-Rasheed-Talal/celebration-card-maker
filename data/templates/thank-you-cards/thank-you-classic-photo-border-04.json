@@ -56,13 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Thank You greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 20,
-    "y": 27,
-    "width": 60,
-    "height": 46,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Thank You greeting card featuring classic photo border, design 4"
+    "x": 19,
+    "y": 16,
+    "width": 62,
+    "height": 55,
+    "shape": "oval"
+  }
 }

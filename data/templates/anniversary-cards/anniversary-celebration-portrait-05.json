@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Anniversary greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 18,
-    "y": 16,
-    "width": 64,
-    "height": 56,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Anniversary greeting card featuring celebration portrait, design 5"
+  }
 }

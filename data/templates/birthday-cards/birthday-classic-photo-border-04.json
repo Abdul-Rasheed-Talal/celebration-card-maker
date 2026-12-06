@@ -56,13 +56,13 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Birthday greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 19,
-    "y": 29,
-    "width": 62,
-    "height": 43,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Birthday greeting card featuring classic photo border, design 4"
+    "x": 20,
+    "y": 20,
+    "width": 60,
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

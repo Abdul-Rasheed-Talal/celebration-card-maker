@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "New Baby greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 10,
-    "y": 15,
-    "width": 80,
+    "x": 12,
+    "y": 18,
+    "width": 76,
     "height": 55,
     "shape": "heart"
-  },
-  "alt": "New Baby greeting card featuring botanical photo, design 3"
+  }
 }

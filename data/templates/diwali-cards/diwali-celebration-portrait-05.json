@@ -56,13 +56,13 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Diwali greeting card featuring celebration portrait, design 5",
   "photoWindow": {
     "x": 20,
-    "y": 24,
+    "y": 20,
     "width": 60,
-    "height": 49,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Diwali greeting card featuring celebration portrait, design 5"
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

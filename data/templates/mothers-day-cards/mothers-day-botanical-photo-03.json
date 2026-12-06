@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Mother’s Day greeting card featuring botanical photo, design 3",
   "photoWindow": {
     "x": 19,
-    "y": 20,
+    "y": 16,
     "width": 62,
-    "height": 52,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Mother’s Day greeting card featuring botanical photo, design 3"
+  }
 }

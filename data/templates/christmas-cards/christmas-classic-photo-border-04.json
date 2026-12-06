@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Christmas greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 1,
-    "y": 1,
-    "width": 98,
-    "height": 70,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Christmas greeting card featuring classic photo border, design 4"
+  }
 }

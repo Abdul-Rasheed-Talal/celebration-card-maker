@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Sympathy greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 18,
-    "y": 18,
-    "width": 64,
+    "x": 19,
+    "y": 12,
+    "width": 62,
     "height": 58,
     "shape": "arch"
-  },
-  "alt": "Sympathy greeting card featuring classic photo border, design 4"
+  }
 }

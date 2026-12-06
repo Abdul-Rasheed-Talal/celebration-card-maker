@@ -83,11 +83,11 @@ The production server also listens at [http://localhost:3000](http://localhost:3
 
 ## Add a template
 
-Add one JSON file under `data/templates/<category-slug>/` and its original WebP artwork under `public/templates/<category-slug>/`. The JSON contract in `src/lib/types.ts` includes `id`, `occasion`, `category`, `title`, `isPremium`, `background`, `width`, `height`, `alt`, `texts`, and a `photo` area. Keep text and photo coordinates as percentages of the card canvas. Text defaults should be original editable copy; do not copy sample-person names into templates. The shared renderer is used by galleries, detail pages, the editor, and exports.
+Add one JSON file under `data/templates/<category-slug>/` and its original WebP artwork under `public/templates/<category-slug>/`. The JSON contract in `src/lib/types.ts` includes `id`, `occasion`, `category`, `title`, `isPremium`, `background`, `width`, `height`, `alt`, `texts`, and `photoWindow`. `photoWindow` is either `null` or a measured percentage rectangle with a `shape` (`rounded-rect`, `circle`, `arch`, `oval`, `heart`, `diamond`, or `star`); `radius` applies to rounded rectangles. Keep text and window coordinates as percentages of the card canvas. Text defaults should be original editable copy; do not copy sample-person names into templates. The gallery uses the original artwork, while the editor and exports use generated transparent overlay PNGs.
 
-The editor can move the photo frame, adjust the crop inside the frame, zoom without exposing gaps, move and resize text, and export a PNG or JPG. Photo files stay local in the browser.
+After adding or changing template geometry or artwork, run `npm run make:overlays` to regenerate the overlay PNGs and validate their alpha windows. The editor moves and zooms the photo behind the overlay, moves and resizes text, and exports a PNG or JPG. Photo files stay local in the browser.
 
-To re-import the supplied HTML sample, run `npm run import:sample-templates -- "C:\path\to\all-105-templates-v2.html"`. The script requires Python 3.9 or later and Pillow, extracts the 105 JPEG backgrounds, converts them to WebP under 150 KB each, and creates the matching template JSON files. It expects exactly five designs for each of the 21 occasion keys in the approved sample.
+To re-import the supplied HTML sample, run `npm run import:sample-templates -- "C:\path\to\all-105-templates-v2.html"`. The script requires Python 3.9 or later and Pillow, extracts the 105 JPEG backgrounds, converts them to WebP under 150 KB each, and updates the matching template JSON files while preserving each existing `photoWindow`. It expects exactly five designs for each of the 21 occasion keys in the approved sample.
 
 ## Add a category
 

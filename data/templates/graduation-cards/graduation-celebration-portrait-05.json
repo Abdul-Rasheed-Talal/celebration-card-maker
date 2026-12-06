@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Graduation greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 8,
-    "y": 8,
-    "width": 84,
-    "height": 62,
-    "shape": "star"
-  },
-  "alt": "Graduation greeting card featuring celebration portrait, design 5"
+    "x": 19,
+    "y": 16,
+    "width": 62,
+    "height": 55,
+    "shape": "oval"
+  }
 }

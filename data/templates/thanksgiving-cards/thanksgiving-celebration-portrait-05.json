@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Thanksgiving greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 22,
-    "y": 28,
-    "width": 56,
-    "height": 43,
+    "x": 20,
+    "y": 22.48,
+    "width": 60,
+    "height": 45.05,
     "shape": "circle"
-  },
-  "alt": "Thanksgiving greeting card featuring celebration portrait, design 5"
+  }
 }

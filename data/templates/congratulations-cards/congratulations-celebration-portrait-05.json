@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Congratulations greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 9,
-    "y": 9,
-    "width": 82,
-    "height": 58,
+    "x": 8,
+    "y": 6,
+    "width": 84,
+    "height": 75,
     "shape": "star"
-  },
-  "alt": "Congratulations greeting card featuring celebration portrait, design 5"
+  }
 }

@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Eid greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 15,
-    "y": 12,
-    "width": 70,
-    "height": 60,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Eid greeting card featuring botanical photo, design 3"
+  }
 }

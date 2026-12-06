@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Thinking of You greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 14,
-    "y": 17,
-    "width": 72,
-    "height": 57,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Thinking of You greeting card featuring botanical photo, design 3"
+  }
 }

@@ -39,6 +39,15 @@ type PinchState = {
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
+const clampPhotoTransform = (transform: PhotoTransform): PhotoTransform => {
+  const maxOffset = (transform.scale - 1) * 50;
+  return {
+    scale: clamp(transform.scale, 1, 3),
+    x: clamp(transform.x, -maxOffset, maxOffset),
+    y: clamp(transform.y, -maxOffset, maxOffset),
+  };
+};
+
 const distanceBetween = (first: PointerPoint, second: PointerPoint) =>
   Math.hypot(second.x - first.x, second.y - first.y);
 
@@ -48,8 +57,8 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
   );
   const [positions, setPositions] = useState<Partial<Record<CardLayerKey, LayerPosition>>>({});
   const [photoTransform, setPhotoTransform] = useState<PhotoTransform>({
-    x: 50,
-    y: 50,
+    x: 0,
+    y: 0,
     scale: 1,
   });
   const [textSizes, setTextSizes] = useState<Partial<Record<CardTextKey, number>>>(() =>
@@ -84,7 +93,7 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     reader.onload = () => {
       if (typeof reader.result === "string") {
         setPhotoSrc(reader.result);
-        setPhotoTransform({ x: 50, y: 50, scale: 1 });
+        setPhotoTransform({ x: 0, y: 0, scale: 1 });
         setActiveLayer("photo");
       } else {
         setError("We couldn’t read that photo. Please choose another file.");
@@ -104,7 +113,7 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     event.currentTarget.setPointerCapture(event.pointerId);
     setActiveLayer(layer);
 
-    if (layer === "photo" && mode === "pan" && event.pointerType === "touch") {
+    if (layer === "photo" && event.pointerType === "touch") {
       photoPointersRef.current.set(event.pointerId, {
         x: event.clientX,
         y: event.clientY,
@@ -126,17 +135,19 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     dragRef.current = {
       pointerId: event.pointerId,
       layer,
-      mode,
+      mode: layer === "photo" ? "pan" : mode,
       startX: event.clientX,
       startY: event.clientY,
       cardWidth: rect.width,
       cardHeight: rect.height,
       initialPosition:
         positions[layer] ??
-        {
-          x: template.texts.find((text) => text.key === layer)?.x ?? 50,
-          y: template.texts.find((text) => text.key === layer)?.y ?? 50,
-        },
+        (layer === "photo"
+          ? { x: 0, y: 0 }
+          : {
+              x: template.texts.find((text) => text.key === layer)?.x ?? 50,
+              y: template.texts.find((text) => text.key === layer)?.y ?? 50,
+            }),
       initialPhotoTransform: photoTransform,
       initialFontSize:
         layer === "photo"
@@ -162,7 +173,9 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
           1,
           3,
         );
-        setPhotoTransform((current) => ({ ...current, scale }));
+        setPhotoTransform((current) =>
+          clampPhotoTransform({ ...current, scale }),
+        );
       }
       return;
     }
@@ -182,23 +195,13 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     }
 
     if (drag.mode === "pan") {
-      const photoWindow = template.photoWindow;
-      if (!photoWindow) return;
-      const frameWidth = (drag.cardWidth * photoWindow.width) / 100;
-      const frameHeight = (drag.cardHeight * photoWindow.height) / 100;
-      setPhotoTransform({
-        ...drag.initialPhotoTransform,
-        x: clamp(
-          drag.initialPhotoTransform.x - (deltaX / frameWidth) * 100,
-          0,
-          100,
-        ),
-        y: clamp(
-          drag.initialPhotoTransform.y - (deltaY / frameHeight) * 100,
-          0,
-          100,
-        ),
-      });
+      setPhotoTransform(
+        clampPhotoTransform({
+          ...drag.initialPhotoTransform,
+          x: drag.initialPhotoTransform.x + (deltaX / drag.cardWidth) * 100,
+          y: drag.initialPhotoTransform.y + (deltaY / drag.cardHeight) * 100,
+        }),
+      );
       return;
     }
 
@@ -239,7 +242,9 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
             eager
           />
         </div>
-        <p className="privacy-note">Your photo stays in this browser and is not uploaded.</p>
+        {template.photoWindow ? (
+          <p className="privacy-note">Your photo stays in this browser and is not uploaded.</p>
+        ) : null}
         <DownloadButtons
           cardRef={cardRef}
           template={template}
@@ -275,7 +280,7 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
               />
             </label>
             <p className="editor-control-hint">
-              Drag the photo inside its window to adjust the crop.
+              Drag the photo in the preview to reposition it. Zoom in to reveal more panning range.
             </p>
             <div className="photo-zoom-controls" role="group" aria-label="Photo zoom">
               <span>Photo zoom</span>
@@ -284,10 +289,12 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
                 aria-label="Zoom photo out"
                 disabled={!photoSrc || photoTransform.scale <= 1}
                 onClick={() =>
-                  setPhotoTransform((current) => ({
-                    ...current,
-                    scale: clamp(current.scale - 0.1, 1, 3),
-                  }))
+                  setPhotoTransform((current) =>
+                    clampPhotoTransform({
+                      ...current,
+                      scale: clamp(current.scale - 0.1, 1, 3),
+                    }),
+                  )
                 }
               >
                 −
@@ -298,10 +305,12 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
                 aria-label="Zoom photo in"
                 disabled={!photoSrc || photoTransform.scale >= 3}
                 onClick={() =>
-                  setPhotoTransform((current) => ({
-                    ...current,
-                    scale: clamp(current.scale + 0.1, 1, 3),
-                  }))
+                  setPhotoTransform((current) =>
+                    clampPhotoTransform({
+                      ...current,
+                      scale: clamp(current.scale + 0.1, 1, 3),
+                    }),
+                  )
                 }
               >
                 +

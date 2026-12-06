@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Thank You greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 12,
-    "y": 17,
+    "y": 18,
     "width": 76,
-    "height": 60,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Thank You greeting card featuring golden portrait frame, design 2"
+  }
 }

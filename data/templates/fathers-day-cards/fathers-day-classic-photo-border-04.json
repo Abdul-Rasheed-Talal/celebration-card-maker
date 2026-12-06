@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Father's Day greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 3,
-    "y": 15,
-    "width": 94,
-    "height": 65,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Father's Day greeting card featuring classic photo border, design 4"
+  }
 }

@@ -1,83 +1,52 @@
-import { readdir, readFile, mkdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TEMPLATE_ROOT = path.join(ROOT, "data", "templates");
-const PUBLIC_ROOT = path.join(ROOT, "public");
-const shapeNames = new Set([
-  "rounded-rect",
-  "circle",
-  "arch",
-  "oval",
-  "heart",
-  "diamond",
-  "star",
-]);
+const root = process.cwd();
+const templateRoot = path.join(root, "data", "templates");
+const args = new Set(process.argv.slice(2));
+const selectedIds = args.size ? args : null;
 
-function formatNumber(value) {
-  return Number(value.toFixed(2));
-}
-
-function createShapeMarkup(window, imageWidth, imageHeight) {
-  const x = (window.x / 100) * imageWidth;
-  const y = (window.y / 100) * imageHeight;
-  const width = (window.width / 100) * imageWidth;
-  const height = (window.height / 100) * imageHeight;
+function shapeMarkup(window, x, y, width, height) {
+  const radius = Math.max(
+    0,
+    Math.min(width, height) * ((window.radius ?? 12) / 100),
+  );
   const cx = x + width / 2;
   const cy = y + height / 2;
 
   switch (window.shape) {
-    case "rounded-rect": {
-      const radius =
-        (Math.min(width, height) * (window.radius ?? 0)) / 100;
-      return `<rect x="${formatNumber(x)}" y="${formatNumber(y)}" width="${formatNumber(width)}" height="${formatNumber(height)}" rx="${formatNumber(radius)}" ry="${formatNumber(radius)}"/>`;
-    }
+    case "rounded-rect":
+      return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" />`;
     case "circle":
-      return `<circle cx="${formatNumber(cx)}" cy="${formatNumber(cy)}" r="${formatNumber(Math.min(width, height) / 2)}"/>`;
+      return `<circle cx="${cx}" cy="${cy}" r="${Math.min(width, height) / 2}" />`;
     case "oval":
-      return `<ellipse cx="${formatNumber(cx)}" cy="${formatNumber(cy)}" rx="${formatNumber(width / 2)}" ry="${formatNumber(height / 2)}"/>`;
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${width / 2}" ry="${height / 2}" />`;
     case "arch": {
-      const archHeight = Math.min(height, width / 2);
-      return `<path d="M ${formatNumber(x)} ${formatNumber(y + height)} L ${formatNumber(x)} ${formatNumber(y + archHeight)} A ${formatNumber(width / 2)} ${formatNumber(archHeight)} 0 0 1 ${formatNumber(x + width)} ${formatNumber(y + archHeight)} L ${formatNumber(x + width)} ${formatNumber(y + height)} Z"/>`;
+      const archRadius = Math.min(width / 2, height);
+      return `<path d="M ${x} ${y + height} L ${x} ${y + archRadius} A ${archRadius} ${archRadius} 0 0 1 ${x + width} ${y + archRadius} L ${x + width} ${y + height} Z" />`;
     }
     case "heart":
-      return `<path d="M ${formatNumber(cx)} ${formatNumber(y + height)} C ${formatNumber(x + width * 0.13)} ${formatNumber(y + height * 0.71)} ${formatNumber(x)} ${formatNumber(y + height * 0.48)} ${formatNumber(x)} ${formatNumber(y + height * 0.32)} C ${formatNumber(x)} ${formatNumber(y + height * 0.03)} ${formatNumber(x + width * 0.32)} ${formatNumber(y - height * 0.04)} ${formatNumber(cx)} ${formatNumber(y + height * 0.22)} C ${formatNumber(x + width * 0.68)} ${formatNumber(y - height * 0.04)} ${formatNumber(x + width)} ${formatNumber(y + height * 0.03)} ${formatNumber(x + width)} ${formatNumber(y + height * 0.32)} C ${formatNumber(x + width)} ${formatNumber(y + height * 0.48)} ${formatNumber(x + width * 0.87)} ${formatNumber(y + height * 0.71)} ${formatNumber(cx)} ${formatNumber(y + height)} Z"/>`;
+      return `<path d="M ${cx} ${y + height * 0.25} C ${cx} ${y + height * 0.08}, ${x} ${y + height * 0.02}, ${x} ${y + height * 0.32} C ${x} ${y + height * 0.55}, ${cx - width * 0.18} ${y + height * 0.8}, ${cx} ${y + height} C ${cx + width * 0.18} ${y + height * 0.8}, ${x + width} ${y + height * 0.55}, ${x + width} ${y + height * 0.32} C ${x + width} ${y + height * 0.02}, ${cx} ${y + height * 0.08}, ${cx} ${y + height * 0.25} Z" />`;
     case "diamond":
-      return `<path d="M ${formatNumber(cx)} ${formatNumber(y)} L ${formatNumber(x + width)} ${formatNumber(cy)} L ${formatNumber(cx)} ${formatNumber(y + height)} L ${formatNumber(x)} ${formatNumber(cy)} Z"/>`;
+      return `<polygon points="${cx},${y} ${x + width},${cy} ${cx},${y + height} ${x},${cy}" />`;
     case "star": {
-      const points = [];
-      for (let index = 0; index < 10; index += 1) {
+      const points = Array.from({ length: 10 }, (_, index) => {
         const angle = -Math.PI / 2 + (index * Math.PI) / 5;
-        const radius = index % 2 === 0 ? 1 : 0.43;
-        points.push(
-          `${formatNumber(cx + Math.cos(angle) * (width / 2) * radius)},${formatNumber(cy + Math.sin(angle) * (height / 2) * radius)}`,
-        );
-      }
-      return `<polygon points="${points.join(" ")}"/>`;
+        const radius = index % 2 === 0 ? 0.5 : 0.22;
+        return `${cx + Math.cos(angle) * width * radius},${cy + Math.sin(angle) * height * radius}`;
+      });
+      return `<polygon points="${points.join(" ")}" />`;
     }
     default:
-      throw new Error(`Unsupported photo-window shape: ${window.shape}`);
+      throw new Error(`Unsupported photo window shape: ${window.shape}`);
   }
 }
 
-function validateWindow(template, filePath) {
-  if (!Object.hasOwn(template, "photoWindow")) {
-    throw new Error(`${filePath} is missing the photoWindow field`);
-  }
-  const window = template.photoWindow;
-  if (window === null) return;
-  if (!window || !shapeNames.has(window.shape)) {
-    throw new Error(`${filePath} has an invalid photoWindow shape`);
-  }
-
-  for (const key of ["x", "y", "width", "height"]) {
-    if (!Number.isFinite(window[key])) {
-      throw new Error(`${filePath} has an invalid photoWindow.${key}`);
-    }
-  }
+function validateWindow(window, template) {
+  const values = [window.x, window.y, window.width, window.height];
   if (
+    values.some((value) => !Number.isFinite(value)) ||
     window.x < 0 ||
     window.y < 0 ||
     window.width <= 0 ||
@@ -85,81 +54,109 @@ function validateWindow(template, filePath) {
     window.x + window.width > 100 ||
     window.y + window.height > 100
   ) {
-    throw new Error(`${filePath} has a photoWindow outside the card bounds`);
+    throw new Error(`Invalid photoWindow bounds for ${template.id}`);
   }
   if (
     window.shape === "rounded-rect" &&
     (!Number.isFinite(window.radius) || window.radius < 0 || window.radius > 50)
   ) {
-    throw new Error(`${filePath} needs a rounded-rect radius from 0 to 50`);
+    throw new Error(`Invalid photoWindow radius for ${template.id}`);
   }
 }
 
-function parseOnlyIds() {
-  const index = process.argv.indexOf("--only");
-  return index < 0 ? null : new Set(process.argv.slice(index + 1));
+async function createOverlay(template) {
+  const { width, height, photoWindow } = template;
+  if (photoWindow) validateWindow(photoWindow, template);
+  const imagePath = path.join(root, "public", template.background.replace(/^[/\\]/, ""));
+  const outputPath = imagePath.replace(/\.[^.]+$/, "-overlay.png");
+  const maskSvg = photoWindow
+    ? (() => {
+        const x = (photoWindow.x / 100) * width;
+        const y = (photoWindow.y / 100) * height;
+        const windowWidth = (photoWindow.width / 100) * width;
+        const windowHeight = (photoWindow.height / 100) * height;
+        return Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="white"/><g fill="black">${shapeMarkup(photoWindow, x, y, windowWidth, windowHeight)}</g></svg>`,
+        );
+      })()
+    : Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="white"/></svg>`,
+      );
+
+  const alpha = await sharp(maskSvg)
+    .resize(width, height, { fit: "fill" })
+    .extractChannel(0)
+    .raw()
+    .toBuffer();
+  const { data: source, info: sourceInfo } = await sharp(imagePath)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  if (sourceInfo.width !== width || sourceInfo.height !== height) {
+    throw new Error(`Image dimensions do not match template metadata for ${template.id}`);
+  }
+  const overlay = Buffer.alloc(width * height * 4);
+  for (let pixel = 0; pixel < width * height; pixel += 1) {
+    const sourceIndex = pixel * sourceInfo.channels;
+    const overlayIndex = pixel * 4;
+    overlay[overlayIndex] = source[sourceIndex];
+    overlay[overlayIndex + 1] = source[sourceIndex + 1];
+    overlay[overlayIndex + 2] = source[sourceIndex + 2];
+    overlay[overlayIndex + 3] = alpha[pixel];
+  }
+
+  if (photoWindow) {
+    const centerX = Math.floor((photoWindow.x + photoWindow.width / 2) * width / 100);
+    const centerY = Math.floor((photoWindow.y + photoWindow.height / 2) * height / 100);
+    const alphaAt = (x, y) => overlay[(y * width + x) * 4 + 3];
+    const centerAlpha = alphaAt(centerX, centerY);
+    const cornerAlpha = alphaAt(0, 0);
+    if (centerAlpha !== 0 || cornerAlpha !== 255) {
+      throw new Error(
+        `Overlay alpha validation failed for ${template.id}: center=${centerAlpha}, corner=${cornerAlpha}`,
+      );
+    }
+    let hasAntialiasedEdge = false;
+    for (let index = 3; index < overlay.length; index += 4) {
+      if (overlay[index] > 0 && overlay[index] < 255) {
+        hasAntialiasedEdge = true;
+        break;
+      }
+    }
+    if (!hasAntialiasedEdge) {
+      throw new Error(`Overlay has no antialiased edge for ${template.id}`);
+    }
+  }
+
+  await sharp(overlay, {
+    raw: { width, height, channels: 4 },
+  })
+    .png()
+    .toFile(outputPath);
+  return outputPath;
 }
 
 async function main() {
-  const requestedIds = parseOnlyIds();
-  const directories = (await readdir(TEMPLATE_ROOT, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-  const processedIds = new Set();
+  const directories = await readdir(templateRoot, { withFileTypes: true });
   let processed = 0;
-
-  for (const directory of directories) {
-    const directoryPath = path.join(TEMPLATE_ROOT, directory);
-    const files = (await readdir(directoryPath))
-      .filter((file) => file.endsWith(".json"))
-      .sort();
-
-    for (const file of files) {
-      const jsonPath = path.join(directoryPath, file);
-      const template = JSON.parse(await readFile(jsonPath, "utf8"));
-      if (requestedIds && !requestedIds.has(template.id)) continue;
-      validateWindow(template, jsonPath);
-
-      const sourcePath = path.join(
-        PUBLIC_ROOT,
-        template.background.replace(/^\/+/, "").replaceAll("/", path.sep),
-      );
-      const outputPath = sourcePath.replace(/\.[^.]+$/, "-overlay.png");
-      const metadata = await sharp(sourcePath).metadata();
-      if (!metadata.width || !metadata.height) {
-        throw new Error(`Could not read image dimensions: ${sourcePath}`);
+  for (const directory of directories.filter((entry) => entry.isDirectory())) {
+    const templateDirectory = path.join(templateRoot, directory.name);
+    const files = await readdir(templateDirectory);
+    for (const file of files.filter((entry) => entry.endsWith(".json"))) {
+      const templatePath = path.join(templateDirectory, file);
+      const template = JSON.parse(await readFile(templatePath, "utf8"));
+      if (selectedIds && !selectedIds.has(template.id)) continue;
+      if (!Object.hasOwn(template, "photoWindow")) {
+        throw new Error(`Missing photoWindow in ${templatePath}`);
       }
-
-      const image = sharp(sourcePath).ensureAlpha();
-      const window = template.photoWindow;
-      const output = window
-        ? image.composite([
-            {
-              input: Buffer.from(
-                `<svg xmlns="http://www.w3.org/2000/svg" width="${metadata.width}" height="${metadata.height}" viewBox="0 0 ${metadata.width} ${metadata.height}"><g fill="#000">${createShapeMarkup(window, metadata.width, metadata.height)}</g></svg>`,
-              ),
-              blend: "dest-out",
-            },
-          ])
-        : image;
-
-      await mkdir(path.dirname(outputPath), { recursive: true });
-      await output
-        .png({ compressionLevel: 9, adaptiveFiltering: true })
-        .toFile(outputPath);
-      processedIds.add(template.id);
+      await createOverlay(template);
       processed += 1;
     }
   }
-
-  if (requestedIds) {
-    const missingIds = [...requestedIds].filter((id) => !processedIds.has(id));
-    if (missingIds.length > 0) {
-      throw new Error(`Unknown template IDs: ${missingIds.join(", ")}`);
-    }
+  if (selectedIds && processed !== selectedIds.size) {
+    throw new Error(`Requested ${selectedIds.size} templates but processed ${processed}`);
   }
-  console.log(`Generated ${processed} overlay PNG${processed === 1 ? "" : "s"}.`);
+  console.log(`Generated and alpha-checked ${processed} overlay PNGs.`);
 }
 
 main().catch((error) => {

@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "New Year greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 19,
-    "y": 35,
-    "width": 62,
-    "height": 38,
+    "x": 20,
+    "y": 22.52,
+    "width": 60,
+    "height": 44.97,
     "shape": "circle"
-  },
-  "alt": "New Year greeting card featuring golden portrait frame, design 2"
+  }
 }

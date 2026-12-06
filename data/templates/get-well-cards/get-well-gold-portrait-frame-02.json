@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Get Well Soon greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 19,
-    "y": 25,
-    "width": 62,
-    "height": 46,
+    "x": 20,
+    "y": 25.0,
+    "width": 60,
+    "height": 40.0,
     "shape": "circle"
-  },
-  "alt": "Get Well Soon greeting card featuring golden portrait frame, design 2"
+  }
 }

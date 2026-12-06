@@ -56,13 +56,13 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Halloween greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 20,
-    "y": 30,
+    "y": 20,
     "width": 60,
-    "height": 42,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Halloween greeting card featuring golden portrait frame, design 2"
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

@@ -56,12 +56,13 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Father's Day greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 16,
-    "y": 22,
-    "width": 68,
-    "height": 49,
-    "shape": "arch"
-  },
-  "alt": "Father's Day greeting card featuring celebration portrait, design 5"
+    "x": 20,
+    "y": 20,
+    "width": 60,
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

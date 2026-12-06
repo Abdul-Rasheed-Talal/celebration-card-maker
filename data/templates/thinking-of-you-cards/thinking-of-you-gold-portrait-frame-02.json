@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Thinking of You greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 20,
-    "y": 24,
-    "width": 60,
-    "height": 50,
+    "x": 19,
+    "y": 16,
+    "width": 62,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Thinking of You greeting card featuring golden portrait frame, design 2"
+  }
 }

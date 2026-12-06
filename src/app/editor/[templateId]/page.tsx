@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!template) return {};
   return {
     title: { absolute: `Edit ${template.title} | QuickCard` },
-    description: `Personalise ${template.title} for ${template.occasion.toLowerCase()} with your name, message, and optional date${template.photoWindow ? ", and photo" : ""}.`,
+    description: `Personalise ${template.title} for ${template.occasion.toLowerCase()} with your name, message, optional date, and photo.`,
     robots: { index: false, follow: true },
   };
 }
@@ -59,9 +59,9 @@ export default async function EditorPage({
       <h1>Personalise your card</h1>
       <p className="editor-subtitle">{template.title}</p>
       <ol className="editor-instructions" aria-label="How to personalise your card">
-        {template.photoWindow ? <li><span>1</span> Upload your photo.</li> : null}
-        <li><span>{template.photoWindow ? "2" : "1"}</span> Write your name and message.</li>
-        <li><span>{template.photoWindow ? "3" : "2"}</span> Download and share.</li>
+        <li><span>1</span> Upload your photo.</li>
+        <li><span>2</span> Write your name and message.</li>
+        <li><span>3</span> Download and share.</li>
       </ol>
       <EditorForm template={template} />
     </section>

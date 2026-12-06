@@ -56,13 +56,13 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Freedom Day greeting card featuring botanical photo, design 3",
   "photoWindow": {
     "x": 20,
-    "y": 29,
+    "y": 20,
     "width": 60,
-    "height": 44,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Freedom Day greeting card featuring botanical photo, design 3"
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

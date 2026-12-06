@@ -3,7 +3,6 @@
 import Link from "next/link";
 import CardRenderer from "./CardRenderer";
 import type { CardTemplate } from "@/lib/types";
-import { getOverlayBackgroundSrc } from "@/lib/photo-window";
 
 const warmedBackgrounds = new Set<string>();
 
@@ -13,13 +12,12 @@ export default function TemplateCard({ template }: { template: CardTemplate }) {
   const cardPath = template.isPremium ? detailPath : editorPath;
 
   const warmEditor = () => {
-    const overlayBackground = getOverlayBackgroundSrc(template.background);
-    if (warmedBackgrounds.has(overlayBackground)) return;
+    if (warmedBackgrounds.has(template.background)) return;
 
-    warmedBackgrounds.add(overlayBackground);
+    warmedBackgrounds.add(template.background);
     const image = new window.Image();
     image.decoding = "async";
-    image.src = overlayBackground;
+    image.src = template.background;
   };
 
   return (

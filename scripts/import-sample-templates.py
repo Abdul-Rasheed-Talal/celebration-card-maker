@@ -134,6 +134,16 @@ def main():
         occasion_slug = category_slug.removesuffix("-cards")
         template_id = f"{occasion_slug}-{style_slug}-{index:02}"
         image_path = f"/templates/{category_slug}/{template_id}.webp"
+        template_path = ROOT / "data" / "templates" / category_slug / f"{template_id}.json"
+        if not template_path.is_file():
+            raise ValueError(
+                f"Missing measured photoWindow for {template_id}; add its template JSON first"
+            )
+        existing_template = json.loads(template_path.read_text(encoding="utf-8"))
+        if "photoWindow" not in existing_template:
+            raise ValueError(
+                f"Missing measured photoWindow for {template_id}; import would overwrite its geometry"
+            )
         image_data = base64.b64decode(sample["image_data"].split(",", 1)[1], validate=True)
         width, height = save_webp(
             image_data,
@@ -198,11 +208,10 @@ def main():
                 "height": photo_height,
                 "shape": photo_shape,
             },
+            "photoWindow": existing_template["photoWindow"],
             "alt": f"{category['event']} greeting card featuring {style_name.lower()}, design {index}",
         }
-        template_dir = ROOT / "data" / "templates" / category_slug
-        template_dir.mkdir(parents=True, exist_ok=True)
-        (template_dir / f"{template_id}.json").write_text(
+        template_path.write_text(
             json.dumps(template, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )

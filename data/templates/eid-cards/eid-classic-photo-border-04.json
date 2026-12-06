@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Eid greeting card featuring classic photo border, design 4",
   "photoWindow": {
     "x": 20,
-    "y": 25,
+    "y": 25.0,
     "width": 60,
-    "height": 47,
+    "height": 40.0,
     "shape": "circle"
-  },
-  "alt": "Eid greeting card featuring classic photo border, design 4"
+  }
 }

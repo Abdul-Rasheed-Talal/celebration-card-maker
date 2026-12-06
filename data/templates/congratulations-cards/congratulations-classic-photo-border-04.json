@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Congratulations greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 18,
-    "y": 18,
-    "width": 64,
-    "height": 57,
-    "shape": "arch"
-  },
-  "alt": "Congratulations greeting card featuring classic photo border, design 4"
+    "x": 20,
+    "y": 30.0,
+    "width": 60,
+    "height": 30.0,
+    "shape": "circle"
+  }
 }

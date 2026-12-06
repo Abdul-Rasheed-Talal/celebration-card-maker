@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "Mother’s Day greeting card featuring celebration portrait, design 5",
   "photoWindow": {
-    "x": 15,
-    "y": 22,
-    "width": 70,
-    "height": 50,
+    "x": 12,
+    "y": 18,
+    "width": 76,
+    "height": 55,
     "shape": "heart"
-  },
-  "alt": "Mother’s Day greeting card featuring celebration portrait, design 5"
+  }
 }

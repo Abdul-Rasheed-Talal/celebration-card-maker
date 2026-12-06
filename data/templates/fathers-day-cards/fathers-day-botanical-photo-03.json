@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Father's Day greeting card featuring botanical photo, design 3",
   "photoWindow": {
     "x": 20,
-    "y": 27,
+    "y": 30.0,
     "width": 60,
-    "height": 43,
+    "height": 30.0,
     "shape": "circle"
-  },
-  "alt": "Father's Day greeting card featuring botanical photo, design 3"
+  }
 }

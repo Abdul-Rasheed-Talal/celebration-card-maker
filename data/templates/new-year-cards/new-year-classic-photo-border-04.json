@@ -56,13 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "New Year greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 20,
-    "y": 29,
-    "width": 60,
-    "height": 44,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "New Year greeting card featuring classic photo border, design 4"
+    "x": 19,
+    "y": 12,
+    "width": 62,
+    "height": 58,
+    "shape": "arch"
+  }
 }

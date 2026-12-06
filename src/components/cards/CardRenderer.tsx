@@ -34,7 +34,7 @@ export default function CardRenderer({
   editable = false,
   activeLayer = null,
   positions = {},
-  photoTransform = { x: 50, y: 50, scale: 1 },
+  photoTransform = { x: 0, y: 0, scale: 1 },
   textSizes = {},
   onLayerPointerDown,
   eager = false,
@@ -61,15 +61,7 @@ export default function CardRenderer({
         <div
           className={`card-photo-layer ${
             photoSrc ? "has-photo" : "photo-placeholder"
-          } ${editable ? "card-photo-editable" : ""} ${
-            editable && activeLayer === "photo" ? "card-layer-selected" : ""
-          }`}
-          style={{
-            left: `${template.photoWindow.x}%`,
-            top: `${template.photoWindow.y}%`,
-            width: `${template.photoWindow.width}%`,
-            height: `${template.photoWindow.height}%`,
-          }}
+          } ${editable ? "card-photo-editable" : ""}`}
           onPointerDown={
             editable
               ? (event) => handlePointerDown(event, "photo", "pan")
@@ -85,8 +77,7 @@ export default function CardRenderer({
               sizes="(max-width: 640px) 70vw, 400px"
               className="card-photo-image"
               style={{
-                objectPosition: `${photoTransform.x}% ${photoTransform.y}%`,
-                transform: `scale(${photoTransform.scale})`,
+                transform: `translate(${photoTransform.x}%, ${photoTransform.y}%) scale(${photoTransform.scale})`,
                 transformOrigin: "center",
               }}
             />
@@ -103,8 +94,21 @@ export default function CardRenderer({
         sizes="(max-width: 640px) 85vw, (max-width: 1024px) 40vw, 22vw"
         priority={eager}
         unoptimized
-        className="card-background"
+        className={`card-background ${editable ? "card-overlay" : ""}`}
+        style={editable ? { pointerEvents: "none" } : undefined}
       />
+      {editable && template.photoWindow && activeLayer === "photo" ? (
+        <span
+          className="card-photo-window-selection"
+          aria-hidden="true"
+          style={{
+            left: `${template.photoWindow.x}%`,
+            top: `${template.photoWindow.y}%`,
+            width: `${template.photoWindow.width}%`,
+            height: `${template.photoWindow.height}%`,
+          }}
+        />
+      ) : null}
       {template.texts.map((text) => {
         const content = values[text.key] ?? text.default;
         if (!content) return null;

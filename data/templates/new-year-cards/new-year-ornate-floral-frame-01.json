@@ -56,12 +56,12 @@
     "height": 44,
     "shape": "oval"
   },
+  "alt": "New Year greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
-    "x": 9,
-    "y": 13,
-    "width": 82,
-    "height": 69,
+    "x": 12,
+    "y": 5,
+    "width": 76,
+    "height": 75,
     "shape": "diamond"
-  },
-  "alt": "New Year greeting card featuring ornate floral frame, design 1"
+  }
 }

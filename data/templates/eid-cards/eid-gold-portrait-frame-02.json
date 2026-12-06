@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Eid greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 20,
-    "y": 23,
-    "width": 60,
-    "height": 49,
+    "x": 19,
+    "y": 12,
+    "width": 62,
+    "height": 58,
     "shape": "arch"
-  },
-  "alt": "Eid greeting card featuring golden portrait frame, design 2"
+  }
 }

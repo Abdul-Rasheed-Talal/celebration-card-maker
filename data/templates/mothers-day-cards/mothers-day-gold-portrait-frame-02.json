@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Mother’s Day greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 19,
-    "y": 30,
+    "y": 16,
     "width": 62,
-    "height": 47,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Mother’s Day greeting card featuring golden portrait frame, design 2"
+  }
 }

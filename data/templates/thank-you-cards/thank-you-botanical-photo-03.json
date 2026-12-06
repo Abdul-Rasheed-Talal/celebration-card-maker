@@ -56,12 +56,12 @@
     "height": 45,
     "shape": "rounded"
   },
+  "alt": "Thank You greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 20,
+    "x": 19,
     "y": 16,
-    "width": 60,
-    "height": 61,
+    "width": 62,
+    "height": 55,
     "shape": "oval"
-  },
-  "alt": "Thank You greeting card featuring botanical photo, design 3"
+  }
 }

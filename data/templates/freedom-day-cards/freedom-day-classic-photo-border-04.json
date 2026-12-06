@@ -56,13 +56,13 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Freedom Day greeting card featuring classic photo border, design 4",
   "photoWindow": {
     "x": 20,
-    "y": 29,
+    "y": 20,
     "width": 60,
-    "height": 44,
-    "radius": 2,
-    "shape": "rounded-rect"
-  },
-  "alt": "Freedom Day greeting card featuring classic photo border, design 4"
+    "height": 50,
+    "shape": "rounded-rect",
+    "radius": 4
+  }
 }

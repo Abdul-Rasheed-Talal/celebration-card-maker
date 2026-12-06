@@ -56,12 +56,12 @@
     "height": 42,
     "shape": "circle"
   },
+  "alt": "Wedding greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 20,
-    "y": 23,
+    "y": 30.0,
     "width": 60,
-    "height": 50,
-    "shape": "oval"
-  },
-  "alt": "Wedding greeting card featuring golden portrait frame, design 2"
+    "height": 30.0,
+    "shape": "circle"
+  }
 }

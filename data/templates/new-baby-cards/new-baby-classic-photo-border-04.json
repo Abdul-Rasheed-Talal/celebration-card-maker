@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "New Baby greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 20,
-    "y": 24,
-    "width": 60,
-    "height": 45,
-    "shape": "circle"
-  },
-  "alt": "New Baby greeting card featuring classic photo border, design 4"
+    "x": 19,
+    "y": 12,
+    "width": 62,
+    "height": 58,
+    "shape": "arch"
+  }
 }

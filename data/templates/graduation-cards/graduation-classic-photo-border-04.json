@@ -56,12 +56,12 @@
     "height": 46,
     "shape": "rounded"
   },
+  "alt": "Graduation greeting card featuring classic photo border, design 4",
   "photoWindow": {
     "x": 19,
-    "y": 25,
+    "y": 12,
     "width": 62,
-    "height": 45,
-    "shape": "circle"
-  },
-  "alt": "Graduation greeting card featuring classic photo border, design 4"
+    "height": 58,
+    "shape": "arch"
+  }
 }
