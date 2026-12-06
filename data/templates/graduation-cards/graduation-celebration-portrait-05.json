@@ -1,0 +1,67 @@
+{
+  "id": "graduation-celebration-portrait-05",
+  "occasion": "Graduation",
+  "category": "graduation-cards",
+  "title": "Graduation Celebration Portrait Card 5",
+  "isPremium": false,
+  "background": "/templates/graduation-cards/graduation-celebration-portrait-05.webp",
+  "width": 400,
+  "height": 600,
+  "texts": [
+    {
+      "key": "title",
+      "default": "",
+      "x": 50,
+      "y": 14,
+      "font": "Playfair Display",
+      "size": 58,
+      "color": "#FFF7E5",
+      "align": "center"
+    },
+    {
+      "key": "name",
+      "default": "Your Name",
+      "x": 50,
+      "y": 82,
+      "font": "Playfair Display",
+      "size": 34,
+      "color": "#F5D17A",
+      "align": "center"
+    },
+    {
+      "key": "message",
+      "default": "Congratulations on reaching this well-earned milestone.",
+      "x": 50,
+      "y": 89,
+      "font": "Inter",
+      "size": 22,
+      "color": "#FFFFFF",
+      "align": "center"
+    },
+    {
+      "key": "date",
+      "default": "",
+      "x": 50,
+      "y": 95,
+      "font": "Inter",
+      "size": 18,
+      "color": "#FFF7E5",
+      "align": "center"
+    }
+  ],
+  "photo": {
+    "x": 50,
+    "y": 45,
+    "width": 60,
+    "height": 44,
+    "shape": "oval"
+  },
+  "photoWindow": {
+    "x": 8,
+    "y": 8,
+    "width": 84,
+    "height": 62,
+    "shape": "star"
+  },
+  "alt": "Graduation greeting card featuring celebration portrait, design 5"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "new-year-celebration-portrait-05",
+  "occasion": "New Year",
+  "category": "new-year-cards",
+  "title": "New Year Celebration Portrait Card 5",
+  "isPremium": false,
+  "background": "/templates/new-year-cards/new-year-celebration-portrait-05.webp",
+  "width": 440,
+  "height": 880,
+  "texts": [
+    {
+      "key": "title",
+      "default": "",
+      "x": 50,
+      "y": 14,
+      "font": "Playfair Display",
+      "size": 58,
+      "color": "#FFF7E5",
+      "align": "center"
+    },
+    {
+      "key": "name",
+      "default": "Your Name",
+      "x": 50,
+      "y": 82,
+      "font": "Playfair Display",
+      "size": 34,
+      "color": "#F5D17A",
+      "align": "center"
+    },
+    {
+      "key": "message",
+      "default": "Wishing you a hopeful start and a happy year ahead.",
+      "x": 50,
+      "y": 89,
+      "font": "Inter",
+      "size": 22,
+      "color": "#FFFFFF",
+      "align": "center"
+    },
+    {
+      "key": "date",
+      "default": "",
+      "x": 50,
+      "y": 95,
+      "font": "Inter",
+      "size": 18,
+      "color": "#FFF7E5",
+      "align": "center"
+    }
+  ],
+  "photo": {
+    "x": 50,
+    "y": 45,
+    "width": 60,
+    "height": 44,
+    "shape": "oval"
+  },
+  "photoWindow": {
+    "x": 9,
+    "y": 11,
+    "width": 82,
+    "height": 58,
+    "shape": "diamond"
+  },
+  "alt": "New Year greeting card featuring celebration portrait, design 5"
+}

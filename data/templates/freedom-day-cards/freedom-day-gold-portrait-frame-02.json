@@ -1,0 +1,68 @@
+{
+  "id": "freedom-day-gold-portrait-frame-02",
+  "occasion": "Freedom Day",
+  "category": "freedom-day-cards",
+  "title": "Freedom Day Golden Portrait Frame Card 2",
+  "isPremium": false,
+  "background": "/templates/freedom-day-cards/freedom-day-gold-portrait-frame-02.webp",
+  "width": 400,
+  "height": 600,
+  "texts": [
+    {
+      "key": "title",
+      "default": "",
+      "x": 50,
+      "y": 14,
+      "font": "Playfair Display",
+      "size": 58,
+      "color": "#FFF7E5",
+      "align": "center"
+    },
+    {
+      "key": "name",
+      "default": "Your Name",
+      "x": 50,
+      "y": 82,
+      "font": "Playfair Display",
+      "size": 34,
+      "color": "#F5D17A",
+      "align": "center"
+    },
+    {
+      "key": "message",
+      "default": "Wishing you a meaningful day of community and hope.",
+      "x": 50,
+      "y": 89,
+      "font": "Inter",
+      "size": 22,
+      "color": "#FFFFFF",
+      "align": "center"
+    },
+    {
+      "key": "date",
+      "default": "",
+      "x": 50,
+      "y": 95,
+      "font": "Inter",
+      "size": 18,
+      "color": "#FFF7E5",
+      "align": "center"
+    }
+  ],
+  "photo": {
+    "x": 50,
+    "y": 45,
+    "width": 58,
+    "height": 42,
+    "shape": "circle"
+  },
+  "photoWindow": {
+    "x": 22,
+    "y": 28,
+    "width": 56,
+    "height": 44,
+    "radius": 2,
+    "shape": "rounded-rect"
+  },
+  "alt": "Freedom Day greeting card featuring golden portrait frame, design 2"
+}

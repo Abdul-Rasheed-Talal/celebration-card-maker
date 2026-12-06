@@ -1,0 +1,68 @@
+{
+  "id": "fathers-day-ornate-floral-frame-01",
+  "occasion": "Father's Day",
+  "category": "fathers-day-cards",
+  "title": "Father's Day Ornate Floral Frame Card 1",
+  "isPremium": false,
+  "background": "/templates/fathers-day-cards/fathers-day-ornate-floral-frame-01.webp",
+  "width": 440,
+  "height": 660,
+  "texts": [
+    {
+      "key": "title",
+      "default": "",
+      "x": 50,
+      "y": 14,
+      "font": "Playfair Display",
+      "size": 58,
+      "color": "#FFF7E5",
+      "align": "center"
+    },
+    {
+      "key": "name",
+      "default": "Your Name",
+      "x": 50,
+      "y": 82,
+      "font": "Playfair Display",
+      "size": 34,
+      "color": "#F5D17A",
+      "align": "center"
+    },
+    {
+      "key": "message",
+      "default": "Thank you for the care and encouragement you give.",
+      "x": 50,
+      "y": 89,
+      "font": "Inter",
+      "size": 22,
+      "color": "#FFFFFF",
+      "align": "center"
+    },
+    {
+      "key": "date",
+      "default": "",
+      "x": 50,
+      "y": 95,
+      "font": "Inter",
+      "size": 18,
+      "color": "#FFF7E5",
+      "align": "center"
+    }
+  ],
+  "photo": {
+    "x": 50,
+    "y": 45,
+    "width": 60,
+    "height": 44,
+    "shape": "oval"
+  },
+  "photoWindow": {
+    "x": 22,
+    "y": 26,
+    "width": 56,
+    "height": 45,
+    "radius": 2,
+    "shape": "rounded-rect"
+  },
+  "alt": "Father's Day greeting card featuring ornate floral frame, design 1"
+}
