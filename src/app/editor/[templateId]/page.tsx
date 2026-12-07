@@ -55,14 +55,14 @@ export default async function EditorPage({
 
   return (
     <section className="content-section editor-page">
-      <p className="eyebrow"><Link href={`/${template.category}/${template.id}`}>Back to card</Link></p>
-      <h1>Personalise your card</h1>
-      <p className="editor-subtitle">{template.title}</p>
-      <ol className="editor-instructions" aria-label="How to personalise your card">
-        <li><span>1</span> Upload your photo.</li>
-        <li><span>2</span> Write your name and message.</li>
-        <li><span>3</span> Download and share.</li>
-      </ol>
+      <div className="editor-topbar">
+        <Link className="editor-back-link" href={`/${template.category}`}>
+          ← All {template.occasion} Cards
+        </Link>
+        <div className="editor-title-wrap">
+          <h1>{template.title}</h1>
+        </div>
+      </div>
       <EditorForm template={template} />
     </section>
   );

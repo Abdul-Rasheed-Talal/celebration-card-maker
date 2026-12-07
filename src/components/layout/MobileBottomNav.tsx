@@ -1,0 +1,111 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { OCCASION_GROUPS } from "@/lib/site";
+import type { NavCategory } from "@/lib/types";
+
+export default function MobileBottomNav({ categories }: { categories: NavCategory[] }) {
+  const pathname = usePathname();
+  const [occasionsOpen, setOccasionsOpen] = useState(false);
+
+  // Keep editor viewport completely uncluttered on mobile
+  if (pathname.startsWith("/editor/")) {
+    return null;
+  }
+
+  const bySlug = new Map(categories.map((c) => [c.slug, c]));
+
+  return (
+    <>
+      {occasionsOpen ? (
+        <div
+          className="mobile-sheet-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="All card occasions"
+          onClick={() => setOccasionsOpen(false)}
+        >
+          <div className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="mobile-sheet-handle" aria-hidden="true" />
+            <div className="mobile-sheet-header">
+              <strong>All 21 Occasions</strong>
+              <button
+                type="button"
+                className="mobile-sheet-close"
+                onClick={() => setOccasionsOpen(false)}
+                aria-label="Close occasions"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="mobile-sheet-body">
+              {OCCASION_GROUPS.filter((g) => g.key !== "all").map((group) => (
+                <div key={group.key} className="mobile-sheet-group">
+                  <p className="mobile-sheet-group-title">{group.label}</p>
+                  <div className="mobile-sheet-pills">
+                    {group.slugs.map((slug) => {
+                      const cat = bySlug.get(slug);
+                      if (!cat) return null;
+                      return (
+                        <Link
+                          key={slug}
+                          href={`/${cat.slug}`}
+                          onClick={() => setOccasionsOpen(false)}
+                        >
+                          {cat.event}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <Link href="/" className={pathname === "/" ? "mbn-active" : ""}>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" strokeLinejoin="round" />
+          </svg>
+          <span>Home</span>
+        </Link>
+
+        <button
+          type="button"
+          className={occasionsOpen ? "mbn-active" : ""}
+          onClick={() => setOccasionsOpen((open) => !open)}
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.8" />
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" />
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" />
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" />
+          </svg>
+          <span>Occasions</span>
+        </button>
+
+        <Link
+          href="/editor/birthday-ornate-floral-frame-01"
+          className="mbn-create"
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+          </svg>
+          <span>Create</span>
+        </Link>
+
+        <Link href="/guides" className={pathname.startsWith("/guides") ? "mbn-active" : ""}>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" strokeLinejoin="round" />
+            <path d="M8 7.5h8M8 11.5h6" strokeLinecap="round" />
+          </svg>
+          <span>Guides</span>
+        </Link>
+      </nav>
+    </>
+  );
+}

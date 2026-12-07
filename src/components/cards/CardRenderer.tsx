@@ -1,13 +1,14 @@
 import Image from "next/image";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import { memo, type PointerEvent as ReactPointerEvent } from "react";
 import type {
+  CardFontStyle,
   CardLayerKey,
   CardTemplate,
   CardTextKey,
   LayerPosition,
   PhotoTransform,
 } from "@/lib/types";
-import { getOverlayBackgroundSrc } from "@/lib/photo-window";
+import { getOverlayBackgroundSrc, getPhotoWindowStyle } from "@/lib/photo-window";
 
 type Props = {
   template: CardTemplate;
@@ -18,25 +19,48 @@ type Props = {
   positions?: Partial<Record<CardLayerKey, LayerPosition>>;
   photoTransform?: PhotoTransform;
   textSizes?: Partial<Record<CardTextKey, number>>;
+  textColors?: Partial<Record<CardTextKey, string>>;
+  fontStyle?: CardFontStyle;
   onLayerPointerDown?: (
     event: ReactPointerEvent<HTMLElement>,
     layer: CardLayerKey,
     mode: "move" | "resize" | "pan",
   ) => void;
+  onEmptyPhotoClick?: () => void;
   eager?: boolean;
   className?: string;
 };
 
-export default function CardRenderer({
+function resolveFontFamily(defaultFont: string, key: CardTextKey, fontStyle?: CardFontStyle): string {
+  if (fontStyle === "script" && (key === "title" || key === "name")) {
+    return "var(--font-script), var(--font-playfair), Georgia, serif";
+  }
+  if (fontStyle === "modern") {
+    return "var(--font-inter), system-ui, sans-serif";
+  }
+  if (fontStyle === "classic") {
+    return key === "title" || key === "name"
+      ? "var(--font-playfair), Georgia, serif"
+      : "var(--font-inter), system-ui, sans-serif";
+  }
+  return defaultFont === "Playfair Display"
+    ? "var(--font-playfair), Georgia, serif"
+    : "var(--font-inter), system-ui, sans-serif";
+}
+
+function CardRenderer({
   template,
   values = {},
   photoSrc,
   editable = false,
   activeLayer = null,
   positions = {},
-  photoTransform = { x: 0, y: 0, scale: 1 },
+  photoTransform = { x: 0, y: 0, scale: 1, rotate: 0, fit: "cover", focalY: 32 },
   textSizes = {},
+  textColors = {},
+  fontStyle,
   onLayerPointerDown,
+  onEmptyPhotoClick,
   eager = false,
   className = "",
 }: Props) {
@@ -51,67 +75,103 @@ export default function CardRenderer({
     onLayerPointerDown(event, layer, mode);
   };
 
+  const windowStyle = template.photoWindow ? getPhotoWindowStyle(template.photoWindow) : undefined;
+  const fitMode = photoTransform.fit ?? "cover";
+  const rotateDeg = photoTransform.rotate ?? 0;
+  const focalY = photoTransform.focalY ?? 32;
+  const isDarkCard = template.texts.some((t) => t.color.toUpperCase().startsWith("#FF") || t.color.toUpperCase().startsWith("#F"));
+
+  const useOverlay = (editable || Boolean(photoSrc)) && Boolean(template.photoWindow);
+
   return (
     <div
       className={`card-canvas ${editable ? "card-canvas-editable" : ""} ${className}`}
       style={{ aspectRatio: `${template.width} / ${template.height}` }}
       aria-label={template.title}
     >
+      {/* Photo Layer: precisely positioned and clipped to template.photoWindow */}
       {template.photoWindow && (photoSrc || editable) ? (
         <div
           className={`card-photo-layer ${
             photoSrc ? "has-photo" : "photo-placeholder"
           } ${editable ? "card-photo-editable" : ""}`}
+          style={windowStyle}
           onPointerDown={
-            editable
+            editable && photoSrc
               ? (event) => handlePointerDown(event, "photo", "pan")
               : undefined
           }
+          onClick={editable && !photoSrc && onEmptyPhotoClick ? onEmptyPhotoClick : undefined}
         >
           {photoSrc ? (
-            <Image
-              src={photoSrc}
-              alt="Your uploaded photo"
-              fill
-              unoptimized
-              sizes="(max-width: 640px) 70vw, 400px"
-              className="card-photo-image"
-              style={{
-                transform: `translate(${photoTransform.x}%, ${photoTransform.y}%) scale(${photoTransform.scale})`,
-                transformOrigin: "center",
-              }}
-            />
+            <>
+              {/* Soft blurred backdrop when using Fit Whole Photo ("contain") */}
+              {fitMode === "contain" ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={photoSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="card-photo-backdrop"
+                />
+              ) : null}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photoSrc}
+                alt={editable ? "Your uploaded photo" : `${template.occasion} sample photo`}
+                className="card-photo-image"
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                style={{
+                  objectFit: fitMode,
+                  objectPosition: `50% ${focalY}%`,
+                  transform: `translate(${photoTransform.x}%, ${photoTransform.y}%) scale(${photoTransform.scale}) rotate(${rotateDeg}deg)`,
+                  transformOrigin: "center",
+                }}
+              />
+            </>
           ) : (
-            <span>Add photo</span>
+            <div className="photo-placeholder-inner">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <circle cx="12" cy="12" r="3.2" />
+                <path d="M8.5 5 10 3h4l1.5 2" />
+              </svg>
+              <span>Tap to add photo</span>
+            </div>
           )}
         </div>
       ) : null}
+
+      {/* Card Artwork / Transparent Frame Overlay */}
       <Image
-        src={editable ? getOverlayBackgroundSrc(template.background) : template.background}
+        src={useOverlay ? getOverlayBackgroundSrc(template.background) : template.background}
         alt={template.alt}
         width={template.width}
         height={template.height}
-        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 40vw, 22vw"
-        priority={eager}
+        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 42vw, 24vw"
+        preload={eager}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
         unoptimized
-        className={`card-background ${editable ? "card-overlay" : ""}`}
+        className={`card-background ${useOverlay ? "card-overlay" : ""}`}
         style={editable ? { pointerEvents: "none" } : undefined}
       />
-      {editable && template.photoWindow && activeLayer === "photo" ? (
+
+      {/* Active Photo Selection Outline (hidden on export via .card-exporting) */}
+      {editable && template.photoWindow && activeLayer === "photo" && photoSrc ? (
         <span
           className="card-photo-window-selection"
           aria-hidden="true"
-          style={{
-            left: `${template.photoWindow.x}%`,
-            top: `${template.photoWindow.y}%`,
-            width: `${template.photoWindow.width}%`,
-            height: `${template.photoWindow.height}%`,
-          }}
+          style={windowStyle}
         />
       ) : null}
+
+      {/* Editable Typography Layers */}
       {template.texts.map((text) => {
         const content = values[text.key] ?? text.default;
-        if (!content) return null;
+        if (!content || !content.trim()) return null;
         const position = positions[text.key] ?? { x: text.x, y: text.y };
         const translate =
           text.align === "center"
@@ -120,23 +180,24 @@ export default function CardRenderer({
               ? "translateX(-100%)"
               : undefined;
 
+        const baseSize = textSizes[text.key] ?? text.size;
+        const scriptBoost = fontStyle === "script" && (text.key === "title" || text.key === "name") ? 1.18 : 1;
+        const fontSizeCqw = (baseSize * scriptBoost) / 9.2;
+
         return (
           <span
             key={text.key}
             className={`card-text card-text-${text.key} ${
-              editable ? "card-text-editable" : ""
-            } ${
+              isDarkCard ? "card-text-on-dark" : "card-text-on-light"
+            } ${editable ? "card-text-editable" : ""} ${
               editable && activeLayer === text.key ? "card-layer-selected" : ""
             }`}
             style={{
               left: `${position.x}%`,
               top: `${position.y}%`,
-              color: text.color,
-              fontFamily:
-                text.font === "Playfair Display"
-                  ? "var(--font-playfair)"
-                  : "var(--font-inter)",
-              fontSize: `${(textSizes[text.key] ?? text.size) / 10.8}cqw`,
+              color: textColors[text.key] ?? text.color,
+              fontFamily: resolveFontFamily(text.font, text.key, fontStyle),
+              fontSize: `${fontSizeCqw}cqw`,
               textAlign: text.align,
               transform: translate,
             }}
@@ -161,3 +222,5 @@ export default function CardRenderer({
     </div>
   );
 }
+
+export default memo(CardRenderer);

@@ -2,66 +2,67 @@
   "id": "get-well-botanical-photo-03",
   "occasion": "Get Well Soon",
   "category": "get-well-cards",
-  "title": "Get Well Soon Botanical Photo Card 3",
+  "title": "Get Well Soon Modern Gallery Mat Card",
   "isPremium": false,
   "background": "/templates/get-well-cards/get-well-botanical-photo-03.webp",
-  "width": 500,
-  "height": 1000,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Get Well Soon",
       "x": 50,
-      "y": 14,
+      "y": 7.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 48,
+      "color": "#1C302D",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 40,
+      "color": "#1C302D",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Thinking of you and wishing you comfort and brighter days.",
+      "default": "Thinking of you and wishing you gentle rest and brighter days ahead.",
       "x": 50,
-      "y": 89,
+      "y": 80.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 23,
+      "color": "#576E6A",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
       "size": 18,
-      "color": "#FFF7E5",
+      "color": "#576E6A",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 62,
-    "height": 45,
+    "y": 42,
+    "width": 70,
+    "height": 48,
     "shape": "rounded"
   },
-  "alt": "Get Well Soon greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 19,
-    "y": 12,
-    "width": 62,
-    "height": 58,
-    "shape": "arch"
-  }
+    "x": 15,
+    "y": 18,
+    "width": 70,
+    "height": 48,
+    "radius": 5,
+    "shape": "rounded-rect"
+  },
+  "alt": "Get Well Soon modern gallery mat greeting card template with custom photo frame"
 }

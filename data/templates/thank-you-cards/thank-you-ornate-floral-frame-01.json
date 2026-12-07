@@ -2,67 +2,66 @@
   "id": "thank-you-ornate-floral-frame-01",
   "occasion": "Thank You",
   "category": "thank-you-cards",
-  "title": "Thank You Ornate Floral Frame Card 1",
+  "title": "Thank You Botanical Arch Frame Card",
   "isPremium": false,
   "background": "/templates/thank-you-cards/thank-you-ornate-floral-frame-01.webp",
-  "width": 500,
-  "height": 700,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Thank You",
       "x": 50,
-      "y": 14,
+      "y": 5.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#FFF8EA",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 73,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#F2D488",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Thank you for your kindness. It means a great deal.",
+      "default": "Your kindness and thoughtfulness truly mean more than words can say.",
       "x": 50,
-      "y": 89,
+      "y": 81.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#F5F2EA",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 91.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#E6CFA0",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 60,
-    "height": 44,
+    "y": 41,
+    "width": 64,
+    "height": 52,
     "shape": "oval"
   },
-  "alt": "Thank You greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
-    "x": 20,
-    "y": 20,
-    "width": 60,
-    "height": 50,
-    "shape": "rounded-rect",
-    "radius": 4
-  }
+    "x": 18,
+    "y": 15,
+    "width": 64,
+    "height": 52,
+    "shape": "arch"
+  },
+  "alt": "Thank You botanical arch frame greeting card template with custom photo frame"
 }

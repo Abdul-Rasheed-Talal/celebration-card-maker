@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/layout/AdSlot";
-import { getCategories, getGuides } from "@/lib/api-client";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import TemplateGallery from "@/components/cards/TemplateGallery";
+import JsonLd from "@/components/seo/JsonLd";
+import { getCategories, getGuides, getTemplates } from "@/lib/api-client";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export async function generateStaticParams() {
   const guides = await getGuides();
@@ -18,9 +22,15 @@ export async function generateMetadata({
   const guide = (await getGuides()).find((item) => item.slug === slug);
   if (!guide) return {};
   return {
-    title: { absolute: `${guide.title} | QuickCard Guides` },
+    title: { absolute: `${guide.title} | ${SITE_NAME}` },
     description: guide.intro,
     alternates: { canonical: `/guides/${slug}` },
+    openGraph: {
+      type: "article",
+      title: guide.title,
+      description: guide.intro,
+      url: `/guides/${slug}`,
+    },
   };
 }
 
@@ -37,35 +47,85 @@ export default async function GuidePage({
     : null;
   if (!guide || !category) notFound();
 
+  const [templates] = await Promise.all([getTemplates(category.slug)]);
+  const otherGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 4);
+  const siteUrl = getSiteUrl();
+
   return (
     <article className="content-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: guide.title,
+          description: guide.intro,
+          author: { "@type": "Organization", name: SITE_NAME },
+          publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
+          mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`,
+        }}
+      />
+
       <section className="content-section guide-content">
-        <p className="eyebrow">Card-making guide</p>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Wording Guides", href: "/guides" },
+            { label: category.event },
+          ]}
+        />
+        <p className="eyebrow">Wording guide · {guide.readTime}</p>
         <h1>{guide.title}</h1>
-        <p>{guide.intro}</p>
+        <p className="guide-intro">{guide.intro}</p>
       </section>
-      <div className="page-width"><AdSlot /></div>
+
+      <div className="page-width">
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE} format="horizontal" />
+      </div>
+
       <section className="content-section guide-content">
-        <h2>Make the message your own</h2>
-        <p>
-          Start with the relationship and the occasion. A specific detail, a
-          shared memory, or a thoughtful hope for the months ahead can make a
-          short greeting feel more personal than a long generic note. Keep the
-          wording natural, and choose a tone that will feel comfortable to the
-          person receiving it.
-        </p>
-        <h2>Choose a design and personalise it</h2>
-        <p>
-          Browse the {category.name.toLowerCase()} collection, then add a name,
-          your own greeting, and an optional date. You can also add a photo; it
-          stays in your browser while you edit. Preview the result, download a
-          PNG or JPG, and share it with the recipient.
-        </p>
-        <Link className="button button-primary" href={`/${category.slug}`}>
-          Browse {category.name}
-        </Link>
+        {guide.sections.map((section) => (
+          <div key={section.heading} className="guide-block">
+            <h2>{section.heading}</h2>
+            <p>{section.body}</p>
+            {section.examples && section.examples.length > 0 ? (
+              <ul className="guide-examples">
+                {section.examples.map((example) => (
+                  <li key={example}>“{example}”</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ))}
+
+        <div className="guide-cta-box">
+          <h2>Turn your message into a personalised card</h2>
+          <p>
+            Pick any free {category.name.toLowerCase()} template below, paste or adapt your
+            favourite message, add an optional photo, and download a crisp HD card in seconds.
+          </p>
+          <Link className="button button-primary" href={`/${category.slug}`}>
+            Browse all {category.name}
+          </Link>
+        </div>
       </section>
-      <div className="page-width"><AdSlot /></div>
+
+      <div className="page-width">
+        <TemplateGallery
+          templates={templates.slice(0, 4)}
+          heading={`Free ${category.name} ready to personalise`}
+        />
+      </div>
+
+      <section className="content-section">
+        <h2>More wording guides</h2>
+        <div className="text-link-row">
+          {otherGuides.map((other) => (
+            <Link key={other.slug} href={`/guides/${other.slug}`}>
+              {other.title}
+            </Link>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

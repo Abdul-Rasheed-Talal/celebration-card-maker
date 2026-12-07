@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import CardRenderer from "@/components/cards/CardRenderer";
 import TemplateGallery from "@/components/cards/TemplateGallery";
 import AdSlot from "@/components/layout/AdSlot";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
 import { getCategories, getTemplate, getTemplates } from "@/lib/api-client";
+import { getMessageIdeas } from "@/lib/message-ideas";
+import { getSamplePreview } from "@/lib/sample-previews";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export async function generateStaticParams() {
   const categories = await getCategories();
@@ -28,8 +33,8 @@ export async function generateMetadata({
   const { category, template: id } = await params;
   const card = await getTemplate(category, id);
   if (!card) return {};
-  const title = `${card.title} | QuickCard`;
-  const description = `Personalise ${card.title} with your own name, message, optional date or photo, then download it free.`;
+  const title = `${card.title} — Free Personalised Template | ${SITE_NAME}`;
+  const description = `Personalise ${card.title} online for free. Add your own name, message, font style${card.photoWindow ? ", and photo" : ""}, then download in 1080×1440 HD with no watermark.`;
   return {
     title: { absolute: title },
     description,
@@ -62,33 +67,113 @@ export default async function TemplatePage({
   ]);
   if (!template || !category) notFound();
 
-  const related = templates.filter((item) => item.id !== template.id).slice(0, 6);
+  const related = templates.filter((item) => item.id !== template.id);
+  const ideas = getMessageIdeas(category.slug);
+  const sample = getSamplePreview(template);
+  const siteUrl = getSiteUrl();
+
   return (
     <article className="content-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: template.title,
+          description: `Free ${category.event.toLowerCase()} greeting card template you can personalise and download in HD.`,
+          image: `${siteUrl}${template.background}`,
+          url: `${siteUrl}/${category.slug}/${template.id}`,
+          isAccessibleForFree: true,
+          creator: { "@type": "Organization", name: SITE_NAME },
+        }}
+      />
+
       <div className="content-section template-detail">
-        <p className="eyebrow"><Link href={`/${category.slug}`}>{category.name}</Link></p>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: category.name, href: `/${category.slug}` },
+            { label: template.title },
+          ]}
+        />
+
         <div className="template-detail-grid">
-          <CardRenderer template={template} eager />
-          <div>
+          <div className="template-detail-preview">
+            <CardRenderer
+              template={template}
+              photoSrc={sample.photoSrc || undefined}
+              values={sample.values}
+              eager
+            />
+          </div>
+
+          <div className="template-detail-info">
+            <p className="eyebrow">{category.name}</p>
             <h1>{template.title}</h1>
             <p>
-              This original {category.event.toLowerCase()} design pairs a {template.title.split(" ").slice(2, 4).join(" ").toLowerCase()} look with an easy-to-read greeting. Add a personal name and message, include a date or photo if you like, and preview your card before downloading.
+              Personalise this free {category.event.toLowerCase()} card directly in your browser.
+              Customise the headline, recipient name, personal message, typography style
+              {template.photoWindow
+                ? ", and fit your own photo smoothly inside the framed window"
+                : " — no photo required"}
+              . Download an unwatermarked 1080×1440 HD image ready for WhatsApp, email, or home
+              printing.
             </p>
-            {template.isPremium ? (
-              <p className="premium-label">Premium · coming soon</p>
-            ) : (
-              <Link className="button button-primary" href={`/editor/${template.id}`}>
-                Edit this card
+
+            <ul className="template-specs">
+              <li>
+                <strong>Format:</strong> 1080 × 1440 HD PNG &amp; JPG
+              </li>
+              <li>
+                <strong>Photo slot:</strong>{" "}
+                {template.photoWindow
+                  ? `Custom ${template.photoWindow.shape.replace("-", " ")} photo frame with zoom & pan`
+                  : "Illustrated keepsake (no photo needed)"}
+              </li>
+              <li>
+                <strong>Privacy:</strong> 100% browser-based · never uploaded
+              </li>
+              <li>
+                <strong>Price:</strong> Free · no watermark · no sign-up
+              </li>
+            </ul>
+
+            <div className="template-cta-row">
+              {template.isPremium ? (
+                <p className="premium-label">Premium · coming soon</p>
+              ) : (
+                <Link className="button button-primary" href={`/editor/${template.id}`}>
+                  Personalise This Card Free
+                </Link>
+              )}
+              <Link className="button button-secondary" href={`/${category.slug}`}>
+                View all {category.name}
               </Link>
-            )}
+            </div>
           </div>
         </div>
       </div>
-      <div className="page-width"><AdSlot /></div>
-      <div className="content-section">
-        <TemplateGallery templates={related} heading="More designs you might like" />
+
+      <div className="page-width">
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_TEMPLATE} format="horizontal" />
       </div>
-      <div className="page-width"><AdSlot /></div>
+
+      <section className="content-section">
+        <h2>Message ideas for this {category.event.toLowerCase()} card</h2>
+        <ul className="guide-examples">
+          {ideas.map((idea) => (
+            <li key={idea.tone}>
+              <strong>{idea.tone}:</strong> “{idea.text}”
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="content-section">
+        <TemplateGallery
+          templates={related}
+          heading={`More ${category.name.toLowerCase()} you might like`}
+        />
+      </div>
     </article>
   );
 }

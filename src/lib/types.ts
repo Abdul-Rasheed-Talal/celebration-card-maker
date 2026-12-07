@@ -3,10 +3,13 @@ export type CategoryFaq = {
   answer: string;
 };
 
-export type CardCategory = {
+export type NavCategory = {
   slug: string;
   name: string;
   event: string;
+};
+
+export type CardCategory = NavCategory & {
   title: string;
   description: string;
   intro: string;
@@ -51,11 +54,18 @@ export type LayerPosition = {
   y: number;
 };
 
+export type PhotoFitMode = "cover" | "contain";
+
 export type PhotoTransform = {
   x: number;
   y: number;
   scale: number;
+  rotate?: number;
+  fit?: PhotoFitMode;
+  focalY?: number;
 };
+
+export type CardFontStyle = "classic" | "modern" | "script";
 
 export type CardTemplate = {
   id: string;

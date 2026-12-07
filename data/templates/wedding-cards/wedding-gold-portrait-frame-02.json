@@ -2,66 +2,66 @@
   "id": "wedding-gold-portrait-frame-02",
   "occasion": "Wedding",
   "category": "wedding-cards",
-  "title": "Wedding Golden Portrait Frame Card 2",
+  "title": "Wedding Golden Medallion Frame Card",
   "isPremium": false,
   "background": "/templates/wedding-cards/wedding-gold-portrait-frame-02.webp",
-  "width": 400,
-  "height": 800,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Wedding Day",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#1C2B26",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 70,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#7E9489",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Wishing you a lifetime of care, laughter, and partnership.",
+      "default": "Wishing you a lifetime of love, partnership, and unforgettable moments.",
       "x": 50,
-      "y": 89,
+      "y": 79,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#5C6B65",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#5C6B65",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 58,
-    "height": 42,
+    "y": 40.5,
+    "width": 60,
+    "height": 45,
     "shape": "circle"
   },
-  "alt": "Wedding greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 20,
-    "y": 30.0,
+    "y": 18,
     "width": 60,
-    "height": 30.0,
+    "height": 45,
     "shape": "circle"
-  }
+  },
+  "alt": "Wedding golden medallion frame greeting card template with custom photo frame"
 }

@@ -5,63 +5,112 @@ import type { CardCategory, CardTemplate } from "./types";
 const root = process.cwd();
 const templateRoot = path.join(root, "data", "templates");
 const contentPath = path.join(root, "data", "content", "categories.json");
+const SAFE_SLUG_RE = /^[a-z0-9-]+$/i;
 
-export async function listCategories(): Promise<CardCategory[]> {
-  const contents = await readFile(contentPath, "utf8");
-  return JSON.parse(contents) as CardCategory[];
+function isNotFoundError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error.code === "ENOENT" || error.code === "ENOTDIR")
+  );
 }
 
-export async function listTemplates(category?: string): Promise<CardTemplate[]> {
-  const categories = category
-    ? [{ slug: category }]
-    : await listCategories();
+type TemplateStore = {
+  categories: CardCategory[];
+  byCategory: Map<string, CardTemplate[]>;
+  byId: Map<string, CardTemplate>;
+  allTemplates: CardTemplate[];
+};
 
-  const templates = await Promise.all(
+let storePromise: Promise<TemplateStore> | null = null;
+
+async function loadStore(): Promise<TemplateStore> {
+  const contents = await readFile(contentPath, "utf8");
+  const categories = JSON.parse(contents) as CardCategory[];
+  const byCategory = new Map<string, CardTemplate[]>();
+  const byId = new Map<string, CardTemplate>();
+
+  await Promise.all(
     categories.map(async ({ slug }) => {
       const directory = path.join(templateRoot, slug);
-      const files = await readdir(directory);
-      return Promise.all(
+      let files: string[];
+      try {
+        files = await readdir(directory);
+      } catch (error) {
+        if (isNotFoundError(error)) {
+          byCategory.set(slug, []);
+          return;
+        }
+        throw error;
+      }
+
+      const items = await Promise.all(
         files
           .filter((file) => file.endsWith(".json"))
           .map(async (file) => {
-            const contents = await readFile(path.join(directory, file), "utf8");
-            return JSON.parse(contents) as CardTemplate;
+            const raw = await readFile(path.join(directory, file), "utf8");
+            return JSON.parse(raw) as CardTemplate;
           }),
       );
+
+      items.sort((left, right) => left.id.localeCompare(right.id));
+      byCategory.set(slug, items);
+      for (const template of items) {
+        byId.set(template.id, template);
+      }
     }),
   );
 
-  return templates.flat().sort((left, right) => left.title.localeCompare(right.title));
+  const allTemplates = Array.from(byCategory.values())
+    .flat()
+    .sort((left, right) => left.id.localeCompare(right.id));
+
+  return { categories, byCategory, byId, allTemplates };
+}
+
+function getStore(): Promise<TemplateStore> {
+  if (!storePromise) {
+    storePromise = loadStore().catch((error) => {
+      storePromise = null;
+      throw error;
+    });
+  }
+  return storePromise;
+}
+
+export async function listCategories(): Promise<CardCategory[]> {
+  const store = await getStore();
+  return store.categories;
+}
+
+export async function listTemplates(category?: string): Promise<CardTemplate[]> {
+  if (category && !SAFE_SLUG_RE.test(category)) {
+    return [];
+  }
+  const store = await getStore();
+  if (!category) {
+    return store.allTemplates;
+  }
+  return store.byCategory.get(category) ?? [];
 }
 
 export async function findTemplate(
   category: string,
   templateId: string,
 ): Promise<CardTemplate | null> {
-  try {
-    const contents = await readFile(
-      path.join(templateRoot, category, `${templateId}.json`),
-      "utf8",
-    );
-    return JSON.parse(contents) as CardTemplate;
-  } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code === "ENOENT"
-    ) {
-      return null;
-    }
-    throw error;
+  if (!SAFE_SLUG_RE.test(category) || !SAFE_SLUG_RE.test(templateId)) {
+    return null;
   }
+  const store = await getStore();
+  const match = store.byId.get(templateId);
+  return match && match.category === category ? match : null;
 }
 
 export async function findTemplateById(templateId: string): Promise<CardTemplate | null> {
-  const categories = await listCategories();
-  for (const category of categories) {
-    const template = await findTemplate(category.slug, templateId);
-    if (template) return template;
+  if (!SAFE_SLUG_RE.test(templateId)) {
+    return null;
   }
-  return null;
+  const store = await getStore();
+  return store.byId.get(templateId) ?? null;
 }

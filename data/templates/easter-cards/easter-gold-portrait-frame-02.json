@@ -2,66 +2,66 @@
   "id": "easter-gold-portrait-frame-02",
   "occasion": "Easter",
   "category": "easter-cards",
-  "title": "Easter Golden Portrait Frame Card 2",
+  "title": "Easter Golden Medallion Frame Card",
   "isPremium": false,
   "background": "/templates/easter-cards/easter-gold-portrait-frame-02.webp",
-  "width": 440,
-  "height": 880,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Easter",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#21332C",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 70,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#7A9E7E",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Wishing you a peaceful and cheerful Easter.",
+      "default": "Wishing you a bright, peaceful spring filled with hope and joy.",
       "x": 50,
-      "y": 89,
+      "y": 79,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#5B6E66",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#5B6E66",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 58,
-    "height": 42,
+    "y": 40.5,
+    "width": 60,
+    "height": 45,
     "shape": "circle"
   },
-  "alt": "Easter greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 12,
+    "x": 20,
     "y": 18,
-    "width": 76,
-    "height": 55,
-    "shape": "heart"
-  }
+    "width": 60,
+    "height": 45,
+    "shape": "circle"
+  },
+  "alt": "Easter golden medallion frame greeting card template with custom photo frame"
 }

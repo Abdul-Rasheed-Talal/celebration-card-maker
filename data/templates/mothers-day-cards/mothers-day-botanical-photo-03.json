@@ -2,66 +2,67 @@
   "id": "mothers-day-botanical-photo-03",
   "occasion": "Mother’s Day",
   "category": "mothers-day-cards",
-  "title": "Mother’s Day Botanical Photo Card 3",
+  "title": "Mother’s Day Modern Gallery Mat Card",
   "isPremium": false,
   "background": "/templates/mothers-day-cards/mothers-day-botanical-photo-03.webp",
-  "width": 440,
-  "height": 880,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Mother's Day",
       "x": 50,
-      "y": 14,
+      "y": 7.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 48,
+      "color": "#301B24",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 40,
+      "color": "#301B24",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Sending love and gratitude for all that you do.",
+      "default": "Sending love and heartfelt gratitude for all the warmth you share.",
       "x": 50,
-      "y": 89,
+      "y": 80.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 23,
+      "color": "#70535F",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
       "size": 18,
-      "color": "#FFF7E5",
+      "color": "#70535F",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 62,
-    "height": 45,
+    "y": 42,
+    "width": 70,
+    "height": 48,
     "shape": "rounded"
   },
-  "alt": "Mother’s Day greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 19,
-    "y": 16,
-    "width": 62,
-    "height": 55,
-    "shape": "oval"
-  }
+    "x": 15,
+    "y": 18,
+    "width": 70,
+    "height": 48,
+    "radius": 5,
+    "shape": "rounded-rect"
+  },
+  "alt": "Mother’s Day modern gallery mat greeting card template with custom photo frame"
 }

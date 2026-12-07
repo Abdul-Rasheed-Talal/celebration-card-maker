@@ -2,66 +2,66 @@
   "id": "thinking-of-you-gold-portrait-frame-02",
   "occasion": "Thinking of You",
   "category": "thinking-of-you-cards",
-  "title": "Thinking of You Golden Portrait Frame Card 2",
+  "title": "Thinking of You Golden Medallion Frame Card",
   "isPremium": false,
   "background": "/templates/thinking-of-you-cards/thinking-of-you-gold-portrait-frame-02.webp",
-  "width": 500,
-  "height": 1000,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Thinking of You",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#1D2C36",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 70,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#628296",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Just a note to say you are on my mind.",
+      "default": "Just a warm note to let you know you are on my mind today.",
       "x": 50,
-      "y": 89,
+      "y": 79,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#576873",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#576873",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 58,
-    "height": 42,
+    "y": 40.5,
+    "width": 60,
+    "height": 45,
     "shape": "circle"
   },
-  "alt": "Thinking of You greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
-    "x": 19,
-    "y": 16,
-    "width": 62,
-    "height": 55,
-    "shape": "oval"
-  }
+    "x": 20,
+    "y": 18,
+    "width": 60,
+    "height": 45,
+    "shape": "circle"
+  },
+  "alt": "Thinking of You golden medallion frame greeting card template with custom photo frame"
 }

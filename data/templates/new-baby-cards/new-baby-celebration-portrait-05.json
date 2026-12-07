@@ -2,50 +2,50 @@
   "id": "new-baby-celebration-portrait-05",
   "occasion": "New Baby",
   "category": "new-baby-cards",
-  "title": "New Baby Celebration Portrait Card 5",
+  "title": "New Baby Illustrated Keepsake Card",
   "isPremium": false,
   "background": "/templates/new-baby-cards/new-baby-celebration-portrait-05.webp",
-  "width": 500,
-  "height": 1000,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Welcome Little One",
       "x": 50,
-      "y": 14,
+      "y": 46,
       "font": "Playfair Display",
       "size": 58,
-      "color": "#FFF7E5",
+      "color": "#1D303A",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 57,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#7D9FB0",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Wishing your family gentle days and many joyful moments.",
+      "default": "Wishing your growing family gentle days and endless joyful moments.",
       "x": 50,
-      "y": 89,
+      "y": 67.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 26,
+      "color": "#5A6E78",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 80.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 20,
+      "color": "#5A6E78",
       "align": "center"
     }
   ],
@@ -56,12 +56,6 @@
     "height": 44,
     "shape": "oval"
   },
-  "alt": "New Baby greeting card featuring celebration portrait, design 5",
-  "photoWindow": {
-    "x": 19,
-    "y": 16,
-    "width": 62,
-    "height": 55,
-    "shape": "oval"
-  }
+  "photoWindow": null,
+  "alt": "New Baby illustrated keepsake greeting card template with botanical illustration"
 }

@@ -2,50 +2,50 @@
   "id": "sympathy-celebration-portrait-05",
   "occasion": "Sympathy",
   "category": "sympathy-cards",
-  "title": "Sympathy Celebration Portrait Card 5",
+  "title": "Sympathy Illustrated Keepsake Card",
   "isPremium": false,
   "background": "/templates/sympathy-cards/sympathy-celebration-portrait-05.webp",
-  "width": 500,
-  "height": 1000,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "With Deepest Sympathy",
       "x": 50,
-      "y": 14,
+      "y": 46,
       "font": "Playfair Display",
       "size": 58,
-      "color": "#FFF7E5",
+      "color": "#232C30",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 57,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#6F838A",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Holding you in our thoughts and sending heartfelt care.",
+      "default": "Holding you close in our thoughts and sending heartfelt care and comfort.",
       "x": 50,
-      "y": 89,
+      "y": 67.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 26,
+      "color": "#5F6A6E",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 80.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 20,
+      "color": "#5F6A6E",
       "align": "center"
     }
   ],
@@ -56,12 +56,6 @@
     "height": 44,
     "shape": "oval"
   },
-  "alt": "Sympathy greeting card featuring celebration portrait, design 5",
-  "photoWindow": {
-    "x": 12,
-    "y": 18,
-    "width": 76,
-    "height": 55,
-    "shape": "heart"
-  }
+  "photoWindow": null,
+  "alt": "Sympathy illustrated keepsake greeting card template with botanical illustration"
 }

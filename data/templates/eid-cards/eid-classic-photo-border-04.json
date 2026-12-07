@@ -2,66 +2,67 @@
   "id": "eid-classic-photo-border-04",
   "occasion": "Eid",
   "category": "eid-cards",
-  "title": "Eid Classic Photo Border Card 4",
+  "title": "Eid Heritage Foil Border Card",
   "isPremium": false,
   "background": "/templates/eid-cards/eid-classic-photo-border-04.webp",
-  "width": 400,
-  "height": 600,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Eid Mubarak",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 50,
+      "color": "#FFF8EA",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 73,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#F2D488",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Eid Mubarak. Wishing you peace, joy, and many blessings.",
+      "default": "Wishing you and your family peace, joy, and countless blessings.",
       "x": 50,
-      "y": 89,
+      "y": 81.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#F2EFE9",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 91,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#DFC896",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 64,
-    "height": 46,
+    "y": 41.5,
+    "width": 66,
+    "height": 49,
     "shape": "rounded"
   },
-  "alt": "Eid greeting card featuring classic photo border, design 4",
   "photoWindow": {
-    "x": 20,
-    "y": 25.0,
-    "width": 60,
-    "height": 40.0,
-    "shape": "circle"
-  }
+    "x": 17,
+    "y": 17,
+    "width": 66,
+    "height": 49,
+    "radius": 2,
+    "shape": "rounded-rect"
+  },
+  "alt": "Eid heritage foil border greeting card template with custom photo frame"
 }

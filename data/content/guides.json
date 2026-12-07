@@ -1,26 +1,234 @@
 [
   {
+    "slug": "birthday-card-messages",
+    "title": "What to Write in a Birthday Card (Personal, Warm & Short Ideas)",
+    "category": "birthday-cards",
+    "readTime": "4 min read",
+    "intro": "A memorable birthday card rarely needs a whole page of writing. Two honest sentences that sound like you — paired with a shared memory or a genuine wish for the year ahead — always land better than a generic rhyme.",
+    "sections": [
+      {
+        "heading": "Birthday wishes for close friends",
+        "body": "Reference a specific habit, inside joke, or highlight from the past year so the card could only have been written for them.",
+        "examples": [
+          "Happy birthday! Thank you for another year of honest advice, good coffee, and laughing until we forget what we were talking about.",
+          "Wishing you a year full of the good surprises you deserve — so grateful to have you in my corner.",
+          "Here is to another trip around the sun and many more dinners where we stay until closing time."
+        ]
+      },
+      {
+        "heading": "Warm messages for family members",
+        "body": "For parents, siblings, or relatives, naming one thing you appreciate about their support makes the greeting feel grounded and sincere.",
+        "examples": [
+          "Happy birthday! Thank you for always making home feel like the easiest place in the world to be.",
+          "Wishing you a calm, joyful day surrounded by the people who love you most.",
+          "So proud to be in your family. Hope this new year brings you good health and plenty of rest."
+        ]
+      },
+      {
+        "heading": "Polite birthday notes for colleagues",
+        "body": "Keep workplace greetings upbeat, concise, and appreciative of working together.",
+        "examples": [
+          "Wishing you a very happy birthday and a rewarding year ahead!",
+          "Hope you get to switch off and celebrate properly today — it is always a pleasure working with you.",
+          "Happy birthday! Wishing you a great day and continued success in everything coming up."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "eid-wishes-and-card-ideas",
-    "title": "Eid Wishes and Card Ideas",
+    "title": "Eid Mubarak Wishes & Greeting Card Messages for Family and Friends",
     "category": "eid-cards",
-    "intro": "A sincere Eid greeting can be brief and still feel personal. Choose words that reflect your relationship, add a name, and mention a shared tradition or a hope for the year ahead. These ideas can help you write a message that feels warm and respectful."
+    "readTime": "4 min read",
+    "intro": "Whether you are celebrating Eid al-Fitr or Eid al-Adha together or across time zones, a thoughtful personalised card lets family, friends, and colleagues know they are in your prayers and thoughts.",
+    "sections": [
+      {
+        "heading": "Traditional and heartfelt Eid wishes for family",
+        "body": "Focus on peace, gratitude, family warmth, and blessings for the months ahead.",
+        "examples": [
+          "Eid Mubarak! May this blessed day fill your home with peace, laughter, and lasting barakah.",
+          "Wishing you and your family a joyful Eid full of warm gatherings, sweet treats, and answered prayers.",
+          "Even from afar, you are always in our hearts and prayers. Sending our warmest Eid Mubarak to everyone at home."
+        ]
+      },
+      {
+        "heading": "Short Eid messages for friends and WhatsApp cards",
+        "body": "Clean, crisp wording works best on a photo card or illustrated greeting shared over messaging apps.",
+        "examples": [
+          "Eid Mubarak! Wishing you happiness, health, and bright days ahead.",
+          "May your Eid be as generous and warm as your friendship. Eid Mubarak!",
+          "Sending love, peace, and joyful wishes to you this Eid."
+        ]
+      },
+      {
+        "heading": "Respectful Eid greetings for colleagues and neighbours",
+        "body": "Simple, warm wishes are always welcomed in professional or community settings.",
+        "examples": [
+          "Wishing you and your family a peaceful and joyful Eid Mubarak.",
+          "Warmest wishes for a wonderful Eid celebration with your loved ones."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wedding-card-wishes",
+    "title": "What to Write in a Wedding Card: Classic, Modern & Short Wishes",
+    "category": "wedding-cards",
+    "readTime": "4 min read",
+    "intro": "Couples often keep their wedding cards for years. Keep your note warm, focused on both partners, and centred on the joy of celebrating their next chapter together.",
+    "sections": [
+      {
+        "heading": "Classic wedding wishes for any couple",
+        "body": "Timeless phrasing works well whether you know the couple closely or are attending as a family friend.",
+        "examples": [
+          "Wishing you both a lifetime of love, kindness, and laughter as you begin this new chapter together.",
+          "Congratulations on your wedding day! May the joy you feel today stay with you through every season ahead.",
+          "So honoured to celebrate your marriage. Wishing you endless happiness together."
+        ]
+      },
+      {
+        "heading": "Warm messages for close friends or siblings",
+        "body": "Mention how clearly they bring out the best in each other.",
+        "examples": [
+          "Watching the two of you build a life together has been such a joy. Here is to forever!",
+          "You two make partnership look effortless. Wishing you a marriage full of adventure, patience, and laughter."
+        ]
+      },
+      {
+        "heading": "If you cannot attend in person",
+        "body": "Send a personalised digital card the morning of the wedding so they know you are cheering from afar.",
+        "examples": [
+          "Sending all our love from afar on your wedding day — we cannot wait to celebrate with you in person soon!"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "anniversary-card-messages",
+    "title": "Anniversary Card Messages for Partners, Parents & Friends",
+    "category": "anniversary-cards",
+    "readTime": "3 min read",
+    "intro": "An anniversary marks both big milestones and the quiet everyday care that builds a shared life. Mentioning the specific year or a favourite memory instantly makes your card feel personal.",
+    "sections": [
+      {
+        "heading": "Messages for your partner or spouse",
+        "body": "Highlight one real detail from the past year — a trip, a quiet Sunday, or how they supported you.",
+        "examples": [
+          "Happy anniversary! Thank you for being my favourite person to come home to every single day.",
+          "Another year of building a life together, and I would still choose you all over again.",
+          "Here is to the memories behind us and every quiet morning still ahead."
+        ]
+      },
+      {
+        "heading": "Anniversary wishes for parents or another couple",
+        "body": "Celebrate the example they set and the warmth they bring to everyone around them.",
+        "examples": [
+          "Happy anniversary to a couple whose care for each other inspires everyone who knows them.",
+          "Wishing you both another year of good health, shared laughter, and new memories together."
+        ]
+      }
+    ]
   },
   {
     "slug": "christmas-card-messages",
-    "title": "Thoughtful Christmas Card Messages",
+    "title": "Thoughtful Christmas Card Messages for Family, Friends & Colleagues",
     "category": "christmas-cards",
-    "intro": "The best Christmas card message sounds like you. Consider whether you are writing to a close friend, a relative, or a colleague, then keep the tone and detail appropriate. A specific memory or thoughtful wish often says more than a long generic greeting."
+    "readTime": "4 min read",
+    "intro": "The best Christmas card feels like a warm check-in at the end of a busy year. Pair a photo from the year or a festive illustrated card with a short, sincere note tailored to who is reading it.",
+    "sections": [
+      {
+        "heading": "Cosy Christmas messages for family and friends",
+        "body": "Keep the tone relaxed and affectionate — especially if you have not seen each other recently.",
+        "examples": [
+          "Wishing you a peaceful Christmas, cosy evenings, and a bright start to the New Year.",
+          "Sending love from our home to yours this Christmas — hope we catch up properly in the New Year!",
+          "May your holidays be full of good food, unhurried conversations, and quiet moments of rest."
+        ]
+      },
+      {
+        "heading": "Warm, simple wishes for colleagues and clients",
+        "body": "Inclusive, appreciative language works seamlessly across teams and clients.",
+        "examples": [
+          "Thank you for a wonderful year of working together. Wishing you a restful holiday season and a bright New Year.",
+          "Warmest seasonal wishes to you and your family — see you in the New Year!"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "thank-you-card-wording",
+    "title": "How to Write a Sincere Thank You Card (With Ready Examples)",
+    "category": "thank-you-cards",
+    "readTime": "3 min read",
+    "intro": "A great thank you card follows a simple three-part rhythm: name what they gave or did, share how it helped or made you feel, and close warmly.",
+    "sections": [
+      {
+        "heading": "Thank you notes for gifts and hospitality",
+        "body": "Mentioning the specific gift or meal shows genuine appreciation.",
+        "examples": [
+          "Thank you so much for your generous gift — it was so thoughtful and we are already putting it to good use.",
+          "Thank you for hosting such a warm evening. The food and company were unforgettable."
+        ]
+      },
+      {
+        "heading": "Thank you messages for teachers, mentors, and colleagues",
+        "body": "Highlight the specific difference their patience or guidance made.",
+        "examples": [
+          "Thank you for your steady guidance and encouragement this year — it made a real difference.",
+          "I truly appreciate you taking the time to help out when it mattered most. Thank you!"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sympathy-card-messages",
+    "title": "What to Write in a Sympathy Card When Words Feel Difficult",
+    "category": "sympathy-cards",
+    "readTime": "4 min read",
+    "intro": "When someone is grieving, there is no perfect sentence that fixes the loss. What matters most is keeping your words gentle, sincere, and free of pressure to respond.",
+    "sections": [
+      {
+        "heading": "Gentle, comforting sympathy messages",
+        "body": "Keep your message brief and heartfelt. Mentioning the person's name or a kind quality they shared can bring quiet comfort.",
+        "examples": [
+          "Holding you close in our thoughts and wishing you comfort and strength in the days ahead.",
+          "There are no easy words, but please know we are thinking of you with deep care and sympathy.",
+          "So deeply sorry for your loss. We will always remember their warmth and kindness."
+        ]
+      },
+      {
+        "heading": "Offering practical care without adding pressure",
+        "body": "Let them know they do not need to reply.",
+        "examples": [
+          "Thinking of you and your family today. No need to reply — just wanted you to know you are surrounded by love."
+        ]
+      }
+    ]
   },
   {
     "slug": "new-year-wishes",
-    "title": "New Year Wishes to Share",
+    "title": "New Year Wishes & Card Messages to Share With Anyone",
     "category": "new-year-cards",
-    "intro": "A New Year message can celebrate a fresh start without making big promises. Share a hope for the months ahead, thank someone for being part of your year, or wish them time for the things that matter most."
-  },
-  {
-    "slug": "birthday-card-messages",
-    "title": "Birthday Card Messages That Feel Personal",
-    "category": "birthday-cards",
-    "intro": "A memorable birthday card often includes one detail that could only come from you. Think of a shared laugh, something you admire in the person, or an experience you hope to share together. Keep the message easy to read and true to your voice."
+    "readTime": "3 min read",
+    "intro": "A thoughtful New Year card celebrates fresh starts without sounding like a list of resolutions. Focus on health, gratitude for the year gone by, and calm optimism for what lies ahead.",
+    "sections": [
+      {
+        "heading": "Warm New Year messages for friends and family",
+        "body": "Reflect briefly on the past year and share a warm hope for the next twelve months.",
+        "examples": [
+          "Wishing you health, clarity, and joyful beginnings in the year ahead.",
+          "So grateful for every moment we shared this year — excited for all the memories waiting in the next!",
+          "Here is to a peaceful, bright, and fulfilling New Year for you and your family."
+        ]
+      },
+      {
+        "heading": "Short wishes for digital cards and social sharing",
+        "body": "Concise lines look crisp and balanced on photo and keepsake cards.",
+        "examples": [
+          "Happy New Year! Wishing you 365 days of good health and small joys.",
+          "Cheers to fresh starts and bright days ahead."
+        ]
+      }
+    ]
   }
 ]

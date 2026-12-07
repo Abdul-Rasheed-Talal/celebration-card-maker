@@ -2,67 +2,66 @@
   "id": "new-baby-gold-portrait-frame-02",
   "occasion": "New Baby",
   "category": "new-baby-cards",
-  "title": "New Baby Golden Portrait Frame Card 2",
+  "title": "New Baby Golden Medallion Frame Card",
   "isPremium": false,
   "background": "/templates/new-baby-cards/new-baby-gold-portrait-frame-02.webp",
-  "width": 500,
-  "height": 750,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Welcome Little One",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#1D303A",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 70,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#7D9FB0",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Wishing your family gentle days and many joyful moments.",
+      "default": "Wishing your growing family gentle days and endless joyful moments.",
       "x": 50,
-      "y": 89,
+      "y": 79,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#5A6E78",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#5A6E78",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 58,
-    "height": 42,
+    "y": 40.5,
+    "width": 60,
+    "height": 45,
     "shape": "circle"
   },
-  "alt": "New Baby greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 20,
-    "y": 20,
+    "y": 18,
     "width": 60,
-    "height": 50,
-    "shape": "rounded-rect",
-    "radius": 4
-  }
+    "height": 45,
+    "shape": "circle"
+  },
+  "alt": "New Baby golden medallion frame greeting card template with custom photo frame"
 }

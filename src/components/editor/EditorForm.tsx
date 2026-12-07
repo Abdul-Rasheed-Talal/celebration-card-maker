@@ -3,9 +3,12 @@
 import { useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import CardRenderer from "@/components/cards/CardRenderer";
+import { processUploadedPhoto } from "@/lib/image-processing";
+import { getMessageIdeas } from "@/lib/message-ideas";
 import DownloadButtons from "./DownloadButtons";
 import ShareButtons from "./ShareButtons";
 import type {
+  CardFontStyle,
   CardLayerKey,
   CardTemplate,
   CardTextKey,
@@ -14,6 +17,7 @@ import type {
 } from "@/lib/types";
 
 type DragMode = "move" | "resize" | "pan";
+type EditorTab = "text" | "photo" | "style" | "ideas";
 
 type DragState = {
   pointerId: number;
@@ -36,13 +40,35 @@ type PinchState = {
   startScale: number;
 };
 
+const DEFAULT_PHOTO_TRANSFORM: PhotoTransform = {
+  x: 0,
+  y: 0,
+  scale: 1,
+  rotate: 0,
+  fit: "cover",
+  focalY: 32,
+};
+
+const COLOR_SWATCHES = [
+  { label: "Warm Ivory", value: "#FFF8EA" },
+  { label: "Champagne Gold", value: "#F2D488" },
+  { label: "Pure White", value: "#FFFFFF" },
+  { label: "Deep Ink", value: "#172522" },
+  { label: "Forest Teal", value: "#0F6B62" },
+  { label: "Burgundy Rose", value: "#8C2D42" },
+  { label: "Antique Brass", value: "#A67C32" },
+  { label: "Slate Charcoal", value: "#475551" },
+];
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 const clampPhotoTransform = (transform: PhotoTransform): PhotoTransform => {
-  const maxOffset = (transform.scale - 1) * 50;
+  const scale = clamp(transform.scale, 1, 3);
+  const maxOffset = Math.max(12, (scale - 1) * 50 + 12);
   return {
-    scale: clamp(transform.scale, 1, 3),
+    ...transform,
+    scale,
     x: clamp(transform.x, -maxOffset, maxOffset),
     y: clamp(transform.y, -maxOffset, maxOffset),
   };
@@ -52,55 +78,66 @@ const distanceBetween = (first: PointerPoint, second: PointerPoint) =>
   Math.hypot(second.x - first.x, second.y - first.y);
 
 export default function EditorForm({ template }: { template: CardTemplate }) {
+  const hasPhotoSlot = Boolean(template.photoWindow);
+  const [activeTab, setActiveTab] = useState<EditorTab>(hasPhotoSlot ? "photo" : "text");
   const [values, setValues] = useState<Partial<Record<CardTextKey, string>>>(() =>
     Object.fromEntries(template.texts.map((text) => [text.key, text.default])),
   );
   const [positions, setPositions] = useState<Partial<Record<CardLayerKey, LayerPosition>>>({});
-  const [photoTransform, setPhotoTransform] = useState<PhotoTransform>({
-    x: 0,
-    y: 0,
-    scale: 1,
-  });
+  const [photoTransform, setPhotoTransform] = useState<PhotoTransform>(DEFAULT_PHOTO_TRANSFORM);
   const [textSizes, setTextSizes] = useState<Partial<Record<CardTextKey, number>>>(() =>
     Object.fromEntries(template.texts.map((text) => [text.key, text.size])),
   );
+  const [textColors, setTextColors] = useState<Partial<Record<CardTextKey, string>>>({});
+  const [fontStyle, setFontStyle] = useState<CardFontStyle>("classic");
   const [activeLayer, setActiveLayer] = useState<CardLayerKey>("name");
   const [photoSrc, setPhotoSrc] = useState<string>();
+  const [photoBusy, setPhotoBusy] = useState(false);
   const [error, setError] = useState("");
   const [shareOrigin, setShareOrigin] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const photoPointersRef = useRef(new Map<number, PointerPoint>());
   const pinchRef = useRef<PinchState | null>(null);
+
+  const ideas = getMessageIdeas(template.category);
 
   const updateValue = (key: CardTextKey, value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
   };
 
-  const handlePhoto = (file?: File) => {
+  const handlePhoto = async (file?: File) => {
     setError("");
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Choose an image file to add a photo.");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Choose a photo smaller than 5 MB.");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setPhotoSrc(reader.result);
-        setPhotoTransform({ x: 0, y: 0, scale: 1 });
-        setActiveLayer("photo");
-      } else {
-        setError("We couldn’t read that photo. Please choose another file.");
+    setPhotoBusy(true);
+    try {
+      const result = await processUploadedPhoto(file);
+      if (!result.ok) {
+        setError(result.error);
+        return;
       }
-    };
-    reader.onerror = () => setError("We couldn’t read that photo. Please choose another file.");
-    reader.readAsDataURL(file);
+      setPhotoSrc(result.dataUrl);
+      setPhotoTransform(DEFAULT_PHOTO_TRANSFORM);
+      setActiveLayer("photo");
+      setActiveTab("photo");
+    } finally {
+      setPhotoBusy(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  };
+
+  const handleResetLayout = () => {
+    setPositions({});
+    setTextSizes(Object.fromEntries(template.texts.map((text) => [text.key, text.size])));
+    setTextColors({});
+    setFontStyle("classic");
+    if (photoSrc) {
+      setPhotoTransform(DEFAULT_PHOTO_TRANSFORM);
+    }
+    setError("");
   };
 
   const handleLayerPointerDown = (
@@ -173,9 +210,7 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
           1,
           3,
         );
-        setPhotoTransform((current) =>
-          clampPhotoTransform({ ...current, scale }),
-        );
+        setPhotoTransform((current) => clampPhotoTransform({ ...current, scale }));
       }
       return;
     }
@@ -187,30 +222,28 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     const deltaY = event.clientY - drag.startY;
     if (drag.mode === "move") {
       const nextPosition = {
-        x: clamp(drag.initialPosition.x + (deltaX / drag.cardWidth) * 100, 2, 98),
-        y: clamp(drag.initialPosition.y + (deltaY / drag.cardHeight) * 100, 2, 98),
+        x: clamp(drag.initialPosition.x + (deltaX / drag.cardWidth) * 100, 4, 96),
+        y: clamp(drag.initialPosition.y + (deltaY / drag.cardHeight) * 100, 2, 95),
       };
       setPositions((current) => ({ ...current, [drag.layer]: nextPosition }));
       return;
     }
 
     if (drag.mode === "pan") {
+      const winW = template.photoWindow ? (template.photoWindow.width / 100) * drag.cardWidth : drag.cardWidth;
+      const winH = template.photoWindow ? (template.photoWindow.height / 100) * drag.cardHeight : drag.cardHeight;
       setPhotoTransform(
         clampPhotoTransform({
           ...drag.initialPhotoTransform,
-          x: drag.initialPhotoTransform.x + (deltaX / drag.cardWidth) * 100,
-          y: drag.initialPhotoTransform.y + (deltaY / drag.cardHeight) * 100,
+          x: drag.initialPhotoTransform.x + (deltaX / winW) * 100,
+          y: drag.initialPhotoTransform.y + (deltaY / winH) * 100,
         }),
       );
       return;
     }
 
-    const size = clamp(
-      drag.initialFontSize + (deltaX / drag.cardWidth) * 1080,
-      16,
-      90,
-    );
-    setTextSizes((current) => ({ ...current, [drag.layer]: size }));
+    const size = clamp(drag.initialFontSize + (deltaX / drag.cardWidth) * 900, 14, 88);
+    setTextSizes((current) => ({ ...current, [drag.layer]: Math.round(size) }));
   };
 
   const finishPointerInteraction = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -219,38 +252,87 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
     if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
   };
 
+  const activeTextKey: CardTextKey = activeLayer === "photo" ? "name" : activeLayer;
+  const activeTextColor =
+    textColors[activeTextKey] ??
+    template.texts.find((t) => t.key === activeTextKey)?.color ??
+    "#172522";
+
   return (
-    <div className="editor-layout">
-      <div className="editor-preview">
-        <div
-          ref={cardRef}
-          className="export-card"
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishPointerInteraction}
-          onPointerCancel={finishPointerInteraction}
-        >
-          <CardRenderer
-            template={template}
-            values={values}
-            photoSrc={photoSrc}
-            editable
-            activeLayer={activeLayer}
-            positions={positions}
-            photoTransform={photoTransform}
-            textSizes={textSizes}
-            onLayerPointerDown={handleLayerPointerDown}
-            eager
-          />
+    <div className="editor-studio">
+      {/* Hidden shared file input so tapping the canvas OR button opens photo picker */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="visually-hidden"
+        aria-label="Upload a photo for your card"
+        onChange={(event) => handlePhoto(event.target.files?.[0])}
+      />
+
+      {/* Left / Sticky Top Column: Live Interactive Canvas & Export */}
+      <div className="editor-preview-col">
+        <div className="editor-stage">
+          <div
+            ref={cardRef}
+            className="export-card"
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishPointerInteraction}
+            onPointerCancel={finishPointerInteraction}
+          >
+            <CardRenderer
+              template={template}
+              values={values}
+              photoSrc={photoSrc}
+              editable
+              activeLayer={activeLayer}
+              positions={positions}
+              photoTransform={photoTransform}
+              textSizes={textSizes}
+              textColors={textColors}
+              fontStyle={fontStyle}
+              onLayerPointerDown={handleLayerPointerDown}
+              onEmptyPhotoClick={() => fileInputRef.current?.click()}
+              eager
+            />
+          </div>
+          <div className="editor-stage-bar">
+            <span className="stage-hint">
+              {photoSrc && activeLayer === "photo"
+                ? "Drag photo to frame · Pinch or slide to zoom"
+                : "Drag any text to move · Corner dot to resize"}
+            </span>
+            <button type="button" className="stage-reset-btn" onClick={handleResetLayout}>
+              Reset layout
+            </button>
+          </div>
         </div>
-        {template.photoWindow ? (
-          <p className="privacy-note">Your photo stays in this browser and is not uploaded.</p>
-        ) : null}
+
         <DownloadButtons
-          cardRef={cardRef}
-          template={template}
+          exportState={{
+            template,
+            values,
+            positions,
+            photoSrc,
+            photoTransform,
+            textSizes,
+            textColors,
+            fontStyle,
+          }}
           onError={setError}
           onDownloaded={() => setShareOrigin(window.location.origin)}
         />
+
+        {error ? (
+          <p className="form-error" role="alert" aria-live="assertive">
+            {error}
+          </p>
+        ) : null}
+
+        <p className="privacy-note">
+          100% private · Your text and photo stay on your device and are never uploaded.
+        </p>
+
         {shareOrigin ? (
           <ShareButtons
             title={template.title}
@@ -259,131 +341,394 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
             origin={shareOrigin}
           />
         ) : null}
-        <p className="form-error" aria-live="polite">{error}</p>
       </div>
-      <form className="editor-fields" onSubmit={(event) => event.preventDefault()}>
-        {template.photoWindow ? (
-          <>
-            <div className="editor-step">
-              <span>01</span>
-              <div>
-                <h2>Upload your photo</h2>
-                <p>Choose an image from your device. It stays in this browser.</p>
+
+      {/* Right / Bottom Native App Inspector */}
+      <div className="editor-inspector">
+        <div className="editor-tabs" role="tablist" aria-label="Editor tools">
+          {hasPhotoSlot ? (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "photo"}
+              className={activeTab === "photo" ? "tab-active" : ""}
+              onClick={() => setActiveTab("photo")}
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <circle cx="9" cy="10" r="1.5" />
+                <path d="m21 15-5-5-6 6-3-3-4 4" />
+              </svg>
+              Photo
+            </button>
+          ) : null}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "text"}
+            className={activeTab === "text" ? "tab-active" : ""}
+            onClick={() => setActiveTab("text")}
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+              <path d="M4 7V5h16v2M12 5v14M9 19h6" />
+            </svg>
+            Text
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "style"}
+            className={activeTab === "style" ? "tab-active" : ""}
+            onClick={() => setActiveTab("style")}
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="9.5" cy="10" r="1.2" fill="currentColor" />
+              <circle cx="14.5" cy="10" r="1.2" fill="currentColor" />
+              <circle cx="12" cy="15" r="1.2" fill="currentColor" />
+            </svg>
+            Style
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "ideas"}
+            className={activeTab === "ideas" ? "tab-active" : ""}
+            onClick={() => setActiveTab("ideas")}
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.2V16h6v-.3c0-.8.4-1.6 1-2.2A6 6 0 0 0 12 3Z" />
+            </svg>
+            Wishes
+          </button>
+        </div>
+
+        <form className="editor-panel" onSubmit={(event) => event.preventDefault()}>
+          {/* PHOTO TAB */}
+          {activeTab === "photo" && hasPhotoSlot ? (
+            <div className="panel-stack" role="tabpanel">
+              <div className="photo-upload-card">
+                <button
+                  type="button"
+                  className="button button-primary photo-pick-btn"
+                  disabled={photoBusy}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  {photoBusy ? "Optimising photo..." : photoSrc ? "Replace Photo" : "Choose Photo from Device"}
+                </button>
+                {photoSrc ? (
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => {
+                      setPhotoSrc(undefined);
+                      setPhotoTransform(DEFAULT_PHOTO_TRANSFORM);
+                    }}
+                  >
+                    Remove
+                  </button>
+                ) : null}
+              </div>
+
+              {photoSrc ? (
+                <>
+                  <div className="control-group">
+                    <span className="control-label">Photo fitting mode</span>
+                    <div className="segmented-control">
+                      <button
+                        type="button"
+                        className={(photoTransform.fit ?? "cover") === "cover" ? "seg-active" : ""}
+                        onClick={() =>
+                          setPhotoTransform((current) => ({ ...current, fit: "cover", x: 0, y: 0 }))
+                        }
+                      >
+                        Fill Frame
+                      </button>
+                      <button
+                        type="button"
+                        className={photoTransform.fit === "contain" ? "seg-active" : ""}
+                        onClick={() =>
+                          setPhotoTransform((current) => ({ ...current, fit: "contain", x: 0, y: 0, scale: 1 }))
+                        }
+                      >
+                        Fit Whole Photo
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="control-group">
+                    <span className="control-label">Portrait framing focus</span>
+                    <div className="segmented-control segmented-3">
+                      {[
+                        { label: "Face / Top", y: 18 },
+                        { label: "Center", y: 50 },
+                        { label: "Lower", y: 82 },
+                      ].map((preset) => (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          className={(photoTransform.focalY ?? 32) === preset.y ? "seg-active" : ""}
+                          onClick={() =>
+                            setPhotoTransform((current) => ({ ...current, focalY: preset.y, y: 0 }))
+                          }
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="control-group">
+                    <div className="control-row-between">
+                      <span className="control-label">Zoom</span>
+                      <output className="control-value">{Math.round(photoTransform.scale * 100)}%</output>
+                    </div>
+                    <div className="zoom-slider-row">
+                      <button
+                        type="button"
+                        className="icon-square-btn"
+                        aria-label="Zoom out"
+                        disabled={photoTransform.scale <= 1}
+                        onClick={() =>
+                          setPhotoTransform((c) => clampPhotoTransform({ ...c, scale: c.scale - 0.15 }))
+                        }
+                      >
+                        −
+                      </button>
+                      <input
+                        type="range"
+                        min="1"
+                        max="3"
+                        step="0.05"
+                        aria-label="Photo zoom level"
+                        value={photoTransform.scale}
+                        onChange={(e) =>
+                          setPhotoTransform((c) => clampPhotoTransform({ ...c, scale: Number(e.target.value) }))
+                        }
+                      />
+                      <button
+                        type="button"
+                        className="icon-square-btn"
+                        aria-label="Zoom in"
+                        disabled={photoTransform.scale >= 3}
+                        onClick={() =>
+                          setPhotoTransform((c) => clampPhotoTransform({ ...c, scale: c.scale + 0.15 }))
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="photo-quick-actions">
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      onClick={() =>
+                        setPhotoTransform((c) => ({ ...c, rotate: ((c.rotate ?? 0) + 90) % 360 }))
+                      }
+                    >
+                      Rotate 90°
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      onClick={() => setPhotoTransform(DEFAULT_PHOTO_TRANSFORM)}
+                    >
+                      Center Photo
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <p className="panel-helper">
+                  Supports JPG, PNG, and WebP up to 25 MB. Large phone photos are automatically optimised in your browser for crisp framing.
+                </p>
+              )}
+            </div>
+          ) : null}
+
+          {/* TEXT TAB */}
+          {activeTab === "text" ? (
+            <div className="panel-stack" role="tabpanel">
+              <label className="field-label">
+                <span className="field-header">
+                  <span>Card Headline</span>
+                  <span className="char-count">{(values.title ?? "").length}/42</span>
+                </span>
+                <input
+                  type="text"
+                  maxLength={42}
+                  placeholder="e.g. Happy Birthday"
+                  value={values.title ?? ""}
+                  onFocus={() => setActiveLayer("title")}
+                  onChange={(event) => updateValue("title", event.target.value)}
+                />
+              </label>
+
+              <label className="field-label">
+                <span className="field-header">
+                  <span>Recipient Name</span>
+                  <span className="char-count">{(values.name ?? "").length}/50</span>
+                </span>
+                <input
+                  type="text"
+                  maxLength={50}
+                  placeholder="e.g. Sarah & James"
+                  value={values.name ?? ""}
+                  onFocus={() => setActiveLayer("name")}
+                  onChange={(event) => updateValue("name", event.target.value)}
+                />
+              </label>
+
+              <label className="field-label">
+                <span className="field-header">
+                  <span>Personal Message</span>
+                  <span className="char-count">{(values.message ?? "").length}/180</span>
+                </span>
+                <textarea
+                  rows={3}
+                  maxLength={180}
+                  placeholder="Write your heartfelt message..."
+                  value={values.message ?? ""}
+                  onFocus={() => setActiveLayer("message")}
+                  onChange={(event) => updateValue("message", event.target.value)}
+                />
+              </label>
+
+              <label className="field-label">
+                <span className="field-header">
+                  <span>Date or From (optional)</span>
+                  <span className="char-count">{(values.date ?? "").length}/36</span>
+                </span>
+                <input
+                  type="text"
+                  maxLength={36}
+                  placeholder="e.g. With love, Maya · Dec 2026"
+                  value={values.date ?? ""}
+                  onFocus={() => setActiveLayer("date")}
+                  onChange={(event) => updateValue("date", event.target.value)}
+                />
+              </label>
+            </div>
+          ) : null}
+
+          {/* STYLE TAB */}
+          {activeTab === "style" ? (
+            <div className="panel-stack" role="tabpanel">
+              <div className="control-group">
+                <span className="control-label">Typography style</span>
+                <div className="segmented-control segmented-3">
+                  {(
+                    [
+                      { id: "classic", label: "Classic Serif" },
+                      { id: "script", label: "Script" },
+                      { id: "modern", label: "Modern Sans" },
+                    ] as const
+                  ).map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={fontStyle === option.id ? "seg-active" : ""}
+                      onClick={() => setFontStyle(option.id)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="control-group">
+                <span className="control-label">Select text to adjust</span>
+                <div className="segmented-control segmented-4">
+                  {(["title", "name", "message", "date"] as const).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className={activeTextKey === key ? "seg-active" : ""}
+                      onClick={() => setActiveLayer(key)}
+                    >
+                      {key === "title"
+                        ? "Headline"
+                        : key === "name"
+                          ? "Name"
+                          : key === "message"
+                            ? "Message"
+                            : "Date"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="control-group">
+                <div className="control-row-between">
+                  <span className="control-label">Text size</span>
+                  <output className="control-value">{Math.round(textSizes[activeTextKey] ?? 34)}px</output>
+                </div>
+                <input
+                  type="range"
+                  min="14"
+                  max="84"
+                  aria-label={`${activeTextKey} font size`}
+                  value={textSizes[activeTextKey] ?? 34}
+                  onChange={(event) =>
+                    setTextSizes((current) => ({
+                      ...current,
+                      [activeTextKey]: Number(event.target.value),
+                    }))
+                  }
+                />
+              </div>
+
+              <div className="control-group">
+                <span className="control-label">Text colour</span>
+                <div className="color-swatch-row">
+                  {COLOR_SWATCHES.map((swatch) => (
+                    <button
+                      key={swatch.value}
+                      type="button"
+                      className={`color-swatch ${activeTextColor.toLowerCase() === swatch.value.toLowerCase() ? "swatch-active" : ""}`}
+                      style={{ backgroundColor: swatch.value }}
+                      aria-label={`Set ${activeTextKey} colour to ${swatch.label}`}
+                      title={swatch.label}
+                      onClick={() =>
+                        setTextColors((current) => ({
+                          ...current,
+                          [activeTextKey]: swatch.value,
+                        }))
+                      }
+                    />
+                  ))}
+                </div>
               </div>
             </div>
-            <label>
-              Photo (optional)
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(event) => handlePhoto(event.target.files?.[0])}
-              />
-            </label>
-            <p className="editor-control-hint">
-              Drag the photo in the preview to reposition it. Zoom in to reveal more panning range.
-            </p>
-            <div className="photo-zoom-controls" role="group" aria-label="Photo zoom">
-              <span>Photo zoom</span>
-              <button
-                type="button"
-                aria-label="Zoom photo out"
-                disabled={!photoSrc || photoTransform.scale <= 1}
-                onClick={() =>
-                  setPhotoTransform((current) =>
-                    clampPhotoTransform({
-                      ...current,
-                      scale: clamp(current.scale - 0.1, 1, 3),
-                    }),
-                  )
-                }
-              >
-                −
-              </button>
-              <output aria-live="polite">{Math.round(photoTransform.scale * 100)}%</output>
-              <button
-                type="button"
-                aria-label="Zoom photo in"
-                disabled={!photoSrc || photoTransform.scale >= 3}
-                onClick={() =>
-                  setPhotoTransform((current) =>
-                    clampPhotoTransform({
-                      ...current,
-                      scale: clamp(current.scale + 0.1, 1, 3),
-                    }),
-                  )
-                }
-              >
-                +
-              </button>
+          ) : null}
+
+          {/* IDEAS / WISHES TAB */}
+          {activeTab === "ideas" ? (
+            <div className="panel-stack" role="tabpanel">
+              <p className="panel-helper">
+                Tap any wording below to drop it straight onto your card, then personalise it.
+              </p>
+              <div className="ideas-list">
+                {ideas.map((idea) => (
+                  <button
+                    key={idea.tone}
+                    type="button"
+                    className="idea-chip"
+                    onClick={() => {
+                      updateValue("message", idea.text);
+                      setActiveLayer("message");
+                    }}
+                  >
+                    <span className="idea-tone">{idea.tone}</span>
+                    <span className="idea-text">“{idea.text}”</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </>
-        ) : null}
-
-        <div className="editor-step">
-          <span>{template.photoWindow ? "02" : "01"}</span>
-          <div>
-            <h2>Write your name and message</h2>
-            <p>Choose a text layer in the preview to move or resize it.</p>
-          </div>
-        </div>
-        <label>
-          Name
-          <input
-            type="text"
-            maxLength={60}
-            value={values.name ?? ""}
-            onFocus={() => setActiveLayer("name")}
-            onChange={(event) => updateValue("name", event.target.value)}
-          />
-        </label>
-        <label>
-          Message
-          <textarea
-            rows={4}
-            maxLength={180}
-            value={values.message ?? ""}
-            onFocus={() => setActiveLayer("message")}
-            onChange={(event) => updateValue("message", event.target.value)}
-          />
-        </label>
-        <label>
-          Date (optional)
-          <input
-            type="text"
-            maxLength={32}
-            placeholder="Add a date"
-            value={values.date ?? ""}
-            onFocus={() => setActiveLayer("date")}
-            onChange={(event) => updateValue("date", event.target.value)}
-          />
-        </label>
-        {activeLayer !== "photo" ? (
-          <label>
-            Text size
-            <input
-              type="range"
-              min="16"
-              max="90"
-              value={textSizes[activeLayer] ?? 34}
-              aria-label={`${activeLayer} text size`}
-              onChange={(event) =>
-                setTextSizes((current) => ({
-                  ...current,
-                  [activeLayer]: Number(event.target.value),
-                }))
-              }
-            />
-          </label>
-        ) : null}
-
-        <div className="editor-step">
-          <span>{template.photoWindow ? "03" : "02"}</span>
-          <div>
-            <h2>Download and share</h2>
-            <p>Save your finished card as a PNG or JPG, then share it with someone.</p>
-          </div>
-        </div>
-      </form>
+          ) : null}
+        </form>
+      </div>
     </div>
   );
 }

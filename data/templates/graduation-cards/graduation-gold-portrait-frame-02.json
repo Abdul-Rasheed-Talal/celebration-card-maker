@@ -2,67 +2,66 @@
   "id": "graduation-gold-portrait-frame-02",
   "occasion": "Graduation",
   "category": "graduation-cards",
-  "title": "Graduation Golden Portrait Frame Card 2",
+  "title": "Graduation Golden Medallion Frame Card",
   "isPremium": false,
   "background": "/templates/graduation-cards/graduation-gold-portrait-frame-02.webp",
-  "width": 400,
-  "height": 600,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Graduation",
       "x": 50,
-      "y": 14,
+      "y": 6.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#151F33",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 70,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#3B527A",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Congratulations on reaching this well-earned milestone.",
+      "default": "Congratulations on reaching this remarkable milestone. Best wishes for what comes next.",
       "x": 50,
-      "y": 89,
+      "y": 79,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#505B70",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#505B70",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 58,
-    "height": 42,
+    "y": 40.5,
+    "width": 60,
+    "height": 45,
     "shape": "circle"
   },
-  "alt": "Graduation greeting card featuring golden portrait frame, design 2",
   "photoWindow": {
     "x": 20,
-    "y": 20,
+    "y": 18,
     "width": 60,
-    "height": 50,
-    "shape": "rounded-rect",
-    "radius": 4
-  }
+    "height": 45,
+    "shape": "circle"
+  },
+  "alt": "Graduation golden medallion frame greeting card template with custom photo frame"
 }

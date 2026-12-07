@@ -2,66 +2,67 @@
   "id": "graduation-botanical-photo-03",
   "occasion": "Graduation",
   "category": "graduation-cards",
-  "title": "Graduation Botanical Photo Card 3",
+  "title": "Graduation Modern Gallery Mat Card",
   "isPremium": false,
   "background": "/templates/graduation-cards/graduation-botanical-photo-03.webp",
-  "width": 400,
-  "height": 600,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Graduation",
       "x": 50,
-      "y": 14,
+      "y": 7.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 48,
+      "color": "#151F33",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 40,
+      "color": "#151F33",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Congratulations on reaching this well-earned milestone.",
+      "default": "Congratulations on reaching this remarkable milestone. Best wishes for what comes next.",
       "x": 50,
-      "y": 89,
+      "y": 80.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 23,
+      "color": "#505B70",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 89.5,
       "font": "Inter",
       "size": 18,
-      "color": "#FFF7E5",
+      "color": "#505B70",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 62,
-    "height": 45,
+    "y": 42,
+    "width": 70,
+    "height": 48,
     "shape": "rounded"
   },
-  "alt": "Graduation greeting card featuring botanical photo, design 3",
   "photoWindow": {
-    "x": 12,
+    "x": 15,
     "y": 18,
-    "width": 76,
-    "height": 55,
-    "shape": "heart"
-  }
+    "width": 70,
+    "height": 48,
+    "radius": 5,
+    "shape": "rounded-rect"
+  },
+  "alt": "Graduation modern gallery mat greeting card template with custom photo frame"
 }

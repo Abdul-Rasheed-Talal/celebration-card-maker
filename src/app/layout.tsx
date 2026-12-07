@@ -1,60 +1,118 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, Playfair_Display } from "next/font/google";
-import Header from "@/components/layout/Header";
+import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
+import CookieConsent from "@/components/layout/CookieConsent";
 import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
+import NavigationProgress from "@/components/layout/NavigationProgress";
 import Analytics from "@/components/seo/Analytics";
 import { getCategories } from "@/lib/api-client";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
 });
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0f6b62",
+};
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Free Personalised Cards | QuickCard",
+    default: "Free Personalised Greeting Card Maker | QuickCard",
     template: "%s | QuickCard",
   },
-  description: "Make a free personalised card for the moments that matter.",
-  applicationName: "QuickCard",
+  description:
+    "Design free personalised greeting cards with your photo and message in 30 seconds. 105+ templates for birthdays, weddings, Eid, Christmas, and more — no watermark, no sign-up.",
+  applicationName: SITE_NAME,
+  keywords: [
+    "free greeting card maker",
+    "personalised birthday card",
+    "photo card maker online",
+    "free eid mubarak card",
+    "wedding card maker",
+    "thank you card creator",
+    "download greeting card png",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    siteName: "QuickCard",
-    title: "Free Personalised Cards | QuickCard",
-    description: "Make a free personalised card for the moments that matter.",
+    siteName: SITE_NAME,
+    url: "/",
+    title: "Free Personalised Greeting Card Maker | QuickCard",
+    description:
+      "Choose from 105+ free card designs for 21 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
     images: [
       {
-        url: "/quickcard-social.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "QuickCard free personalised greeting cards",
+        alt: "QuickCard free personalised greeting card maker",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Personalised Cards | QuickCard",
-    description: "Make a free personalised card for the moments that matter.",
-    images: ["/quickcard-social.svg"],
+    title: "Free Personalised Greeting Card Maker | QuickCard",
+    description:
+      "Make a free personalised greeting card with your photo and words in 30 seconds. No watermark, no account needed.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const categories = await getCategories();
+  // Pass only slim nav fields (~1 KB vs ~70 KB) to client navigation components
+  const navCategories = categories.map(({ slug, name, event }) => ({ slug, name, event }));
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable}`}>
-        <Header categories={categories} />
-        <main className="site-main">{children}</main>
-        <Footer categories={categories} />
+      <body className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+        <NavigationProgress />
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <Header categories={navCategories} />
+        <main id="main-content" className="site-main">
+          {children}
+        </main>
+        <Footer categories={navCategories} />
+        <MobileBottomNav categories={navCategories} />
+        <CookieConsent />
         <Analytics />
       </body>
     </html>

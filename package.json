@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "make:overlays": "node scripts/make-overlays.mjs",
+    "generate:cards": "node scripts/generate-card-templates.mjs",
     "import:sample-templates": "python scripts/import-sample-templates.py"
   },
   "dependencies": {

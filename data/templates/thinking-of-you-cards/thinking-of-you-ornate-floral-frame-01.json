@@ -2,67 +2,66 @@
   "id": "thinking-of-you-ornate-floral-frame-01",
   "occasion": "Thinking of You",
   "category": "thinking-of-you-cards",
-  "title": "Thinking of You Ornate Floral Frame Card 1",
+  "title": "Thinking of You Botanical Arch Frame Card",
   "isPremium": false,
   "background": "/templates/thinking-of-you-cards/thinking-of-you-ornate-floral-frame-01.webp",
-  "width": 500,
-  "height": 750,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Thinking of You",
       "x": 50,
-      "y": 14,
+      "y": 5.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#FFF7E5",
+      "size": 52,
+      "color": "#FFF8EA",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 73,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#F2D488",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Just a note to say you are on my mind.",
+      "default": "Just a warm note to let you know you are on my mind today.",
       "x": 50,
-      "y": 89,
+      "y": 81.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 24,
+      "color": "#F5F2EA",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 91.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 19,
+      "color": "#E6CFA0",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 45,
-    "width": 60,
-    "height": 44,
+    "y": 41,
+    "width": 64,
+    "height": 52,
     "shape": "oval"
   },
-  "alt": "Thinking of You greeting card featuring ornate floral frame, design 1",
   "photoWindow": {
-    "x": 20,
-    "y": 20,
-    "width": 60,
-    "height": 50,
-    "shape": "rounded-rect",
-    "radius": 4
-  }
+    "x": 18,
+    "y": 15,
+    "width": 64,
+    "height": 52,
+    "shape": "arch"
+  },
+  "alt": "Thinking of You botanical arch frame greeting card template with custom photo frame"
 }

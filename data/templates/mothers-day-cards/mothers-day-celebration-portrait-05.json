@@ -2,50 +2,50 @@
   "id": "mothers-day-celebration-portrait-05",
   "occasion": "Mother’s Day",
   "category": "mothers-day-cards",
-  "title": "Mother’s Day Celebration Portrait Card 5",
+  "title": "Mother’s Day Illustrated Keepsake Card",
   "isPremium": false,
   "background": "/templates/mothers-day-cards/mothers-day-celebration-portrait-05.webp",
-  "width": 440,
-  "height": 660,
+  "width": 900,
+  "height": 1200,
   "texts": [
     {
       "key": "title",
-      "default": "",
+      "default": "Happy Mother's Day",
       "x": 50,
-      "y": 14,
+      "y": 46,
       "font": "Playfair Display",
       "size": 58,
-      "color": "#FFF7E5",
+      "color": "#301B24",
       "align": "center"
     },
     {
       "key": "name",
-      "default": "Your Name",
+      "default": "Recipient Name",
       "x": 50,
-      "y": 82,
+      "y": 57,
       "font": "Playfair Display",
-      "size": 34,
-      "color": "#F5D17A",
+      "size": 42,
+      "color": "#B86B7C",
       "align": "center"
     },
     {
       "key": "message",
-      "default": "Sending love and gratitude for all that you do.",
+      "default": "Sending love and heartfelt gratitude for all the warmth you share.",
       "x": 50,
-      "y": 89,
+      "y": 67.5,
       "font": "Inter",
-      "size": 22,
-      "color": "#FFFFFF",
+      "size": 26,
+      "color": "#70535F",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 95,
+      "y": 80.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#FFF7E5",
+      "size": 20,
+      "color": "#70535F",
       "align": "center"
     }
   ],
@@ -56,12 +56,6 @@
     "height": 44,
     "shape": "oval"
   },
-  "alt": "Mother’s Day greeting card featuring celebration portrait, design 5",
-  "photoWindow": {
-    "x": 12,
-    "y": 18,
-    "width": 76,
-    "height": 55,
-    "shape": "heart"
-  }
+  "photoWindow": null,
+  "alt": "Mother’s Day illustrated keepsake greeting card template with botanical illustration"
 }
