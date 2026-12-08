@@ -2,7 +2,7 @@
   "id": "birthday-celebration-portrait-05",
   "occasion": "Birthday",
   "category": "birthday-cards",
-  "title": "Birthday Illustrated Keepsake Card",
+  "title": "Birthday Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/birthday-cards/birthday-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Birthday",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#152B2E",
+      "size": 50,
+      "color": "#142B28",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#D96B52",
+      "size": 38,
+      "color": "#114B46",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a joyful day and a wonderful year ahead.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#51696C",
+      "size": 22,
+      "color": "#4C6662",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#51696C",
+      "size": 17,
+      "color": "#4C6662",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Birthday illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Birthday museum fine-art print greeting card template featuring museum fine-art print"
 }

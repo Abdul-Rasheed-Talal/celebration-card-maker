@@ -2,7 +2,7 @@
   "id": "halloween-classic-photo-border-04",
   "occasion": "Halloween",
   "category": "halloween-cards",
-  "title": "Halloween Heritage Foil Border Card",
+  "title": "Halloween Retro Scallop Editorial Card",
   "isPremium": false,
   "background": "/templates/halloween-cards/halloween-classic-photo-border-04.webp",
   "width": 900,
@@ -12,57 +12,57 @@
       "key": "title",
       "default": "Happy Halloween",
       "x": 50,
-      "y": 6.5,
+      "y": 6.8,
       "font": "Playfair Display",
-      "size": 50,
-      "color": "#FFF8EA",
+      "size": 48,
+      "color": "#FFFDF8",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 73,
+      "y": 71.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#F2D488",
+      "size": 40,
+      "color": "#2C1B3D",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a wonderfully spooky night full of treats and fun.",
       "x": 50,
-      "y": 81.5,
+      "y": 79.8,
       "font": "Inter",
-      "size": 24,
-      "color": "#F2EFE9",
+      "size": 23,
+      "color": "#251733",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 91,
+      "y": 89.8,
       "font": "Inter",
-      "size": 19,
-      "color": "#DFC896",
+      "size": 18,
+      "color": "#615070",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 41.5,
+    "y": 42,
     "width": 66,
-    "height": 49,
+    "height": 46,
     "shape": "rounded"
   },
   "photoWindow": {
     "x": 17,
-    "y": 17,
+    "y": 19,
     "width": 66,
-    "height": 49,
-    "radius": 2,
+    "height": 46,
+    "radius": 5,
     "shape": "rounded-rect"
   },
-  "alt": "Halloween heritage foil border greeting card template with custom photo frame"
+  "alt": "Halloween retro scallop editorial greeting card template with custom photo frame"
 }

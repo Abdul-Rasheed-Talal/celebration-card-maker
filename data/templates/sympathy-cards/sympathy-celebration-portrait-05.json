@@ -2,7 +2,7 @@
   "id": "sympathy-celebration-portrait-05",
   "occasion": "Sympathy",
   "category": "sympathy-cards",
-  "title": "Sympathy Illustrated Keepsake Card",
+  "title": "Sympathy Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/sympathy-cards/sympathy-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "With Deepest Sympathy",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#232C30",
+      "size": 50,
+      "color": "#242E33",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#6F838A",
+      "size": 38,
+      "color": "#39484F",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Holding you close in our thoughts and sending heartfelt care and comfort.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#5F6A6E",
+      "size": 22,
+      "color": "#5E6B70",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#5F6A6E",
+      "size": 17,
+      "color": "#5E6B70",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Sympathy illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Sympathy museum fine-art print greeting card template featuring museum fine-art print"
 }

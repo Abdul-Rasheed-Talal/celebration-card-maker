@@ -108,9 +108,21 @@ export default async function Home() {
             <p className="eyebrow">Free · No watermark · No sign-up</p>
             <h1>Design a Personalised Greeting Card in 30 Seconds</h1>
             <p className="hero-copy">
-              Pick from 105+ crisp stationery designs across 21 occasions, fit your photo into a
-              precision frame, add your own words, and download in HD for WhatsApp, email, or print.
+              Pick from 105+ museum-inspired and trend-led cards across 21 occasions, fit your
+              photo cleanly, add your words, and download in HD for mobile, desktop, or print.
             </p>
+
+            <div className="hero-cta-row">
+              <Link
+                className="button button-primary hero-primary-cta"
+                href="/editor/birthday-ornate-floral-frame-01"
+              >
+                Open Card Editor Free →
+              </Link>
+              <a className="button button-secondary hero-secondary-cta" href="#occasions">
+                Browse 21 Occasions
+              </a>
+            </div>
 
             <SearchBox
               items={allTemplates.map(({ id, title, category, occasion }) => ({

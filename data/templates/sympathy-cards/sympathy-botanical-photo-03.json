@@ -2,7 +2,7 @@
   "id": "sympathy-botanical-photo-03",
   "occasion": "Sympathy",
   "category": "sympathy-cards",
-  "title": "Sympathy Modern Gallery Mat Card",
+  "title": "Sympathy Polaroid Scrapbook Collage Card",
   "isPremium": false,
   "background": "/templates/sympathy-cards/sympathy-botanical-photo-03.webp",
   "width": 900,
@@ -12,57 +12,57 @@
       "key": "title",
       "default": "With Deepest Sympathy",
       "x": 50,
-      "y": 7.5,
+      "y": 6.2,
       "font": "Playfair Display",
-      "size": 48,
-      "color": "#232C30",
+      "size": 46,
+      "color": "#FFFDF8",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 72.5,
+      "y": 70.5,
       "font": "Playfair Display",
-      "size": 40,
-      "color": "#232C30",
+      "size": 38,
+      "color": "#242E33",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Holding you close in our thoughts and sending heartfelt care and comfort.",
       "x": 50,
-      "y": 80.5,
+      "y": 78.8,
       "font": "Inter",
-      "size": 23,
-      "color": "#5F6A6E",
+      "size": 22,
+      "color": "#5E6B70",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 89.5,
+      "y": 88.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#5F6A6E",
+      "size": 17,
+      "color": "#5E6B70",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 42,
-    "width": 70,
+    "y": 41,
+    "width": 68,
     "height": 48,
     "shape": "rounded"
   },
   "photoWindow": {
-    "x": 15,
-    "y": 18,
-    "width": 70,
+    "x": 16,
+    "y": 17,
+    "width": 68,
     "height": 48,
-    "radius": 5,
+    "radius": 2,
     "shape": "rounded-rect"
   },
-  "alt": "Sympathy modern gallery mat greeting card template with custom photo frame"
+  "alt": "Sympathy polaroid scrapbook collage greeting card template with custom photo frame"
 }

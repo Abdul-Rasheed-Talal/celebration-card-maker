@@ -255,7 +255,15 @@ summary {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.header-cta-mobile {
+  display: inline-flex;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
 }
 
 .header-cta {
@@ -533,6 +541,23 @@ summary {
   margin: 0;
   color: var(--muted);
   font-size: clamp(15.5px, 1.8vw, 18px);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.hero-primary-cta {
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+
+.hero-secondary-cta {
+  flex: 1 1 160px;
+  max-width: 220px;
 }
 
 .search-wrap {
@@ -1193,62 +1218,132 @@ summary {
   bottom: -12px;
 }
 
-/* ================= NATIVE MOBILE & DESKTOP CARD EDITOR ================= */
+/* ================= ZERO-SCROLL NATIVE MOBILE & DESKTOP CARD EDITOR ================= */
 .editor-page {
-  padding-top: 16px;
-  padding-bottom: 40px;
+  padding: 0;
+}
+
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 63px);
+  min-height: 540px;
+  overflow: hidden;
+  background: #edeae2;
 }
 
 .editor-topbar {
+  flex: 0 0 auto;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 16px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .editor-back-link {
-  font-size: 13.5px;
+  flex: 0 0 auto;
+  font-size: 13px;
   font-weight: 700;
   color: var(--teal);
+  padding: 4px 2px;
 }
 
-.editor-title-wrap h1 {
-  font-size: clamp(20px, 3vw, 28px);
+.editor-topbar-title {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.editor-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.editor-top-reset {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-top-save {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .editor-studio {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  align-items: start;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .editor-preview-col {
+  flex: 0 0 auto;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 12px 14px;
+  background: #edeae2;
 }
 
 .editor-stage {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: #efece4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .export-card {
-  width: min(100%, 360px);
+  height: min(37dvh, 285px);
+  width: auto;
+  max-width: min(86vw, 240px);
+  aspect-ratio: 3 / 4;
   margin: 0 auto;
 }
 
 .editor-stage-bar {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  width: 100%;
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid rgb(22 36 32 / 8%);
+}
+
+.desktop-download-area {
+  display: none;
+  width: 100%;
 }
 
 .stage-hint {
@@ -1264,6 +1359,68 @@ summary {
   font-weight: 700;
   cursor: pointer;
   padding: 4px 6px;
+}
+
+.editor-inspector {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -8px 24px rgb(22 36 32 / 9%);
+  overflow: hidden;
+}
+
+.editor-tabs {
+  flex: 0 0 auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-bottom: 1px solid var(--line);
+  background: #f6f8f5;
+}
+
+.editor-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-tabs button.tab-active {
+  border-bottom-color: var(--teal);
+  background: var(--surface);
+  color: var(--teal-dark);
+}
+
+.editor-panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editor-panel {
+  padding: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+.text-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .download-block {
@@ -1425,45 +1582,15 @@ summary {
   cursor: pointer;
 }
 
-.editor-inspector {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
+/* Native fullscreen app feel on mobile inside the card editor */
+@media (max-width: 959px) {
+  body:has(.editor-shell) {
+    padding-bottom: 0;
+  }
 
-.editor-tabs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  border-bottom: 1px solid var(--line);
-  background: var(--soft);
-}
-
-.editor-tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 50px;
-  border: 0;
-  border-bottom: 2.5px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.editor-tabs button.tab-active {
-  border-bottom-color: var(--teal);
-  background: var(--surface);
-  color: var(--teal-dark);
-}
-
-.editor-panel {
-  padding: 18px;
+  body:has(.editor-shell) .site-footer {
+    display: none;
+  }
 }
 
 .panel-stack {
@@ -1859,9 +1986,14 @@ summary {
   color: var(--ink-soft);
 }
 
-.category-intro {
-  max-width: 880px;
-  padding-bottom: 18px;
+.category-short-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.category-editorial {
+  max-width: 860px;
 }
 
 .category-guide-banner {
@@ -2257,8 +2389,11 @@ summary {
     display: inline-flex;
   }
 
+  .header-cta-mobile,
   .mobile-menu-btn,
-  .mobile-bottom-nav {
+  .mobile-bottom-nav,
+  .editor-top-save,
+  .tab-save-mobile {
     display: none;
   }
 
@@ -2300,18 +2435,87 @@ summary {
     gap: 20px;
   }
 
+  .editor-shell {
+    height: auto;
+    min-height: 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 24px 48px;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .editor-topbar {
+    padding: 0 0 16px;
+    border-bottom: 0;
+    background: transparent;
+  }
+
+  .editor-topbar-title {
+    text-align: left;
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 26px;
+  }
+
   .editor-studio {
-    grid-template-columns: minmax(360px, 1fr) minmax(360px, 0.92fr);
+    display: grid;
+    grid-template-columns: minmax(360px, 1fr) minmax(360px, 0.94fr);
     gap: 36px;
+    align-items: start;
   }
 
   .editor-preview-col {
     position: sticky;
-    top: 80px;
+    top: 78px;
+    padding: 0;
+    background: transparent;
+    align-items: stretch;
+  }
+
+  .editor-stage {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: #efece4;
   }
 
   .export-card {
-    max-width: 440px;
+    height: auto;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .editor-stage-bar {
+    display: flex;
+  }
+
+  .desktop-download-area {
+    display: block;
+  }
+
+  .editor-inspector {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .editor-tabs button {
+    flex-direction: row;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .editor-panel-scroll {
+    overflow: visible;
+  }
+
+  .editor-panel {
+    padding: 20px;
+  }
+
+  .text-pair-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .footer-grid {

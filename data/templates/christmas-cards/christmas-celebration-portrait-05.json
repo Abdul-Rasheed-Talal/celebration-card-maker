@@ -2,7 +2,7 @@
   "id": "christmas-celebration-portrait-05",
   "occasion": "Christmas",
   "category": "christmas-cards",
-  "title": "Christmas Illustrated Keepsake Card",
+  "title": "Christmas Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/christmas-cards/christmas-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Merry Christmas",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#172E24",
+      "size": 50,
+      "color": "#162E22",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#9E2A2B",
+      "size": 38,
+      "color": "#19402F",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Sending warmth, peace, and joyful wishes to you and your loved ones.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#53665C",
+      "size": 22,
+      "color": "#51665B",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#53665C",
+      "size": 17,
+      "color": "#51665B",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Christmas illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Christmas museum fine-art print greeting card template featuring museum fine-art print"
 }

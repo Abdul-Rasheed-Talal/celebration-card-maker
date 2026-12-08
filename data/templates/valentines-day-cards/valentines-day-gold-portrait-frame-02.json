@@ -2,7 +2,7 @@
   "id": "valentines-day-gold-portrait-frame-02",
   "occasion": "Valentine’s Day",
   "category": "valentines-day-cards",
-  "title": "Valentine’s Day Golden Medallion Frame Card",
+  "title": "Valentine’s Day Botanical Watercolor Medallion Card",
   "isPremium": false,
   "background": "/templates/valentines-day-cards/valentines-day-gold-portrait-frame-02.webp",
   "width": 900,
@@ -12,56 +12,56 @@
       "key": "title",
       "default": "Happy Valentine's Day",
       "x": 50,
-      "y": 6.5,
+      "y": 7.5,
       "font": "Playfair Display",
-      "size": 52,
-      "color": "#36141D",
+      "size": 46,
+      "color": "#38121B",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 70,
+      "y": 69.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#C2465D",
+      "size": 39,
+      "color": "#7D1B30",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Sending all my love and appreciation to you today and always.",
       "x": 50,
-      "y": 79,
+      "y": 77.8,
       "font": "Inter",
-      "size": 24,
-      "color": "#734A54",
+      "size": 22,
+      "color": "#754853",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 89.5,
+      "y": 87.5,
       "font": "Inter",
-      "size": 19,
-      "color": "#734A54",
+      "size": 17,
+      "color": "#754853",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 40.5,
-    "width": 60,
-    "height": 45,
+    "y": 41,
+    "width": 56,
+    "height": 42,
     "shape": "circle"
   },
   "photoWindow": {
-    "x": 20,
-    "y": 18,
-    "width": 60,
-    "height": 45,
+    "x": 22,
+    "y": 20,
+    "width": 56,
+    "height": 42,
     "shape": "circle"
   },
-  "alt": "Valentine’s Day golden medallion frame greeting card template with custom photo frame"
+  "alt": "Valentine’s Day botanical watercolor medallion greeting card template with custom photo frame"
 }

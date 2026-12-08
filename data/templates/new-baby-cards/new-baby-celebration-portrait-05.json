@@ -2,7 +2,7 @@
   "id": "new-baby-celebration-portrait-05",
   "occasion": "New Baby",
   "category": "new-baby-cards",
-  "title": "New Baby Illustrated Keepsake Card",
+  "title": "New Baby Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/new-baby-cards/new-baby-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Welcome Little One",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#1D303A",
+      "size": 50,
+      "color": "#1E3340",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#7D9FB0",
+      "size": 38,
+      "color": "#375D73",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing your growing family gentle days and endless joyful moments.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#5A6E78",
+      "size": 22,
+      "color": "#58707E",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#5A6E78",
+      "size": 17,
+      "color": "#58707E",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "New Baby illustrated keepsake greeting card template with botanical illustration"
+  "alt": "New Baby museum fine-art print greeting card template featuring museum fine-art print"
 }

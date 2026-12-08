@@ -2,7 +2,7 @@
   "id": "graduation-celebration-portrait-05",
   "occasion": "Graduation",
   "category": "graduation-cards",
-  "title": "Graduation Illustrated Keepsake Card",
+  "title": "Graduation Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/graduation-cards/graduation-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Graduation",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#151F33",
+      "size": 50,
+      "color": "#162038",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#3B527A",
+      "size": 38,
+      "color": "#1C294A",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Congratulations on reaching this remarkable milestone. Best wishes for what comes next.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#505B70",
+      "size": 22,
+      "color": "#4F5A73",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#505B70",
+      "size": 17,
+      "color": "#4F5A73",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Graduation illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Graduation museum fine-art print greeting card template featuring museum fine-art print"
 }

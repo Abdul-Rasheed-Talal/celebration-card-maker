@@ -2,7 +2,7 @@
   "id": "sympathy-classic-photo-border-04",
   "occasion": "Sympathy",
   "category": "sympathy-cards",
-  "title": "Sympathy Heritage Foil Border Card",
+  "title": "Sympathy Retro Scallop Editorial Card",
   "isPremium": false,
   "background": "/templates/sympathy-cards/sympathy-classic-photo-border-04.webp",
   "width": 900,
@@ -12,57 +12,57 @@
       "key": "title",
       "default": "With Deepest Sympathy",
       "x": 50,
-      "y": 6.5,
+      "y": 6.8,
       "font": "Playfair Display",
-      "size": 50,
-      "color": "#FFF8EA",
+      "size": 48,
+      "color": "#FFFDF8",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 73,
+      "y": 71.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#F2D488",
+      "size": 40,
+      "color": "#39484F",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Holding you close in our thoughts and sending heartfelt care and comfort.",
       "x": 50,
-      "y": 81.5,
+      "y": 79.8,
       "font": "Inter",
-      "size": 24,
-      "color": "#F2EFE9",
+      "size": 23,
+      "color": "#242E33",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 91,
+      "y": 89.8,
       "font": "Inter",
-      "size": 19,
-      "color": "#DFC896",
+      "size": 18,
+      "color": "#5E6B70",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 41.5,
+    "y": 42,
     "width": 66,
-    "height": 49,
+    "height": 46,
     "shape": "rounded"
   },
   "photoWindow": {
     "x": 17,
-    "y": 17,
+    "y": 19,
     "width": 66,
-    "height": 49,
-    "radius": 2,
+    "height": 46,
+    "radius": 5,
     "shape": "rounded-rect"
   },
-  "alt": "Sympathy heritage foil border greeting card template with custom photo frame"
+  "alt": "Sympathy retro scallop editorial greeting card template with custom photo frame"
 }

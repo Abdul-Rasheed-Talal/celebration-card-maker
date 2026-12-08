@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# downloaded museum source artwork (regenerated templates live in public/templates/)
+/scripts/public-domain-art/

@@ -90,16 +90,11 @@ export default async function CategoryPage({
       <div className="content-section category-intro">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: category.name }]} />
         <p className="eyebrow">Free {category.event.toLowerCase()} collection</p>
-        <h1>Free {category.name} — Personalise &amp; Download in Seconds</h1>
-        <p>{category.intro}</p>
-        {matchingGuide ? (
-          <p className="category-guide-banner">
-            Looking for message wording? Read our{" "}
-            <Link href={`/guides/${matchingGuide.slug}`}>{matchingGuide.title}</Link>.
-          </p>
-        ) : null}
+        <h1>Free {category.name} — Tap Any Design to Edit</h1>
+        <p className="category-short-lead">{category.description}</p>
       </div>
 
+      {/* Templates immediately visible near the top on mobile & desktop */}
       <div className="page-width">
         <TemplateGallery
           templates={templates}
@@ -112,8 +107,16 @@ export default async function CategoryPage({
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY} format="horizontal" />
       </div>
 
-      <section className="content-section">
-        <h2>What to write inside your {category.event.toLowerCase()} card</h2>
+      <section className="content-section category-editorial">
+        <h2>About our {category.name.toLowerCase()}</h2>
+        <p className="ideas-paragraph">{category.intro}</p>
+        {matchingGuide ? (
+          <p className="category-guide-banner">
+            Looking for message wording? Read our{" "}
+            <Link href={`/guides/${matchingGuide.slug}`}>{matchingGuide.title}</Link>.
+          </p>
+        ) : null}
+        <h2 style={{ marginTop: 28 }}>What to write inside your {category.event.toLowerCase()} card</h2>
         <p className="ideas-paragraph">{category.ideas}</p>
       </section>
 

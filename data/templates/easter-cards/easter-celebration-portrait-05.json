@@ -2,7 +2,7 @@
   "id": "easter-celebration-portrait-05",
   "occasion": "Easter",
   "category": "easter-cards",
-  "title": "Easter Illustrated Keepsake Card",
+  "title": "Easter Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/easter-cards/easter-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Easter",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#21332C",
+      "size": 50,
+      "color": "#1E362C",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#7A9E7E",
+      "size": 38,
+      "color": "#3D6B59",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a bright, peaceful spring filled with hope and joy.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#5B6E66",
+      "size": 22,
+      "color": "#566E64",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#5B6E66",
+      "size": 17,
+      "color": "#566E64",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Easter illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Easter museum fine-art print greeting card template featuring museum fine-art print"
 }

@@ -2,7 +2,7 @@
   "id": "anniversary-celebration-portrait-05",
   "occasion": "Anniversary",
   "category": "anniversary-cards",
-  "title": "Anniversary Illustrated Keepsake Card",
+  "title": "Anniversary Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/anniversary-cards/anniversary-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Anniversary",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#2A151B",
+      "size": 50,
+      "color": "#2A1219",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#B85D6E",
+      "size": 38,
+      "color": "#6E1D33",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you many more years of love, laughter, and shared memories.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#6B4B53",
+      "size": 22,
+      "color": "#6B4550",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#6B4B53",
+      "size": 17,
+      "color": "#6B4550",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Anniversary illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Anniversary museum fine-art print greeting card template featuring museum fine-art print"
 }

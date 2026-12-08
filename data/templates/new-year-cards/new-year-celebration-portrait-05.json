@@ -2,7 +2,7 @@
   "id": "new-year-celebration-portrait-05",
   "occasion": "New Year",
   "category": "new-year-cards",
-  "title": "New Year Illustrated Keepsake Card",
+  "title": "New Year Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/new-year-cards/new-year-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy New Year",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#141C2E",
+      "size": 50,
+      "color": "#141D33",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#4A5C87",
+      "size": 38,
+      "color": "#182442",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you health, clarity, and joyful beginnings in the year ahead.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#525B70",
+      "size": 22,
+      "color": "#505B73",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#525B70",
+      "size": 17,
+      "color": "#505B73",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "New Year illustrated keepsake greeting card template with botanical illustration"
+  "alt": "New Year museum fine-art print greeting card template featuring museum fine-art print"
 }

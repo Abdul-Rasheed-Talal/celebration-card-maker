@@ -132,8 +132,15 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
           </nav>
 
           <div className="header-actions">
-            <Link className="button button-primary header-cta" href="/birthday-cards" onClick={closeMenus}>
-              Make a Card
+            <Link
+              className="button button-primary header-cta-mobile"
+              href="/editor/birthday-ornate-floral-frame-01"
+              onClick={closeMenus}
+            >
+              Open Editor
+            </Link>
+            <Link className="button button-primary header-cta" href="/editor/birthday-ornate-floral-frame-01" onClick={closeMenus}>
+              Open Card Editor
             </Link>
             <button
               type="button"

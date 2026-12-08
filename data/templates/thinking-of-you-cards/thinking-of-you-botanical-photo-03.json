@@ -2,7 +2,7 @@
   "id": "thinking-of-you-botanical-photo-03",
   "occasion": "Thinking of You",
   "category": "thinking-of-you-cards",
-  "title": "Thinking of You Modern Gallery Mat Card",
+  "title": "Thinking of You Polaroid Scrapbook Collage Card",
   "isPremium": false,
   "background": "/templates/thinking-of-you-cards/thinking-of-you-botanical-photo-03.webp",
   "width": 900,
@@ -12,57 +12,57 @@
       "key": "title",
       "default": "Thinking of You",
       "x": 50,
-      "y": 7.5,
+      "y": 6.2,
       "font": "Playfair Display",
-      "size": 48,
-      "color": "#1D2C36",
+      "size": 46,
+      "color": "#FFFDF8",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 72.5,
+      "y": 70.5,
       "font": "Playfair Display",
-      "size": 40,
-      "color": "#1D2C36",
+      "size": 38,
+      "color": "#1C2E38",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Just a warm note to let you know you are on my mind today.",
       "x": 50,
-      "y": 80.5,
+      "y": 78.8,
       "font": "Inter",
-      "size": 23,
-      "color": "#576873",
+      "size": 22,
+      "color": "#546975",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 89.5,
+      "y": 88.5,
       "font": "Inter",
-      "size": 18,
-      "color": "#576873",
+      "size": 17,
+      "color": "#546975",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 42,
-    "width": 70,
+    "y": 41,
+    "width": 68,
     "height": 48,
     "shape": "rounded"
   },
   "photoWindow": {
-    "x": 15,
-    "y": 18,
-    "width": 70,
+    "x": 16,
+    "y": 17,
+    "width": 68,
     "height": 48,
-    "radius": 5,
+    "radius": 2,
     "shape": "rounded-rect"
   },
-  "alt": "Thinking of You modern gallery mat greeting card template with custom photo frame"
+  "alt": "Thinking of You polaroid scrapbook collage greeting card template with custom photo frame"
 }

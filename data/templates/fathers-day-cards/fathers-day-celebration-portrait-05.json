@@ -2,7 +2,7 @@
   "id": "fathers-day-celebration-portrait-05",
   "occasion": "Father's Day",
   "category": "fathers-day-cards",
-  "title": "Father's Day Illustrated Keepsake Card",
+  "title": "Father's Day Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/fathers-day-cards/fathers-day-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Father's Day",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#1B2833",
+      "size": 50,
+      "color": "#1A2B38",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#4A667D",
+      "size": 38,
+      "color": "#1F3547",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Thank you for your steady care, wisdom, and encouragement every day.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#556470",
+      "size": 22,
+      "color": "#526573",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#556470",
+      "size": 17,
+      "color": "#526573",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Father's Day illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Father's Day museum fine-art print greeting card template featuring museum fine-art print"
 }

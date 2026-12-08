@@ -2,7 +2,7 @@
   "id": "wedding-classic-photo-border-04",
   "occasion": "Wedding",
   "category": "wedding-cards",
-  "title": "Wedding Heritage Foil Border Card",
+  "title": "Wedding Retro Scallop Editorial Card",
   "isPremium": false,
   "background": "/templates/wedding-cards/wedding-classic-photo-border-04.webp",
   "width": 900,
@@ -12,57 +12,57 @@
       "key": "title",
       "default": "Happy Wedding Day",
       "x": 50,
-      "y": 6.5,
+      "y": 6.8,
       "font": "Playfair Display",
-      "size": 50,
-      "color": "#FFF8EA",
+      "size": 48,
+      "color": "#FFFDF8",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 73,
+      "y": 71.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#F2D488",
+      "size": 40,
+      "color": "#264238",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a lifetime of love, partnership, and unforgettable moments.",
       "x": 50,
-      "y": 81.5,
+      "y": 79.8,
       "font": "Inter",
-      "size": 24,
-      "color": "#F2EFE9",
+      "size": 23,
+      "color": "#1B2E27",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 91,
+      "y": 89.8,
       "font": "Inter",
-      "size": 19,
-      "color": "#DFC896",
+      "size": 18,
+      "color": "#586B64",
       "align": "center"
     }
   ],
   "photo": {
     "x": 50,
-    "y": 41.5,
+    "y": 42,
     "width": 66,
-    "height": 49,
+    "height": 46,
     "shape": "rounded"
   },
   "photoWindow": {
     "x": 17,
-    "y": 17,
+    "y": 19,
     "width": 66,
-    "height": 49,
-    "radius": 2,
+    "height": 46,
+    "radius": 5,
     "shape": "rounded-rect"
   },
-  "alt": "Wedding heritage foil border greeting card template with custom photo frame"
+  "alt": "Wedding retro scallop editorial greeting card template with custom photo frame"
 }

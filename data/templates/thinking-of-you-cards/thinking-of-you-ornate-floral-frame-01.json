@@ -2,7 +2,7 @@
   "id": "thinking-of-you-ornate-floral-frame-01",
   "occasion": "Thinking of You",
   "category": "thinking-of-you-cards",
-  "title": "Thinking of You Botanical Arch Frame Card",
+  "title": "Thinking of You Luminous Floral Arch Card",
   "isPremium": false,
   "background": "/templates/thinking-of-you-cards/thinking-of-you-ornate-floral-frame-01.webp",
   "width": 900,
@@ -14,37 +14,37 @@
       "x": 50,
       "y": 5.5,
       "font": "Playfair Display",
-      "size": 52,
-      "color": "#FFF8EA",
+      "size": 50,
+      "color": "#FFF8EC",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 73,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#F2D488",
+      "size": 40,
+      "color": "#F4D484",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Just a warm note to let you know you are on my mind today.",
       "x": 50,
-      "y": 81.5,
+      "y": 80.5,
       "font": "Inter",
-      "size": 24,
-      "color": "#F5F2EA",
+      "size": 23,
+      "color": "#F6F3EC",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 91.5,
+      "y": 90.5,
       "font": "Inter",
-      "size": 19,
+      "size": 18,
       "color": "#E6CFA0",
       "align": "center"
     }
@@ -52,16 +52,16 @@
   "photo": {
     "x": 50,
     "y": 41,
-    "width": 64,
-    "height": 52,
+    "width": 62,
+    "height": 50,
     "shape": "oval"
   },
   "photoWindow": {
-    "x": 18,
-    "y": 15,
-    "width": 64,
-    "height": 52,
+    "x": 19,
+    "y": 16,
+    "width": 62,
+    "height": 50,
     "shape": "arch"
   },
-  "alt": "Thinking of You botanical arch frame greeting card template with custom photo frame"
+  "alt": "Thinking of You luminous floral arch greeting card template with custom photo frame"
 }

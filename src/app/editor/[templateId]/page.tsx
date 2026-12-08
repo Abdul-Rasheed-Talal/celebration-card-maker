@@ -54,15 +54,7 @@ export default async function EditorPage({
   }
 
   return (
-    <section className="content-section editor-page">
-      <div className="editor-topbar">
-        <Link className="editor-back-link" href={`/${template.category}`}>
-          ← All {template.occasion} Cards
-        </Link>
-        <div className="editor-title-wrap">
-          <h1>{template.title}</h1>
-        </div>
-      </div>
+    <section className="editor-page">
       <EditorForm template={template} />
     </section>
   );

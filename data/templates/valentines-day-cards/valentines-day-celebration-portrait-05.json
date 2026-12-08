@@ -2,7 +2,7 @@
   "id": "valentines-day-celebration-portrait-05",
   "occasion": "Valentine’s Day",
   "category": "valentines-day-cards",
-  "title": "Valentine’s Day Illustrated Keepsake Card",
+  "title": "Valentine’s Day Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/valentines-day-cards/valentines-day-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Valentine's Day",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#36141D",
+      "size": 50,
+      "color": "#38121B",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#C2465D",
+      "size": 38,
+      "color": "#7D1B30",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Sending all my love and appreciation to you today and always.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#734A54",
+      "size": 22,
+      "color": "#754853",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#734A54",
+      "size": 17,
+      "color": "#754853",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Valentine’s Day illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Valentine’s Day museum fine-art print greeting card template featuring museum fine-art print"
 }

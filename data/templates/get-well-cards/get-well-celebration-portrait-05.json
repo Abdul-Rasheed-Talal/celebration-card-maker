@@ -2,7 +2,7 @@
   "id": "get-well-celebration-portrait-05",
   "occasion": "Get Well Soon",
   "category": "get-well-cards",
-  "title": "Get Well Soon Illustrated Keepsake Card",
+  "title": "Get Well Soon Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/get-well-cards/get-well-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Get Well Soon",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#1C302D",
+      "size": 50,
+      "color": "#1B332F",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#5F9487",
+      "size": 38,
+      "color": "#2C635A",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Thinking of you and wishing you gentle rest and brighter days ahead.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#576E6A",
+      "size": 22,
+      "color": "#526E69",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#576E6A",
+      "size": 17,
+      "color": "#526E69",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Get Well Soon illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Get Well Soon museum fine-art print greeting card template featuring museum fine-art print"
 }

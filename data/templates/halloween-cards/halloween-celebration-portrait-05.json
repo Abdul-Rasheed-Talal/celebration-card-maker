@@ -2,7 +2,7 @@
   "id": "halloween-celebration-portrait-05",
   "occasion": "Halloween",
   "category": "halloween-cards",
-  "title": "Halloween Illustrated Keepsake Card",
+  "title": "Halloween Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/halloween-cards/halloween-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Halloween",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#24192B",
+      "size": 50,
+      "color": "#251733",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#B85C2E",
+      "size": 38,
+      "color": "#2C1B3D",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a wonderfully spooky night full of treats and fun.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#63556B",
+      "size": 22,
+      "color": "#615070",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#63556B",
+      "size": 17,
+      "color": "#615070",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Halloween illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Halloween museum fine-art print greeting card template featuring museum fine-art print"
 }

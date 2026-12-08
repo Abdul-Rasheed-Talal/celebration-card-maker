@@ -2,7 +2,7 @@
   "id": "wedding-celebration-portrait-05",
   "occasion": "Wedding",
   "category": "wedding-cards",
-  "title": "Wedding Illustrated Keepsake Card",
+  "title": "Wedding Museum Fine-Art Print Card",
   "isPremium": false,
   "background": "/templates/wedding-cards/wedding-celebration-portrait-05.webp",
   "width": 900,
@@ -12,40 +12,40 @@
       "key": "title",
       "default": "Happy Wedding Day",
       "x": 50,
-      "y": 46,
+      "y": 62.5,
       "font": "Playfair Display",
-      "size": 58,
-      "color": "#1C2B26",
+      "size": 50,
+      "color": "#1B2E27",
       "align": "center"
     },
     {
       "key": "name",
       "default": "Recipient Name",
       "x": 50,
-      "y": 57,
+      "y": 72.5,
       "font": "Playfair Display",
-      "size": 42,
-      "color": "#7E9489",
+      "size": 38,
+      "color": "#264238",
       "align": "center"
     },
     {
       "key": "message",
       "default": "Wishing you a lifetime of love, partnership, and unforgettable moments.",
       "x": 50,
-      "y": 67.5,
+      "y": 80.8,
       "font": "Inter",
-      "size": 26,
-      "color": "#5C6B65",
+      "size": 22,
+      "color": "#586B64",
       "align": "center"
     },
     {
       "key": "date",
       "default": "",
       "x": 50,
-      "y": 80.5,
+      "y": 90.2,
       "font": "Inter",
-      "size": 20,
-      "color": "#5C6B65",
+      "size": 17,
+      "color": "#586B64",
       "align": "center"
     }
   ],
@@ -57,5 +57,5 @@
     "shape": "oval"
   },
   "photoWindow": null,
-  "alt": "Wedding illustrated keepsake greeting card template with botanical illustration"
+  "alt": "Wedding museum fine-art print greeting card template featuring museum fine-art print"
 }
