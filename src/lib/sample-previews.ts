@@ -90,6 +90,22 @@ const OCCASION_SAMPLES: Record<string, SamplePreview> = {
     photoSrc: "/samples/wedding.webp",
     values: { name: "With Love" },
   },
+  "baby-shower-cards": {
+    photoSrc: "/samples/family.webp",
+    values: { name: "Emily & Mark" },
+  },
+  "engagement-cards": {
+    photoSrc: "/samples/wedding.webp",
+    values: { name: "Priya & Liam" },
+  },
+  "ramadan-cards": {
+    photoSrc: "/samples/festive.webp",
+    values: { name: "The Ahmed Family" },
+  },
+  "retirement-cards": {
+    photoSrc: "/samples/birthday.webp",
+    values: { name: "Robert" },
+  },
 };
 
 export function getSamplePreview(template: CardTemplate): SamplePreview {

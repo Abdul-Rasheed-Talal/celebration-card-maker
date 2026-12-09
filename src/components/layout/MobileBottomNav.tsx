@@ -10,8 +10,8 @@ export default function MobileBottomNav({ categories }: { categories: NavCategor
   const pathname = usePathname();
   const [occasionsOpen, setOccasionsOpen] = useState(false);
 
-  // Keep editor viewport completely uncluttered on mobile
-  if (pathname.startsWith("/editor/")) {
+  // Keep editor & video viewer viewports completely uncluttered on mobile
+  if (pathname.startsWith("/editor/") || pathname.startsWith("/video-editor/") || pathname.startsWith("/watch")) {
     return null;
   }
 
@@ -89,13 +89,14 @@ export default function MobileBottomNav({ categories }: { categories: NavCategor
         </button>
 
         <Link
-          href="/editor/birthday-ornate-floral-frame-01"
-          className="mbn-create"
+          href="/videos"
+          className={pathname.startsWith("/videos") ? "mbn-active" : "mbn-create"}
         >
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
           </svg>
-          <span>Create</span>
+          <span>Videos</span>
         </Link>
 
         <Link href="/guides" className={pathname.startsWith("/guides") ? "mbn-active" : ""}>

@@ -123,22 +123,23 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
             ))}
 
             <Link
+              href="/videos"
+              className={`nav-link ${pathname.startsWith("/video") || pathname.startsWith("/watch") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Video Cards
+            </Link>
+
+            <Link
               href="/guides"
               className={`nav-link ${pathname.startsWith("/guides") ? "nav-active" : ""}`}
               onClick={closeMenus}
             >
-              Wording Guides
+              Guides
             </Link>
           </nav>
 
           <div className="header-actions">
-            <Link
-              className="button button-primary header-cta-mobile"
-              href="/editor/birthday-ornate-floral-frame-01"
-              onClick={closeMenus}
-            >
-              Open Editor
-            </Link>
             <Link className="button button-primary header-cta" href="/editor/birthday-ornate-floral-frame-01" onClick={closeMenus}>
               Open Card Editor
             </Link>
@@ -195,8 +196,9 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 </div>
               ))}
               <div className="mobile-sheet-group">
-                <p className="mobile-sheet-group-title">Resources</p>
+                <p className="mobile-sheet-group-title">Featured Tools &amp; Resources</p>
                 <div className="mobile-sheet-pills">
+                  <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>
                   <Link href="/about" onClick={closeMenus}>About</Link>
                   <Link href="/contact" onClick={closeMenus}>Contact</Link>

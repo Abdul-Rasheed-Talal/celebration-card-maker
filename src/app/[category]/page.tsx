@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getCategories, getCategory, getGuides, getTemplates } from "@/lib/api-client";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
+import { getVideoTemplatesForCategory } from "@/lib/video-templates";
 
 export async function generateStaticParams() {
   const categories = await getCategories();
@@ -60,6 +61,8 @@ export default async function CategoryPage({
   if (!category) notFound();
 
   const matchingGuide = guides.find((g) => g.category === category.slug);
+  const categoryVideos = getVideoTemplatesForCategory(category.slug);
+  const primaryVideo = categoryVideos[0] ?? null;
   const faqs = category.faqs.map(([question, answer]) => ({ question, answer }));
   const siteUrl = getSiteUrl();
 
@@ -78,6 +81,21 @@ export default async function CategoryPage({
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `${category.name} Templates`,
+          numberOfItems: templates.length,
+          itemListElement: templates.map((template, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: template.title,
+            url: `${siteUrl}/${category.slug}/${template.id}`,
+            image: `${siteUrl}${template.background}`,
+          })),
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: faqs.map(({ question, answer }) => ({
             "@type": "Question",
@@ -89,9 +107,55 @@ export default async function CategoryPage({
 
       <div className="content-section category-intro">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: category.name }]} />
-        <p className="eyebrow">Free {category.event.toLowerCase()} collection</p>
+        <p className="eyebrow">
+          {templates.length} free designs · {categoryVideos.length} animated video card{categoryVideos.length === 1 ? "" : "s"}
+        </p>
         <h1>Free {category.name} — Tap Any Design to Edit</h1>
         <p className="category-short-lead">{category.description}</p>
+
+        {primaryVideo ? (
+          <div
+            className="category-video-callout"
+            style={{
+              background: `linear-gradient(125deg, ${primaryVideo.bgTop}, ${primaryVideo.bgBottom})`,
+              color: primaryVideo.textPrimary,
+              borderColor: primaryVideo.accent,
+            }}
+          >
+            <div className="category-video-callout-copy">
+              <span
+                className="category-video-pill"
+                style={{
+                  background: primaryVideo.accent,
+                  color: "#162420",
+                }}
+              >
+                ▶ Animated Video Card
+              </span>
+              <strong>{primaryVideo.title}</strong>
+              <p style={{ color: primaryVideo.textMuted }}>
+                Send a playable animated {category.event.toLowerCase()} video card with music chime via a direct link or WhatsApp.
+              </p>
+            </div>
+            <div className="category-video-callout-actions">
+              <Link
+                className="button button-primary category-video-btn"
+                href={`/video-editor/${primaryVideo.id}`}
+              >
+                Create Video Card →
+              </Link>
+              {categoryVideos.length > 1 ? (
+                <Link
+                  className="category-video-more"
+                  href={`/video-editor/${categoryVideos[1].id}`}
+                  style={{ color: primaryVideo.accent }}
+                >
+                  + {categoryVideos[1].title}
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {/* Templates immediately visible near the top on mobile & desktop */}

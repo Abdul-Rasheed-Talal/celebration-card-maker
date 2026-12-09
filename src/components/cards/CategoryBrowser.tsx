@@ -55,7 +55,7 @@ export default function CategoryBrowser({ items }: { items: Item[] }) {
               ) : null}
               <span className="category-card-copy">
                 <strong>{category.name}</strong>
-                <span>{count} free designs · Photo &amp; text</span>
+                <span>{count} designs + video card</span>
               </span>
             </Link>
           );

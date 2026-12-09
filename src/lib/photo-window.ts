@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { PhotoWindow } from "./types";
 
 export function getOverlayBackgroundSrc(background: string): string {
-  return background.replace(/\.[^./]+$/, "-overlay.png");
+  return background.replace(/\.[^./]+$/, "-overlay.webp");
 }
 
 /**

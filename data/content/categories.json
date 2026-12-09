@@ -481,5 +481,97 @@
         "The downloaded PNG or JPG can be printed; check your printer settings for the intended paper size."
       ]
     ]
+  },
+  {
+    "slug": "baby-shower-cards",
+    "name": "Baby Shower Cards",
+    "event": "Baby Shower",
+    "title": "Free Baby Shower Cards to Personalise | QuickCard",
+    "description": "Create a sweet, personal baby shower card or invite in seconds. Choose portrait, square, or landscape layouts and download free in HD.",
+    "intro": "A baby shower celebrates the joy, anticipation, and love surrounding a family preparing to welcome a new arrival. Browse gentle botanical, watercolor, Polaroid, and modern editorial designs tailored for parents-to-be. Personalise the card with names, a warm wish, and an optional ultrasound or maternity photo before downloading in crisp HD.",
+    "ideas": "Try “Wishing you peaceful days and endless cuddles ahead,” “So excited to meet the newest little member of your family,” or “Sending love as you get ready for your sweetest adventure yet.” Mentioning the parents' names or a kind note of support makes the card feel thoughtful and keepsake-worthy.",
+    "faqs": [
+      [
+        "Can I make a baby shower card in square or landscape format?",
+        "Yes. Every occasion includes vertical portrait, 1:1 square, and 16:9 landscape layouts ready to download free."
+      ],
+      [
+        "Can I add a maternity or ultrasound photo?",
+        "Yes. Upload any photo from your device — it stays 100% private in your browser and is never sent to a server."
+      ],
+      [
+        "Is QuickCard free with no watermark?",
+        "Yes. Download crisp HD PNG or JPG cards completely free with no watermark and no sign-up."
+      ]
+    ]
+  },
+  {
+    "slug": "engagement-cards",
+    "name": "Engagement Cards",
+    "event": "Engagement",
+    "title": "Free Engagement Cards to Personalise | QuickCard",
+    "description": "Celebrate a newly engaged couple with a personalised engagement card. Add their names, photo, and heartfelt wish, then download free.",
+    "intro": "An engagement marks the joyful beginning of a couple's next chapter together. Choose from romantic botanical watercolors, luminous floral frames, tactile Polaroid layouts, and modern landscape cards designed to celebrate the happy news. Personalise with both partners' names, your own message, and a favourite couple photo.",
+    "ideas": "Write “Congratulations on your engagement! So thrilled for the two of you,” “Here is to love, laughter, and an unforgettable wedding journey ahead,” or “Wishing you both a lifetime of happiness together.” A brief note about how happy you were to hear the news makes the greeting truly personal.",
+    "faqs": [
+      [
+        "Can I put both partners' names on the engagement card?",
+        "Yes. Edit the headline, names, message, and optional engagement date directly on the live card."
+      ],
+      [
+        "Can I share the engagement card on WhatsApp or Instagram?",
+        "Yes. Download in Mobile Story (9:16), Square (1:1), Landscape (16:9), or Classic HD (3:4) — or share straight from your phone."
+      ],
+      [
+        "Are there designs that do not require a photo?",
+        "Yes. Every collection includes a framed museum fine-art print card that looks complete without uploading a photo."
+      ]
+    ]
+  },
+  {
+    "slug": "ramadan-cards",
+    "name": "Ramadan Cards",
+    "event": "Ramadan",
+    "title": "Free Ramadan Kareem & Ramadan Mubarak Cards | QuickCard",
+    "description": "Design a beautiful Ramadan Mubarak or Ramadan Kareem greeting card with illuminated art, your family name, and personal wishes — free HD download.",
+    "intro": "Share peaceful, heartfelt wishes as the blessed month of Ramadan begins. Our Ramadan card collection pairs authentic gold-illuminated manuscript art, botanical frames, and clean modern layouts with fully editable greetings. Add your family name, a sincere dua, or a warm note for relatives, friends, and colleagues.",
+    "ideas": "Try “Ramadan Mubarak! May this blessed month fill your home with peace, clarity, and countless blessings,” “Wishing you and your family a tranquil, joyful Ramadan,” or “Keeping you in our prayers this Ramadan — Ramadan Kareem.”",
+    "faqs": [
+      [
+        "Can I change the title between Ramadan Mubarak and Ramadan Kareem?",
+        "Yes. The headline is 100% editable, so you can write Ramadan Mubarak, Ramadan Kareem, or any custom greeting."
+      ],
+      [
+        "Can I send my Ramadan card on WhatsApp Status?",
+        "Yes. Choose the Mobile Full-Screen Story (1080×1920) or Mobile Share HD size for crisp WhatsApp sharing."
+      ],
+      [
+        "Do I need an account to download?",
+        "No account, no watermark, and 100% free."
+      ]
+    ]
+  },
+  {
+    "slug": "retirement-cards",
+    "name": "Retirement Cards",
+    "event": "Retirement",
+    "title": "Free Retirement Cards to Personalise | QuickCard",
+    "description": "Celebrate a colleague, mentor, or loved one's retirement with a personalised card. Add a team message and photo, then download free in HD.",
+    "intro": "Retirement honours years of dedication, mentorship, and impact while welcoming a well-earned new chapter. Browse refined botanical prints, classic horizontal cards, and photo frames suited for coworkers, teachers, managers, and family members. Add a personal tribute or team sign-off and download ready to print or share.",
+    "ideas": "Try “Thank you for years of steady leadership, kindness, and wisdom — wishing you a restful and adventurous retirement,” “Congratulations on a remarkable career! Enjoy every slow morning ahead,” or “You will be missed by everyone here. Wishing you the very best next chapter.”",
+    "faqs": [
+      [
+        "Can I make a horizontal retirement card for email or printing?",
+        "Yes. Choose our Landscape (16:9) widescreen card layout or Portrait (3:4) 4K Print export."
+      ],
+      [
+        "Can a whole team sign the message?",
+        "Yes. Write a warm team message and add your team or department name in the From/Date field."
+      ],
+      [
+        "Can I include a team or career photo?",
+        "Yes. Upload any photo and frame it cleanly with our Fill/Fit, zoom, and face-focus controls."
+      ]
+    ]
   }
 ]

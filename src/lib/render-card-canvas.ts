@@ -399,8 +399,10 @@ async function drawNativeCardCanvas(
     const fontSizePx = ((baseSize * scriptBoost) / 9.2 / 100) * width;
     const { family, weight } = resolveCanvasFont(text.font, text.key, fontStyle);
 
-    const maxWidthPct =
-      text.key === "title"
+    const isLandscapeCard = template.width > template.height;
+    const maxWidthPct = isLandscapeCard
+      ? 0.42
+      : text.key === "title"
         ? 0.86
         : text.key === "name"
           ? 0.82

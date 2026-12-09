@@ -82,10 +82,11 @@ function CardRenderer({
   const isDarkCard = template.texts.some((t) => t.color.toUpperCase().startsWith("#FF") || t.color.toUpperCase().startsWith("#F"));
 
   const useOverlay = (editable || Boolean(photoSrc)) && Boolean(template.photoWindow);
+  const isLandscape = template.width > template.height;
 
   return (
     <div
-      className={`card-canvas ${editable ? "card-canvas-editable" : ""} ${className}`}
+      className={`card-canvas ${isLandscape ? "card-canvas-landscape" : ""} ${editable ? "card-canvas-editable" : ""} ${className}`}
       style={{ aspectRatio: `${template.width} / ${template.height}` }}
       aria-label={template.title}
     >

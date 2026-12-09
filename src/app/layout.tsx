@@ -43,16 +43,18 @@ export const metadata: Metadata = {
     template: "%s | QuickCard",
   },
   description:
-    "Design free personalised greeting cards with your photo and message in 30 seconds. 105+ templates for birthdays, weddings, Eid, Christmas, and more — no watermark, no sign-up.",
+    "Design free personalised greeting cards and animated video cards in 30 seconds. 500+ portrait, square, and widescreen templates across 25 occasions — no watermark, no sign-up.",
   applicationName: SITE_NAME,
   keywords: [
     "free greeting card maker",
     "personalised birthday card",
+    "animated birthday video card",
     "photo card maker online",
     "free eid mubarak card",
+    "ramadan kareem card maker",
     "wedding card maker",
     "thank you card creator",
-    "download greeting card png",
+    "download greeting card hd",
   ],
   alternates: {
     canonical: "/",
@@ -61,9 +63,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     url: "/",
-    title: "Free Personalised Greeting Card Maker | QuickCard",
+    title: "Free Personalised Greeting Card & Video Card Maker | QuickCard",
     description:
-      "Choose from 105+ free card designs for 21 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
+      "Choose from 500+ free card designs and 26 animated video cards across 25 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
     images: [
       {
         url: "/og-image.png",
@@ -75,9 +77,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Personalised Greeting Card Maker | QuickCard",
+    title: "Free Personalised Greeting Card & Video Card Maker | QuickCard",
     description:
-      "Make a free personalised greeting card with your photo and words in 30 seconds. No watermark, no account needed.",
+      "Make a free personalised greeting card or animated video card with your photo and words in 30 seconds. No watermark, no account needed.",
     images: ["/og-image.png"],
   },
   robots: {

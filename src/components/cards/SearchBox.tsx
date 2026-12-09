@@ -14,20 +14,29 @@ type CategoryItem = {
   slug: string;
   name: string;
   event: string;
+  count?: number;
+};
+
+type VideoSearchItem = {
+  id: string;
+  title: string;
+  occasion: string;
 };
 
 export default function SearchBox({
   items,
   categories = [],
+  videos = [],
 }: {
   items: SearchItem[];
   categories?: CategoryItem[];
+  videos?: VideoSearchItem[];
 }) {
   const [query, setQuery] = useState("");
 
-  const { matchedCategories, matchedTemplates } = useMemo(() => {
+  const { matchedCategories, matchedVideos, matchedTemplates } = useMemo(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return { matchedCategories: [], matchedTemplates: [] };
+    if (!term) return { matchedCategories: [], matchedVideos: [], matchedTemplates: [] };
 
     const cats = categories
       .filter(
@@ -38,18 +47,29 @@ export default function SearchBox({
       )
       .slice(0, 4);
 
+    const vids = videos
+      .filter(
+        (v) =>
+          v.title.toLowerCase().includes(term) ||
+          v.occasion.toLowerCase().includes(term) ||
+          term.includes("video") ||
+          term.includes("animated"),
+      )
+      .slice(0, 3);
+
     const cards = items
       .filter(
         (item) =>
           item.title.toLowerCase().includes(term) ||
           item.occasion.toLowerCase().includes(term),
       )
-      .slice(0, 6);
+      .slice(0, 5);
 
-    return { matchedCategories: cats, matchedTemplates: cards };
-  }, [items, categories, query]);
+    return { matchedCategories: cats, matchedVideos: vids, matchedTemplates: cards };
+  }, [items, categories, videos, query]);
 
-  const hasResults = matchedCategories.length > 0 || matchedTemplates.length > 0;
+  const hasResults =
+    matchedCategories.length > 0 || matchedVideos.length > 0 || matchedTemplates.length > 0;
 
   return (
     <div className="search-wrap">
@@ -97,7 +117,25 @@ export default function SearchBox({
                       onClick={() => setQuery("")}
                     >
                       <strong>{cat.name}</strong>
-                      <span className="search-meta">5 designs →</span>
+                      <span className="search-meta">{cat.count ?? 20} designs →</span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {matchedVideos.length > 0 ? (
+                <div className="search-group">
+                  <span className="search-group-label">Animated Video Cards</span>
+                  {matchedVideos.map((vid) => (
+                    <Link
+                      key={vid.id}
+                      href={`/video-editor/${vid.id}`}
+                      role="option"
+                      aria-selected={false}
+                      onClick={() => setQuery("")}
+                    >
+                      <span>▶ {vid.title}</span>
+                      <span className="search-meta">Video card</span>
                     </Link>
                   ))}
                 </div>

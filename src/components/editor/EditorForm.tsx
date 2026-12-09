@@ -330,7 +330,13 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
           <div className="editor-stage">
             <div
               ref={cardRef}
-              className="export-card"
+              className={`export-card ${
+                template.width > template.height
+                  ? "export-card-landscape"
+                  : Math.abs(template.width - template.height) < 10
+                    ? "export-card-square"
+                    : "export-card-portrait"
+              }`}
               onPointerMove={handlePointerMove}
               onPointerUp={finishPointerInteraction}
               onPointerCancel={finishPointerInteraction}

@@ -67,11 +67,14 @@ export type PhotoTransform = {
 
 export type CardFontStyle = "classic" | "modern" | "script";
 
+export type CardLayout = "portrait" | "square" | "landscape";
+
 export type CardTemplate = {
   id: string;
   occasion: string;
   category: string;
   title: string;
+  layout?: CardLayout;
   isPremium: boolean;
   background: string;
   width: number;

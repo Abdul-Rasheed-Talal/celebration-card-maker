@@ -15,16 +15,23 @@ type Props = {
   onDownloaded: () => void;
 };
 
+function defaultPresetForTemplate(width: number, height: number): ExportPresetId {
+  if (width > height) return "desktop-hd";
+  if (Math.abs(width - height) < 10) return "square-social";
+  return "classic-hd";
+}
+
 export default function DownloadButtons({
   exportState,
   onError,
   onDownloaded,
 }: Props) {
-  const [presetId, setPresetId] = useState<ExportPresetId>("classic-hd");
+  const { template } = exportState;
+  const [presetId, setPresetId] = useState<ExportPresetId>(() =>
+    defaultPresetForTemplate(template.width, template.height),
+  );
   const [busy, setBusy] = useState<"png" | "jpg" | "share" | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
-
-  const { template } = exportState;
   const activePreset =
     EXPORT_PRESETS.find((item) => item.id === presetId) ?? EXPORT_PRESETS[2];
   const safeSlug = template.id.replace(/[^a-z0-9-]/gi, "-");

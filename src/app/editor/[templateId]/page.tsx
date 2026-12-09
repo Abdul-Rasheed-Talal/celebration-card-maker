@@ -4,12 +4,16 @@ import { notFound } from "next/navigation";
 import EditorForm from "@/components/editor/EditorForm";
 import { getCategories, getTemplateById, getTemplates } from "@/lib/api-client";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const categories = await getCategories();
   const templates = await Promise.all(
     categories.map(async (category) => {
       return (await getTemplates(category.slug))
         .filter((template) => !template.isPremium)
+        .slice(0, 2)
         .map((template) => ({ templateId: template.id }));
     }),
   );

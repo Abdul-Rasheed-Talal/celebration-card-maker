@@ -11,12 +11,17 @@ import { getMessageIdeas } from "@/lib/message-ideas";
 import { getSamplePreview } from "@/lib/sample-previews";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const categories = await getCategories();
   const entries = await Promise.all(
     categories.map(async (category) => {
       const templates = await getTemplates(category.slug);
-      return templates.map((template) => ({
+      // Pre-render top 4 flagship templates per category at build time;
+      // remaining templates render on-demand via ISR and cache at the edge.
+      return templates.slice(0, 4).map((template) => ({
         category: category.slug,
         template: template.id,
       }));
@@ -121,7 +126,13 @@ export default async function TemplatePage({
 
             <ul className="template-specs">
               <li>
-                <strong>Format:</strong> 1080 × 1440 HD PNG &amp; JPG
+                <strong>Layout &amp; Exports:</strong>{" "}
+                {template.width > template.height
+                  ? "Widescreen Landscape (16:9)"
+                  : Math.abs(template.width - template.height) < 10
+                    ? "Square Social (1:1)"
+                    : "Classic Portrait (3:4)"}{" "}
+                · 7 HD PNG/JPG presets up to 4K Print
               </li>
               <li>
                 <strong>Photo slot:</strong>{" "}

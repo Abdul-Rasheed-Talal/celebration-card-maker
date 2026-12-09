@@ -30,6 +30,7 @@ export const OCCASION_GROUPS: {
       "birthday-cards",
       "anniversary-cards",
       "wedding-cards",
+      "engagement-cards",
       "valentines-day-cards",
       "mothers-day-cards",
       "fathers-day-cards",
@@ -40,6 +41,7 @@ export const OCCASION_GROUPS: {
     label: "Holidays & Festivals",
     slugs: [
       "eid-cards",
+      "ramadan-cards",
       "christmas-cards",
       "diwali-cards",
       "new-year-cards",
@@ -52,7 +54,13 @@ export const OCCASION_GROUPS: {
   {
     key: "milestones",
     label: "Milestones",
-    slugs: ["graduation-cards", "congratulations-cards", "new-baby-cards"],
+    slugs: [
+      "graduation-cards",
+      "congratulations-cards",
+      "new-baby-cards",
+      "baby-shower-cards",
+      "retirement-cards",
+    ],
   },
   {
     key: "care",

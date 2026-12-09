@@ -107,6 +107,26 @@ const OCCASION_IDEAS: Record<string, MessageIdea[]> = {
     { tone: "Reflective", text: "Celebrating resilience, heritage, and bright hopes for the future together." },
     { tone: "Community", text: "Wishing you a meaningful and proud Freedom Day with family and friends." },
   ],
+  "baby-shower-cards": [
+    { tone: "Sweet", text: "Wishing you peaceful days, gentle nights, and endless cuddles with your little one." },
+    { tone: "Excited", text: "So thrilled to celebrate the sweetest new arrival on the way!" },
+    { tone: "Short", text: "Sending so much love as your family grows." },
+  ],
+  "engagement-cards": [
+    { tone: "Joyful", text: "Congratulations on your engagement! Wishing you both a lifetime of love and laughter." },
+    { tone: "Warm", text: "So happy to hear the wonderful news — here is to an unforgettable journey ahead!" },
+    { tone: "Short", text: "Cheers to the newly engaged couple!" },
+  ],
+  "ramadan-cards": [
+    { tone: "Traditional", text: "Ramadan Mubarak! May this blessed month fill your home with peace, warmth, and barakah." },
+    { tone: "Heartfelt", text: "Wishing you and your family tranquil evenings, answered prayers, and abundant blessings." },
+    { tone: "Colleague", text: "Wishing you and your loved ones a peaceful and joyful Ramadan Kareem." },
+  ],
+  "retirement-cards": [
+    { tone: "Grateful", text: "Thank you for years of steady guidance and kindness. Wishing you a joyful, well-earned retirement!" },
+    { tone: "Warm", text: "Congratulations on an incredible career — enjoy every slow morning and new adventure ahead." },
+    { tone: "Team", text: "You will be truly missed by all of us. Wishing you health, rest, and happiness in your next chapter." },
+  ],
 };
 
 export function getMessageIdeas(categorySlug: string): MessageIdea[] {

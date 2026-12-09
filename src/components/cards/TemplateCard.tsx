@@ -19,6 +19,15 @@ function TemplateCard({
   const editorPath = `/editor/${template.id}`;
   const detailPath = `/${template.category}/${template.id}`;
   const hasPhoto = Boolean(template.photoWindow);
+  const isLandscape = template.width > template.height;
+  const isSquare = Math.abs(template.width - template.height) < 10;
+  const badgeText = !hasPhoto
+    ? "Art Print"
+    : isLandscape
+      ? "16:9 Wide"
+      : isSquare
+        ? "1:1 Square"
+        : "Photo Card";
   const sample = getSamplePreview(template);
 
   const warmEditor = () => {
@@ -42,7 +51,7 @@ function TemplateCard({
         aria-label={`Personalise ${template.title}`}
       >
         <span className={`card-type-badge ${hasPhoto ? "badge-photo" : "badge-text"}`}>
-          {hasPhoto ? "Photo Card" : "Illustrated"}
+          {badgeText}
         </span>
         <CardRenderer
           template={template}
