@@ -1,6 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { renderOccasionArt } from "./occasion-motifs.mjs";
 
 const ROOT = process.cwd();
 const ART_DIR = path.join(ROOT, "scripts", "public-domain-art");
@@ -424,11 +425,11 @@ const STYLE_DEFS = [
   { index: 11, slug: "silk-brocade-oval", label: "Silk Brocade Oval Frame", layout: "portrait", width: 900, height: 1200, photoWindow: { x: 20, y: 16, width: 60, height: 49, shape: "oval" }, variant: "brocade-oval", artIdx: 3, texts: (t) => darkPortraitTexts(t, 5.5, 72, 80, 90) },
   { index: 12, slug: "watercolor-arch-light", label: "Soft Watercolor Arch", layout: "portrait", width: 900, height: 1200, photoWindow: { x: 18, y: 16, width: 64, height: 50, shape: "arch" }, variant: "watercolor-arch", artIdx: 4, texts: (t) => lightPortraitTexts(t, 6.5, 71.5, 79.8, 89.2) },
   { index: 13, slug: "heritage-textile-frame", label: "Arts & Crafts Photo Frame", layout: "portrait", width: 900, height: 1200, photoWindow: { x: 15, y: 17, width: 70, height: 48, radius: 3, shape: "rounded-rect" }, variant: "heritage-textile", artIdx: 0, texts: (t) => darkPortraitTexts(t, 5.8, 72, 80.2, 90) },
-  { index: 14, slug: "minimalist-big-type", label: "Minimalist Editorial Type", layout: "portrait", width: 900, height: 1200, photoWindow: null, variant: "minimal-type", artIdx: 1, texts: (t) => [
-    { key: "title", default: t.headline, x: 50, y: 24, font: "Playfair Display", size: 64, color: t.retroBand, align: "center" },
-    { key: "name", default: "Recipient Name", x: 50, y: 45, font: "Playfair Display", size: 46, color: t.inkDark, align: "center" },
-    { key: "message", default: t.message, x: 50, y: 58, font: "Inter", size: 25, color: t.inkMuted, align: "center" },
-    { key: "date", default: "", x: 50, y: 78, font: "Inter", size: 19, color: t.retroAccent, align: "center" },
+  { index: 14, slug: "minimalist-big-type", label: "Illustrated Occasion Keepsake", layout: "portrait", width: 900, height: 1200, photoWindow: null, variant: "minimal-type", artIdx: 1, texts: (t) => [
+    { key: "title", default: t.headline, x: 50, y: 56, font: "Playfair Display", size: 54, color: t.retroBand, align: "center" },
+    { key: "name", default: "Recipient Name", x: 50, y: 68, font: "Playfair Display", size: 42, color: t.inkDark, align: "center" },
+    { key: "message", default: t.message, x: 50, y: 78, font: "Inter", size: 23, color: t.inkMuted, align: "center" },
+    { key: "date", default: "", x: 50, y: 89, font: "Inter", size: 18, color: t.retroAccent, align: "center" },
   ] },
   { index: 15, slug: "full-bleed-botanical", label: "Botanical Letterpress Card", layout: "portrait", width: 900, height: 1200, photoWindow: null, variant: "botanical-letterpress", artIdx: 2, texts: (t) => [
     { key: "title", default: t.headline, x: 50, y: 28, font: "Playfair Display", size: 54, color: t.inkDark, align: "center" },
@@ -436,11 +437,11 @@ const STYLE_DEFS = [
     { key: "message", default: t.message, x: 50, y: 55, font: "Inter", size: 23, color: t.inkMuted, align: "center" },
     { key: "date", default: "", x: 50, y: 71, font: "Inter", size: 18, color: t.inkMuted, align: "center" },
   ] },
-  { index: 16, slug: "midnight-keepsake", label: "Midnight Foil Keepsake", layout: "portrait", width: 900, height: 1200, photoWindow: null, variant: "midnight-foil", artIdx: 0, texts: (t) => [
-    { key: "title", default: t.headline, x: 50, y: 26, font: "Playfair Display", size: 58, color: "#FFF8EC", align: "center" },
-    { key: "name", default: "Recipient Name", x: 50, y: 43, font: "Playfair Display", size: 44, color: "#F4D484", align: "center" },
-    { key: "message", default: t.message, x: 50, y: 56, font: "Inter", size: 24, color: "#EAE5D9", align: "center" },
-    { key: "date", default: "", x: 50, y: 74, font: "Inter", size: 18, color: "#E6CFA0", align: "center" },
+  { index: 16, slug: "midnight-keepsake", label: "Midnight Illustrated Gold Card", layout: "portrait", width: 900, height: 1200, photoWindow: null, variant: "midnight-foil", artIdx: 0, texts: (t) => [
+    { key: "title", default: t.headline, x: 50, y: 56, font: "Playfair Display", size: 52, color: "#FFF8EC", align: "center" },
+    { key: "name", default: "Recipient Name", x: 50, y: 68, font: "Playfair Display", size: 42, color: "#F4D484", align: "center" },
+    { key: "message", default: t.message, x: 50, y: 78, font: "Inter", size: 23, color: "#EAE5D9", align: "center" },
+    { key: "date", default: "", x: 50, y: 89, font: "Inter", size: 18, color: "#E6CFA0", align: "center" },
   ] },
   { index: 17, slug: "square-retro-pop", label: "Square Retro Scallop Photo", layout: "square", width: 1080, height: 1080, photoWindow: { x: 16, y: 18, width: 68, height: 48, radius: 5, shape: "rounded-rect" }, variant: "square-retro", artIdx: 0, texts: (t) => [
     { key: "title", default: t.headline, x: 50, y: 6.2, font: "Playfair Display", size: 46, color: "#FFFDF8", align: "center" },
@@ -463,11 +464,13 @@ const STYLE_DEFS = [
   ] },
 ];
 
-async function renderCardComposite(style, theme) {
+async function renderCardComposite(style, theme, categorySlug) {
   const W = style.width;
   const H = style.height;
   const artKey = theme.arts[style.artIdx % theme.arts.length];
   const win = style.photoWindow;
+  const frameArt = renderOccasionArt(categorySlug, "frame", W, H, theme);
+  const heroArt = renderOccasionArt(categorySlug, "hero", W, H, theme);
 
   const goldDefs = `
     <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
@@ -531,6 +534,7 @@ async function renderCardComposite(style, theme) {
       const scallops = scallopPath(46, 46, W - 92, H - 92, 52, 22);
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
         <rect width="${W}" height="${H}" fill="${theme.retroBand}"/><path d="${scallops}" fill="${theme.retroBg}"/>
+        ${frameArt}
         <rect x="92" y="58" width="${W - 184}" height="126" rx="63" fill="${theme.retroBand}"/>
         <circle cx="118" cy="121" r="14" fill="${theme.retroAccent}"/><circle cx="${W - 118}" cy="121" r="14" fill="${theme.retroAccent}"/>
         <rect x="${x + 14}" y="${y + 14}" width="${w}" height="${h}" rx="${rx}" fill="${theme.retroAccent}"/>
@@ -587,6 +591,7 @@ async function renderCardComposite(style, theme) {
       }).join("");
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}</defs>
         <rect width="${W}" height="${H}" fill="${theme.retroBand}"/>${rays}
+        ${frameArt}
         <path d="M 30 70 L 70 30 L ${W - 70} 30 L ${W - 30} 70 L ${W - 30} ${H - 70} L ${W - 70} ${H - 30} L 70 ${H - 30} L 30 ${H - 70} Z" fill="none" stroke="url(#goldLeaf)" stroke-width="3"/>
         <path d="M 46 82 L 82 46 L ${W - 82} 46 L ${W - 46} 82 L ${W - 46} ${H - 82} L ${W - 82} ${H - 46} L 82 ${H - 46} L 46 ${H - 82} Z" fill="none" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.55"/>
         <path d="${arch}" fill="#EFECE4"/><path d="${arch}" fill="none" stroke="url(#goldLeaf)" stroke-width="7"/>
@@ -660,11 +665,11 @@ async function renderCardComposite(style, theme) {
     case "minimal-type": {
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
         <rect width="${W}" height="${H}" fill="${theme.retroBg}"/>
-        <rect x="44" y="44" width="${W - 88}" height="${H - 88}" rx="16" fill="#FFFDF9" stroke="${theme.retroBand}" stroke-opacity="0.16" stroke-width="2"/>
-        <circle cx="${W / 2}" cy="182" r="46" fill="${theme.retroBg}" stroke="${theme.retroAccent}" stroke-width="2"/>
-        <polygon points="${W / 2},154 ${W / 2 + 8},174 ${W / 2 + 28},182 ${W / 2 + 8},190 ${W / 2},210 ${W / 2 - 8},190 ${W / 2 - 28},182 ${W / 2 - 8},174" fill="${theme.retroAccent}"/>
-        <line x1="${W / 2 - 120}" y1="646" x2="${W / 2 + 120}" y2="646" stroke="${theme.retroBand}" stroke-opacity="0.3" stroke-width="2"/>
-        <rect x="110" y="1068" width="${W - 220}" height="10" rx="5" fill="${theme.retroBand}"/></svg>`);
+        <rect x="40" y="40" width="${W - 80}" height="${H - 80}" rx="20" fill="#FFFDF9" stroke="${theme.retroBand}" stroke-opacity="0.18" stroke-width="2.2"/>
+        <rect x="64" y="64" width="${W - 128}" height="540" rx="16" fill="${theme.retroBg}" fill-opacity="0.72"/>
+        ${heroArt}
+        <line x1="${W / 2 - 120}" y1="628" x2="${W / 2 + 120}" y2="628" stroke="${theme.retroAccent}" stroke-width="2.5"/>
+        <rect x="110" y="1116" width="${W - 220}" height="8" rx="4" fill="${theme.retroBand}"/></svg>`);
       return sharp(svg).png().toBuffer();
     }
 
@@ -678,15 +683,15 @@ async function renderCardComposite(style, theme) {
     }
 
     case "midnight-foil": {
-      const bgArt = await getArtBuffer(artKey, W, H);
-      const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}</defs>
-        <rect width="${W}" height="${H}" fill="#0D1615" fill-opacity="0.72"/>
-        <rect x="42" y="42" width="${W - 84}" height="${H - 84}" rx="18" fill="none" stroke="url(#goldLeaf)" stroke-width="3"/>
-        <rect x="58" y="58" width="${W - 116}" height="${H - 116}" rx="12" fill="none" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.55"/>
-        <circle cx="${W / 2}" cy="192" r="38" fill="none" stroke="url(#goldLeaf)" stroke-width="2"/>
-        <polygon points="${W / 2},168 ${W / 2 + 7},185 ${W / 2 + 24},192 ${W / 2 + 7},199 ${W / 2},216 ${W / 2 - 7},199 ${W / 2 - 24},192 ${W / 2 - 7},185" fill="#F4D484"/>
-        <line x1="${W / 2 - 110}" y1="625" x2="${W / 2 + 110}" y2="625" stroke="url(#goldLeaf)" stroke-width="1.8"/></svg>`);
-      return sharp(bgArt).composite([{ input: svg }]).png().toBuffer();
+      const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}
+        <radialGradient id="mg" cx="50%" cy="28%" r="72%"><stop offset="0%" stop-color="${theme.retroBand}"/><stop offset="100%" stop-color="#0B1315"/></radialGradient>
+      </defs>
+        <rect width="${W}" height="${H}" fill="url(#mg)"/>
+        <rect x="38" y="38" width="${W - 76}" height="${H - 76}" rx="18" fill="none" stroke="url(#goldLeaf)" stroke-width="3"/>
+        <rect x="54" y="54" width="${W - 108}" height="${H - 108}" rx="12" fill="none" stroke="url(#goldLeaf)" stroke-width="1.2" opacity="0.55"/>
+        ${heroArt}
+        <line x1="${W / 2 - 110}" y1="622" x2="${W / 2 + 110}" y2="622" stroke="url(#goldLeaf)" stroke-width="2"/></svg>`);
+      return sharp(svg).png().toBuffer();
     }
 
     case "square-retro": {
@@ -695,6 +700,7 @@ async function renderCardComposite(style, theme) {
       const scallops = scallopPath(44, 44, W - 88, H - 88, 52, 22);
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
         <rect width="${W}" height="${H}" fill="${theme.retroBand}"/><path d="${scallops}" fill="${theme.retroBg}"/>
+        ${frameArt}
         <rect x="110" y="54" width="${W - 220}" height="106" rx="53" fill="${theme.retroBand}"/>
         <rect x="${x + 12}" y="${y + 12}" width="${w}" height="${h}" rx="${rx}" fill="${theme.retroAccent}"/>
         <rect x="${x - 8}" y="${y - 8}" width="${w + 16}" height="${h + 16}" rx="${rx + 6}" fill="#FFFFFF" stroke="${theme.retroBand}" stroke-width="3"/>
@@ -703,13 +709,15 @@ async function renderCardComposite(style, theme) {
     }
 
     case "square-print": {
-      const pW = 820, pH = 540, pX = 130, pY = 74;
-      const fineArt = await getArtBuffer(artKey, pW, pH);
-      const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-        <rect width="${W}" height="${H}" fill="#FAF6EE"/>
-        <rect x="34" y="34" width="${W - 68}" height="${H - 68}" rx="14" fill="none" stroke="${theme.retroBand}" stroke-opacity="0.22" stroke-width="1.8"/>
-        <rect x="${pX - 4}" y="${pY - 4}" width="${pW + 8}" height="${pH + 8}" fill="#FFFFFF" stroke="#C8A252" stroke-width="2.5"/></svg>`);
-      return sharp(base).composite([{ input: fineArt, left: pX, top: pY }]).png().toBuffer();
+      const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}
+        <radialGradient id="sp" cx="50%" cy="32%" r="75%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="${theme.retroBg}"/></radialGradient>
+      </defs>
+        <rect width="${W}" height="${H}" fill="url(#sp)"/>
+        <rect x="34" y="34" width="${W - 68}" height="${H - 68}" rx="18" fill="none" stroke="url(#goldLeaf)" stroke-width="2.6"/>
+        <rect x="52" y="52" width="${W - 104}" height="568" rx="14" fill="${theme.retroBand}" fill-opacity="0.07"/>
+        ${heroArt}
+        <line x1="${W / 2 - 110}" y1="628" x2="${W / 2 + 110}" y2="628" stroke="url(#goldLeaf)" stroke-width="2"/></svg>`);
+      return sharp(svg).png().toBuffer();
     }
 
     case "landscape-colorblock": {
@@ -718,6 +726,7 @@ async function renderCardComposite(style, theme) {
       const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}</defs>
         <rect width="640" height="${H}" fill="${theme.retroBg}"/>
         <rect x="640" width="640" height="${H}" fill="${theme.retroBand}"/>
+        ${frameArt}
         <rect x="26" y="26" width="${W - 52}" height="${H - 52}" rx="16" fill="none" stroke="url(#goldLeaf)" stroke-width="2.4"/>
         <path d="${arch}" fill="#EAE6DC" stroke="${theme.retroBand}" stroke-width="6"/>
         <line x1="876" y1="364" x2="1016" y2="364" stroke="${theme.retroAccent}" stroke-width="2.4"/></svg>`);
@@ -725,15 +734,16 @@ async function renderCardComposite(style, theme) {
     }
 
     default: {
-      // landscape-print (Style 20: Widescreen Museum Fine-Art Postcard)
-      const pW = 560, pH = 580, pX = 54, pY = 70;
-      const fineArt = await getArtBuffer(artKey, pW, pH);
-      const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}</defs>
-        <rect width="${W}" height="${H}" fill="#FAF6EE"/>
-        <rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="14" fill="none" stroke="${theme.retroBand}" stroke-opacity="0.22" stroke-width="1.8"/>
-        <rect x="${pX - 6}" y="${pY - 6}" width="${pW + 12}" height="${pH + 12}" fill="#FFFFFF" stroke="url(#goldLeaf)" stroke-width="2.6"/>
+      // landscape-print (Style 20: Widescreen Illustrated Occasion Postcard)
+      const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${goldDefs}
+        <radialGradient id="lp" cx="28%" cy="48%" r="72%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="${theme.retroBg}"/></radialGradient>
+      </defs>
+        <rect width="${W}" height="${H}" fill="url(#lp)"/>
+        <rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="16" fill="none" stroke="url(#goldLeaf)" stroke-width="2.5"/>
+        <rect x="52" y="56" width="560" height="${H - 112}" rx="14" fill="${theme.retroBand}" fill-opacity="0.08" stroke="url(#goldLeaf)" stroke-width="2"/>
+        ${heroArt}
         <line x1="876" y1="364" x2="1016" y2="364" stroke="url(#goldLeaf)" stroke-width="2"/></svg>`);
-      return sharp(base).composite([{ input: fineArt, left: pX, top: pY }]).png().toBuffer();
+      return sharp(svg).png().toBuffer();
     }
   }
 }
@@ -750,7 +760,7 @@ async function generateTemplate(style, theme, categorySlug, occasionEvent) {
   const overlayWebpPath = path.join(publicDir, `${templateId}-overlay.webp`);
   const legacyOverlayPng = path.join(publicDir, `${templateId}-overlay.png`);
 
-  const compositePng = await renderCardComposite(style, theme);
+  const compositePng = await renderCardComposite(style, theme, categorySlug);
 
   // 1. Lightweight WebP card preview
   await sharp(compositePng).webp({ quality: 82, effort: 4 }).toFile(webpPath);

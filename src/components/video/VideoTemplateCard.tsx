@@ -1,9 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { getSamplePhotosForCategory } from "@/lib/video-reel-types";
 import type { VideoTemplate } from "@/lib/video-templates";
 
 export default function VideoTemplateCard({ template }: { template: VideoTemplate }) {
+  const samplePhoto = getSamplePhotosForCategory(template.categorySlug)[0];
+
   return (
     <article className="video-template-card">
       <Link
@@ -13,22 +17,28 @@ export default function VideoTemplateCard({ template }: { template: VideoTemplat
           background: `linear-gradient(155deg, ${template.bgTop}, ${template.bgBottom})`,
           color: template.textPrimary,
         }}
-        aria-label={`Customise animated video card: ${template.title}`}
+        aria-label={`Customise animated photo reel card: ${template.title}`}
       >
-        <span className="video-play-pill">▶ Animated · Link Share</span>
+        <span className="video-play-pill">▶ Photo Reel · Music &amp; FX</span>
         <div
           className="video-thumb-inner"
           style={{ borderColor: `${template.accent}66` }}
         >
-          <span className="video-thumb-star" style={{ color: template.accent }} aria-hidden="true">
-            ✦
-          </span>
+          <div
+            className="video-thumb-photo-frame"
+            style={{ borderColor: template.accent }}
+          >
+            <Image
+              src={samplePhoto}
+              alt={`${template.occasion} video card photo preview`}
+              fill
+              sizes="(max-width: 640px) 44vw, 220px"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
           <strong className="video-thumb-headline">{template.defaultHeadline}</strong>
           <span className="video-thumb-name" style={{ color: template.accent }}>
             {template.defaultName}
-          </span>
-          <span className="video-thumb-msg" style={{ color: template.textMuted }}>
-            {template.defaultMessage}
           </span>
         </div>
       </Link>
@@ -41,7 +51,7 @@ export default function VideoTemplateCard({ template }: { template: VideoTemplat
             className="button button-primary template-edit-btn"
             href={`/video-editor/${template.id}`}
           >
-            Personalise &amp; Share Link
+            Edit Reel &amp; Add Photos
           </Link>
         </div>
       </div>
