@@ -76,7 +76,8 @@ function TemplateCard({
                 href={editorPath}
                 aria-label={`Personalise ${template.title}`}
               >
-                Personalise Free
+                <span className="btn-label-desktop">Personalise Free</span>
+                <span className="btn-label-mobile">Edit Free</span>
               </Link>
               <Link
                 className="template-details-link"

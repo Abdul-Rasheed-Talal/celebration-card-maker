@@ -19,7 +19,10 @@ export default function VideoTemplateCard({ template }: { template: VideoTemplat
         }}
         aria-label={`Customise animated photo reel card: ${template.title}`}
       >
-        <span className="video-play-pill">▶ Photo Reel · Music &amp; FX</span>
+        <span className="video-play-pill">
+          <span className="btn-label-desktop">▶ Photo Reel · Music &amp; FX</span>
+          <span className="btn-label-mobile">▶ Video Reel</span>
+        </span>
         <div
           className="video-thumb-inner"
           style={{ borderColor: `${template.accent}66` }}
@@ -51,7 +54,8 @@ export default function VideoTemplateCard({ template }: { template: VideoTemplat
             className="button button-primary template-edit-btn"
             href={`/video-editor/${template.id}`}
           >
-            Edit Reel &amp; Add Photos
+            <span className="btn-label-desktop">Edit Reel &amp; Add Photos</span>
+            <span className="btn-label-mobile">Edit Reel</span>
           </Link>
         </div>
       </div>

@@ -1,0 +1,3 @@
+Add Video templates like happy birthday
+And share that video via link and user can see that video via link after opening the link
+Add more cards and categories and more designs in different layouts also on home page like it features templates in different layouts , currently it only shows in mobile format
