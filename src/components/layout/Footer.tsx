@@ -80,8 +80,14 @@ export default function Footer({ categories }: { categories: NavCategory[] }) {
         </nav>
 
         <nav className="footer-col" aria-label="Company and legal links">
-          <h3>Resources &amp; Legal</h3>
+          <h3>Invitations &amp; Legal</h3>
           <ul>
+            <li><Link href="/invitations">All Invitation Cards</Link></li>
+            <li><Link href="/wedding-invitations">Wedding &amp; Nikah Invites</Link></li>
+            <li><Link href="/dholki-invitations">Dholki Invitations</Link></li>
+            <li><Link href="/mehndi-invitations">Mehndi Invitations</Link></li>
+            <li><Link href="/birthday-invitations">Birthday Invitations</Link></li>
+            <li><Link href="/videos">Animated Video Cards</Link></li>
             <li><Link href="/guides">Wording Guides</Link></li>
             <li><Link href="/about">About {SITE_NAME}</Link></li>
             <li><Link href="/contact">Contact Us</Link></li>

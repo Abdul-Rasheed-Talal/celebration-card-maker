@@ -17,7 +17,7 @@ export type CardCategory = NavCategory & {
   faqs: [string, string][];
 };
 
-export type CardTextKey = "title" | "name" | "message" | "date";
+export type CardTextKey = "title" | "name" | "message" | "date" | "venue" | "rsvp";
 
 export type CardText = {
   key: CardTextKey;
@@ -75,6 +75,7 @@ export type CardTemplate = {
   category: string;
   title: string;
   layout?: CardLayout;
+  isInvitation?: boolean;
   isPremium: boolean;
   background: string;
   width: number;

@@ -106,6 +106,38 @@ const OCCASION_SAMPLES: Record<string, SamplePreview> = {
     photoSrc: "/samples/birthday.webp",
     values: { name: "Robert" },
   },
+  "wedding-invitations": {
+    photoSrc: "/samples/wedding.webp",
+    values: {},
+  },
+  "dholki-invitations": {
+    photoSrc: "/samples/festive.webp",
+    values: {},
+  },
+  "mehndi-invitations": {
+    photoSrc: "/samples/festive.webp",
+    values: {},
+  },
+  "birthday-invitations": {
+    photoSrc: "/samples/birthday.webp",
+    values: {},
+  },
+  "engagement-invitations": {
+    photoSrc: "/samples/wedding.webp",
+    values: {},
+  },
+  "baby-shower-invitations": {
+    photoSrc: "/samples/family.webp",
+    values: {},
+  },
+  "eid-iftar-invitations": {
+    photoSrc: "/samples/festive.webp",
+    values: {},
+  },
+  "party-invitations": {
+    photoSrc: "/samples/birthday.webp",
+    values: {},
+  },
 };
 
 export function getSamplePreview(template: CardTemplate): SamplePreview {

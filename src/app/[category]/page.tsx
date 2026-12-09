@@ -108,7 +108,9 @@ export default async function CategoryPage({
       <div className="content-section category-intro">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: category.name }]} />
         <p className="eyebrow">
-          {templates.length} free designs · {categoryVideos.length} animated video card{categoryVideos.length === 1 ? "" : "s"}
+          {category.slug.endsWith("-invitations")
+            ? `${templates.length} luxury invitations · Editable Date, Time, Venue & RSVP`
+            : `${templates.length} free designs · ${categoryVideos.length} animated video card${categoryVideos.length === 1 ? "" : "s"}`}
         </p>
         <h1>Free {category.name} — Tap Any Design to Edit</h1>
         <p className="category-short-lead">{category.description}</p>

@@ -80,6 +80,12 @@ const distanceBetween = (first: PointerPoint, second: PointerPoint) =>
 
 export default function EditorForm({ template }: { template: CardTemplate }) {
   const hasPhotoSlot = Boolean(template.photoWindow);
+  const isInvitation =
+    Boolean(template.isInvitation) ||
+    template.texts.some((t) => t.key === "venue" || t.key === "rsvp");
+  const hasVenueField = template.texts.some((t) => t.key === "venue");
+  const hasRsvpField = template.texts.some((t) => t.key === "rsvp");
+  const availableTextKeys = template.texts.map((t) => t.key);
   const [activeTab, setActiveTab] = useState<EditorTab>(hasPhotoSlot ? "photo" : "text");
   const [values, setValues] = useState<Partial<Record<CardTextKey, string>>>(() =>
     Object.fromEntries(template.texts.map((text) => [text.key, text.default])),
@@ -631,13 +637,13 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
                   <div className="text-pair-grid">
                     <label className="field-label">
                       <span className="field-header">
-                        <span>Headline</span>
-                        <span className="char-count">{(values.title ?? "").length}/42</span>
+                        <span>{isInvitation ? "Event Title" : "Headline"}</span>
+                        <span className="char-count">{(values.title ?? "").length}/46</span>
                       </span>
                       <input
                         type="text"
-                        maxLength={42}
-                        placeholder="e.g. Happy Birthday"
+                        maxLength={46}
+                        placeholder={isInvitation ? "e.g. You're Invited to the Mehndi" : "e.g. Happy Birthday"}
                         value={values.title ?? ""}
                         onFocus={() => setActiveLayer("title")}
                         onChange={(event) => updateValue("title", event.target.value)}
@@ -646,13 +652,13 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
 
                     <label className="field-label">
                       <span className="field-header">
-                        <span>Name</span>
-                        <span className="char-count">{(values.name ?? "").length}/50</span>
+                        <span>{isInvitation ? "Couple / Honoree Name" : "Name"}</span>
+                        <span className="char-count">{(values.name ?? "").length}/54</span>
                       </span>
                       <input
                         type="text"
-                        maxLength={50}
-                        placeholder="e.g. Sarah & James"
+                        maxLength={54}
+                        placeholder={isInvitation ? "e.g. Aisha & Bilal" : "e.g. Sarah & James"}
                         value={values.name ?? ""}
                         onFocus={() => setActiveLayer("name")}
                         onChange={(event) => updateValue("name", event.target.value)}
@@ -662,13 +668,17 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
 
                   <label className="field-label">
                     <span className="field-header">
-                      <span>Personal Message</span>
+                      <span>{isInvitation ? "Invitation Wording" : "Personal Message"}</span>
                       <span className="char-count">{(values.message ?? "").length}/180</span>
                     </span>
                     <textarea
                       rows={3}
                       maxLength={180}
-                      placeholder="Write your heartfelt message..."
+                      placeholder={
+                        isInvitation
+                          ? "Together with our families, we joyfully invite you to celebrate..."
+                          : "Write your heartfelt message..."
+                      }
                       value={values.message ?? ""}
                       onFocus={() => setActiveLayer("message")}
                       onChange={(event) => updateValue("message", event.target.value)}
@@ -677,18 +687,56 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
 
                   <label className="field-label">
                     <span className="field-header">
-                      <span>Date or From (optional)</span>
-                      <span className="char-count">{(values.date ?? "").length}/36</span>
+                      <span>{isInvitation ? "Date & Time" : "Date or From (optional)"}</span>
+                      <span className="char-count">{(values.date ?? "").length}/52</span>
                     </span>
                     <input
                       type="text"
-                      maxLength={36}
-                      placeholder="e.g. With love, Maya"
+                      maxLength={52}
+                      placeholder={
+                        isInvitation
+                          ? "e.g. Saturday, 18 May 2026 · 7:30 PM Onwards"
+                          : "e.g. With love, Maya"
+                      }
                       value={values.date ?? ""}
                       onFocus={() => setActiveLayer("date")}
                       onChange={(event) => updateValue("date", event.target.value)}
                     />
                   </label>
+
+                  {hasVenueField ? (
+                    <label className="field-label">
+                      <span className="field-header">
+                        <span>Venue / Address</span>
+                        <span className="char-count">{(values.venue ?? "").length}/68</span>
+                      </span>
+                      <input
+                        type="text"
+                        maxLength={68}
+                        placeholder="e.g. Royal Palm Marquee, Main Blvd"
+                        value={values.venue ?? ""}
+                        onFocus={() => setActiveLayer("venue")}
+                        onChange={(event) => updateValue("venue", event.target.value)}
+                      />
+                    </label>
+                  ) : null}
+
+                  {hasRsvpField ? (
+                    <label className="field-label">
+                      <span className="field-header">
+                        <span>RSVP / Dress Code</span>
+                        <span className="char-count">{(values.rsvp ?? "").length}/60</span>
+                      </span>
+                      <input
+                        type="text"
+                        maxLength={60}
+                        placeholder="e.g. RSVP: +92 300 1234567 · Festive Attire"
+                        value={values.rsvp ?? ""}
+                        onFocus={() => setActiveLayer("rsvp")}
+                        onChange={(event) => updateValue("rsvp", event.target.value)}
+                      />
+                    </label>
+                  ) : null}
                 </div>
               ) : null}
 
@@ -719,21 +767,33 @@ export default function EditorForm({ template }: { template: CardTemplate }) {
 
                   <div className="control-group">
                     <span className="control-label">Adjust text layer</span>
-                    <div className="segmented-control segmented-4">
-                      {(["title", "name", "message", "date"] as const).map((key) => (
+                    <div className="reel-chip-grid">
+                      {availableTextKeys.map((key) => (
                         <button
                           key={key}
                           type="button"
-                          className={activeTextKey === key ? "seg-active" : ""}
+                          className={activeTextKey === key ? "chip-active" : ""}
                           onClick={() => setActiveLayer(key)}
                         >
                           {key === "title"
-                            ? "Headline"
+                            ? isInvitation
+                              ? "Event Title"
+                              : "Headline"
                             : key === "name"
-                              ? "Name"
+                              ? isInvitation
+                                ? "Names"
+                                : "Name"
                               : key === "message"
-                                ? "Message"
-                                : "Date"}
+                                ? isInvitation
+                                  ? "Wording"
+                                  : "Message"
+                                : key === "date"
+                                  ? isInvitation
+                                    ? "Date & Time"
+                                    : "Date"
+                                  : key === "venue"
+                                    ? "Venue"
+                                    : "RSVP"}
                         </button>
                       ))}
                     </div>

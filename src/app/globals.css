@@ -208,7 +208,7 @@ summary {
   top: calc(100% + 10px);
   left: 0;
   z-index: 40;
-  width: min(760px, 90vw);
+  width: min(880px, 92vw);
   padding: 22px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -218,8 +218,8 @@ summary {
 
 .mega-menu-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .mega-col-title {
@@ -1332,16 +1332,31 @@ summary {
 }
 
 .card-text-date {
-  width: 74%;
-  letter-spacing: 0.04em;
-  opacity: 0.92;
+  width: 78%;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0.95;
+}
+
+.card-text-venue {
+  width: 78%;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.card-text-rsvp {
+  width: 78%;
+  letter-spacing: 0.03em;
+  opacity: 0.9;
 }
 
 .card-canvas-landscape .card-text,
 .card-canvas-landscape .card-text-title,
 .card-canvas-landscape .card-text-name,
 .card-canvas-landscape .card-text-message,
-.card-canvas-landscape .card-text-date {
+.card-canvas-landscape .card-text-date,
+.card-canvas-landscape .card-text-venue,
+.card-canvas-landscape .card-text-rsvp {
   width: 42%;
   max-width: 43%;
 }

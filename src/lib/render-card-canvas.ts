@@ -234,17 +234,18 @@ function resolveCanvasFont(
   const script = styles?.getPropertyValue("--font-script").trim() || playfair;
 
   const isHeading = key === "title" || key === "name";
+  const isDetail = key === "date" || key === "venue";
 
   if (fontStyle === "script" && isHeading) {
     return { family: `${script}, ${playfair}, Georgia, serif`, weight: 400 };
   }
   if (fontStyle === "modern") {
-    return { family: `${inter}, system-ui, sans-serif`, weight: isHeading ? 700 : 400 };
+    return { family: `${inter}, system-ui, sans-serif`, weight: isHeading ? 700 : isDetail ? 600 : 400 };
   }
   if (fontStyle === "classic") {
     return {
       family: isHeading ? `${playfair}, Georgia, serif` : `${inter}, system-ui, sans-serif`,
-      weight: isHeading ? 700 : 400,
+      weight: isHeading ? 700 : isDetail ? 600 : 400,
     };
   }
   return {
@@ -252,7 +253,7 @@ function resolveCanvasFont(
       defaultFont === "Playfair Display"
         ? `${playfair}, Georgia, serif`
         : `${inter}, system-ui, sans-serif`,
-    weight: isHeading ? 700 : 400,
+    weight: isHeading ? 700 : isDetail ? 600 : 400,
   };
 }
 
@@ -406,9 +407,9 @@ async function drawNativeCardCanvas(
         ? 0.86
         : text.key === "name"
           ? 0.82
-          : text.key === "message"
+          : text.key === "message" || text.key === "venue"
             ? 0.78
-            : 0.74;
+            : 0.76;
     const lineHeightFactor = text.key === "message" ? 1.38 : 1.24;
 
     ctx.save();
@@ -416,7 +417,7 @@ async function drawNativeCardCanvas(
     ctx.fillStyle = textColors[text.key] ?? text.color;
     ctx.textAlign = text.align;
     ctx.textBaseline = "top";
-    if (text.key === "date") {
+    if (text.key === "date" || text.key === "rsvp") {
       ctx.globalAlpha = 0.92;
     }
     if (isDarkCard) {

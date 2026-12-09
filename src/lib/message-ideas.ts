@@ -127,6 +127,42 @@ const OCCASION_IDEAS: Record<string, MessageIdea[]> = {
     { tone: "Warm", text: "Congratulations on an incredible career — enjoy every slow morning and new adventure ahead." },
     { tone: "Team", text: "You will be truly missed by all of us. Wishing you health, rest, and happiness in your next chapter." },
   ],
+  "wedding-invitations": [
+    { tone: "Traditional Nikah", text: "In the name of Allah, together with our families, we warmly request the honour of your presence at our Nikah & Wedding ceremony." },
+    { tone: "Barat / Walima", text: "Mr. & Mrs. Ahmed cordially invite you and your family to celebrate the wedding reception of their beloved children." },
+    { tone: "Modern Classic", text: "Together with our families, we joyfully invite you to celebrate our love and the beginning of forever." },
+  ],
+  "dholki-invitations": [
+    { tone: "Festive", text: "Grab your dholak beats, festive outfits, and brightest smiles — join us for an unforgettable Dholki night filled with folk songs and laughter!" },
+    { tone: "Family Warm", text: "Let the wedding festivities begin! You are warmly invited to join our family for an intimate evening of Dholki, chai, and celebration." },
+    { tone: "Playful", text: "Get ready to sing, clap, and celebrate! Join us as we kick off the wedding week with a joyful Dholki evening." },
+  ],
+  "mehndi-invitations": [
+    { tone: "Royal Festive", text: "Join us for a colourful evening of intricate henna, music, dancing, and joyous celebration as we celebrate the bride & groom!" },
+    { tone: "Traditional", text: "With marigold blooms and festive rhythms, we warmly invite you to grace the Mehndi ceremony with your blessings and presence." },
+    { tone: "Vibrant", text: "Put on your brightest greens & golds and come dance the night away at our Mehndi celebration!" },
+  ],
+  "birthday-invitations": [
+    { tone: "Fun Party", text: "Let's celebrate with cake, music, great food, and unforgettable memories — we would love to have you there!" },
+    { tone: "Milestone Dinner", text: "Please join us for an evening of dinner, laughter, and toasts as we celebrate a very special milestone birthday." },
+    { tone: "Casual", text: "Come raise a glass and celebrate with us! Bring your best party energy." },
+  ],
+  "engagement-invitations": [
+    { tone: "Elegant", text: "Together with our families, we joyfully invite you to celebrate our Engagement & Ring Ceremony." },
+    { tone: "Warm", text: "We said yes! Please join us for an intimate evening of love, laughter, and celebration as we begin our next chapter." },
+  ],
+  "baby-shower-invitations": [
+    { tone: "Sweet", text: "A sweet little blessing is on the way! Please join us for brunch, games, and warm wishes as we shower the parents-to-be with love." },
+    { tone: "Classic", text: "Join us in celebrating the upcoming arrival of our newest little joy with treats, laughter, and love." },
+  ],
+  "eid-iftar-invitations": [
+    { tone: "Iftar Dinner", text: "We warmly invite you and your family to join us for a blessed Iftar & Dinner evening filled with gratitude and togetherness." },
+    { tone: "Eid Milan", text: "Eid Mubarak! Please join us for a festive Eid dinner & dessert gathering to celebrate with family and friends." },
+  ],
+  "party-invitations": [
+    { tone: "Celebration", text: "You are warmly invited to join us for an evening of good company, delicious food, and joyful celebration!" },
+    { tone: "Dinner Gala", text: "Please be our guest as we gather to toast a wonderful milestone with family and close friends." },
+  ],
 };
 
 export function getMessageIdeas(categorySlug: string): MessageIdea[] {

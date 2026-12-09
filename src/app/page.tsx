@@ -113,6 +113,14 @@ export default async function Home() {
     ["graduation-cards", "-16"],
   ]);
 
+  // Featured Luxury Event Invitations (Dholki, Mehndi, Wedding/Nikah, Birthday Party)
+  const featuredInvitations = pickList([
+    ["dholki-invitations", "-01"],
+    ["mehndi-invitations", "-04"],
+    ["wedding-invitations", "-03"],
+    ["birthday-invitations", "-06"],
+  ]);
+
   // Curated 4 diverse animated video cards for homepage preview
   const featuredVideos = [
     VIDEO_TEMPLATES.find((v) => v.id === "birthday-confetti-celebration"),
@@ -223,6 +231,15 @@ export default async function Home() {
             />
 
             <div className="hero-pills" aria-label="Popular occasions">
+              <Link href="/invitations" className="hero-pill">
+                Invitations
+              </Link>
+              <Link href="/dholki-invitations" className="hero-pill">
+                Dholki
+              </Link>
+              <Link href="/mehndi-invitations" className="hero-pill">
+                Mehndi
+              </Link>
               {quickPills.map((cat) => (
                 <Link key={cat.slug} href={`/${cat.slug}`} className="hero-pill">
                   {cat.event}
@@ -284,8 +301,26 @@ export default async function Home() {
         />
       </section>
 
+      {/* Luxury Event Invitation Cards Showcase */}
+      <section className="content-section soft-section" id="invitations">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Ready-made · Date, Time, Venue &amp; RSVP</p>
+            <h2>Event Invitation Cards — Wedding, Dholki, Mehndi &amp; Birthday</h2>
+          </div>
+          <Link className="text-link" href="/invitations">
+            Explore all 80+ invitation suites →
+          </Link>
+        </div>
+        <div className="template-grid">
+          {featuredInvitations.map((template, index) => (
+            <TemplateCard key={template.id} template={template} eager={index < 2} />
+          ))}
+        </div>
+      </section>
+
       {/* Animated Video Greeting Cards Showcase */}
-      <section className="content-section soft-section" id="video-cards">
+      <section className="content-section" id="video-cards">
         <div className="section-heading">
           <div>
             <p className="eyebrow">Playable link · All {categories.length} occasions</p>

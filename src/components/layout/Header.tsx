@@ -111,7 +111,15 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               ) : null}
             </div>
 
-            {quickCategories.map((cat) => (
+            <Link
+              href="/invitations"
+              className={`nav-link ${pathname.startsWith("/invitations") || pathname.endsWith("-invitations") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Invitations
+            </Link>
+
+            {quickCategories.slice(0, 4).map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/${cat.slug}`}
@@ -198,6 +206,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               <div className="mobile-sheet-group">
                 <p className="mobile-sheet-group-title">Featured Tools &amp; Resources</p>
                 <div className="mobile-sheet-pills">
+                  <Link href="/invitations" onClick={closeMenus}>All Invitation Cards</Link>
                   <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>
                   <Link href="/about" onClick={closeMenus}>About</Link>

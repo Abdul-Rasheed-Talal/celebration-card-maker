@@ -15,7 +15,24 @@ export function getAdsenseClient(): string {
   return process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "";
 }
 
-export type OccasionGroupKey = "all" | "celebrations" | "holidays" | "milestones" | "care";
+export type OccasionGroupKey =
+  | "all"
+  | "invitations"
+  | "celebrations"
+  | "holidays"
+  | "milestones"
+  | "care";
+
+export const INVITATION_SLUGS = [
+  "wedding-invitations",
+  "dholki-invitations",
+  "mehndi-invitations",
+  "birthday-invitations",
+  "engagement-invitations",
+  "baby-shower-invitations",
+  "eid-iftar-invitations",
+  "party-invitations",
+];
 
 export const OCCASION_GROUPS: {
   key: OccasionGroupKey;
@@ -23,6 +40,11 @@ export const OCCASION_GROUPS: {
   slugs: string[];
 }[] = [
   { key: "all", label: "All Occasions", slugs: [] },
+  {
+    key: "invitations",
+    label: "Invitations",
+    slugs: INVITATION_SLUGS,
+  },
   {
     key: "celebrations",
     label: "Celebrations",

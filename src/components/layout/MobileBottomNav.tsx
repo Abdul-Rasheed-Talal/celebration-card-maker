@@ -30,7 +30,7 @@ export default function MobileBottomNav({ categories }: { categories: NavCategor
           <div className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-sheet-handle" aria-hidden="true" />
             <div className="mobile-sheet-header">
-              <strong>All 21 Occasions</strong>
+              <strong>All Occasions &amp; Invitations</strong>
               <button
                 type="button"
                 className="mobile-sheet-close"
@@ -74,6 +74,14 @@ export default function MobileBottomNav({ categories }: { categories: NavCategor
           <span>Home</span>
         </Link>
 
+        <Link href="/invitations" className={pathname.startsWith("/invitations") || pathname.endsWith("-invitations") ? "mbn-active" : ""}>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.2" />
+            <path d="M3.5 6.5 12 13l8.5-6.5" strokeLinejoin="round" />
+          </svg>
+          <span>Invites</span>
+        </Link>
+
         <button
           type="button"
           className={occasionsOpen ? "mbn-active" : ""}
@@ -97,14 +105,6 @@ export default function MobileBottomNav({ categories }: { categories: NavCategor
             <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
           </svg>
           <span>Videos</span>
-        </Link>
-
-        <Link href="/guides" className={pathname.startsWith("/guides") ? "mbn-active" : ""}>
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" strokeLinejoin="round" />
-            <path d="M8 7.5h8M8 11.5h6" strokeLinecap="round" />
-          </svg>
-          <span>Guides</span>
         </Link>
       </nav>
     </>
