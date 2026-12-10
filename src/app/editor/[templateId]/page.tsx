@@ -4,12 +4,16 @@ import { notFound } from "next/navigation";
 import EditorForm from "@/components/editor/EditorForm";
 import { getCategories, getTemplateById, getTemplates } from "@/lib/api-client";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const categories = await getCategories();
   const templates = await Promise.all(
     categories.map(async (category) => {
       return (await getTemplates(category.slug))
         .filter((template) => !template.isPremium)
+        .slice(0, 2)
         .map((template) => ({ templateId: template.id }));
     }),
   );
@@ -54,15 +58,7 @@ export default async function EditorPage({
   }
 
   return (
-    <section className="content-section editor-page">
-      <p className="eyebrow"><Link href={`/${template.category}/${template.id}`}>Back to card</Link></p>
-      <h1>Personalise your card</h1>
-      <p className="editor-subtitle">{template.title}</p>
-      <ol className="editor-instructions" aria-label="How to personalise your card">
-        <li><span>1</span> Upload your photo.</li>
-        <li><span>2</span> Write your name and message.</li>
-        <li><span>3</span> Download and share.</li>
-      </ol>
+    <section className="editor-page">
       <EditorForm template={template} />
     </section>
   );

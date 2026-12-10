@@ -1,9 +1,25 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
+  const baseUrl = getSiteUrl();
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/editor/" },
-    sitemap: new URL("/sitemap.xml", baseUrl).toString(),
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/editor/",
+          "/video-editor/",
+          "/watch",
+          "/login",
+          "/signup",
+          "/account",
+          "/my-cards",
+          "/api/",
+        ],
+      },
+    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
