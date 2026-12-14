@@ -12,7 +12,7 @@ import { getSamplePreview } from "@/lib/sample-previews";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const categories = await getCategories();
