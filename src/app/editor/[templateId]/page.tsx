@@ -5,7 +5,7 @@ import EditorForm from "@/components/editor/EditorForm";
 import { getCategories, getTemplateById, getTemplates } from "@/lib/api-client";
 
 export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const categories = await getCategories();

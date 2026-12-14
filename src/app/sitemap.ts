@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { MetadataRoute } from "next";
 import { getCategories, getGuides, getTemplates } from "@/lib/api-client";
 import { getSiteUrl } from "@/lib/site";
