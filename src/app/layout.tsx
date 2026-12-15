@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | QuickCard",
   },
   description:
-    "Design free personalised greeting cards and animated video cards in 30 seconds. 580+ portrait, square, and widescreen templates across 33 occasions — no watermark, no sign-up.",
+    "Design free personalised greeting cards and animated video cards in 30 seconds. 598+ portrait, square, and widescreen templates across 34 occasions — no watermark, no sign-up.",
   applicationName: SITE_NAME,
   keywords: [
     "free greeting card maker",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Free Personalised Greeting Card & Video Card Maker | QuickCard",
     description:
-      "Choose from 500+ free card designs and 26 animated video cards across 25 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
+      "Choose from 598+ free card and ad banner designs and 26 animated video cards across 34 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
     images: [
       {
         url: "/og-image.png",

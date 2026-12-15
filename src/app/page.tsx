@@ -7,6 +7,7 @@ import AdSlot from "@/components/layout/AdSlot";
 import JsonLd from "@/components/seo/JsonLd";
 import { EventDeck, EventHeroCopy, EventPills, EventStrip } from "@/components/events/EventHero";
 import GiftBox, { type GiftPack } from "@/components/events/GiftBox";
+import HeroAtmosphere from "@/components/events/HeroArt";
 import { EVENTS } from "@/lib/events";
 import VideoTemplateCard from "@/components/video/VideoTemplateCard";
 import { getCategories, getGuides, getTemplates } from "@/lib/api-client";
@@ -19,7 +20,7 @@ export const revalidate = 86400;
 const HOME_FAQS: [string, string][] = [
   [
     "Is QuickCard completely free to use?",
-    "Yes. All 500+ static card templates and 26 animated video greeting cards across 25 occasions are free to personalise, share via link, and download in HD with no watermarks and no account required.",
+    "Yes. All 598+ static card and ad banner templates and 26 animated video greeting cards across 34 occasions are free to personalise, share via link, and download in HD with no watermarks and no account required.",
   ],
   [
     "Can I share an animated Happy Birthday or Eid video card via a link?",
@@ -217,6 +218,7 @@ export default async function Home() {
 
       {/* Hero Section */}
       <section className="hero">
+        <HeroAtmosphere />
         <div className="hero-grid">
           <div className="hero-content">
             <EventHeroCopy

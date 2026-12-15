@@ -3953,3 +3953,36 @@ summary {
   .ic-card, .ic-celebration-motif { animation-duration: 0.01s; }
   .ic-btn { transition: opacity 0.2s ease; }
 }
+
+/* Hero enrichment: per-event SVG scene + snowfall/fireworks canvas.
+   Decorative only — absolute layer, no layout shift, content above. */
+.hero { position: relative; }
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+}
+.hero-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-atmosphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-grid { position: relative; z-index: 1; }
+@media (max-width: 720px) {
+  .hero-scene { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere-canvas { display: none; }
+}
