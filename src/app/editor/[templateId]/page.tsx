@@ -5,16 +5,17 @@ import EditorForm from "@/components/editor/EditorForm";
 import { getCategories, getTemplateById, getTemplates } from "@/lib/api-client";
 
 export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const categories = await getCategories();
   const templates = await Promise.all(
     categories.map(async (category) => {
-      return (await getTemplates(category.slug))
-        .filter((template) => !template.isPremium)
-        .slice(0, 2)
-        .map((template) => ({ templateId: template.id }));
+      // Static export: pre-render the editor for every template
+      // (premium templates render their locked state in-page).
+      return (await getTemplates(category.slug)).map((template) => ({
+        templateId: template.id,
+      }));
     }),
   );
   return templates.flat();
