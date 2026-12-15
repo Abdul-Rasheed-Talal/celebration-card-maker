@@ -429,7 +429,10 @@ async function main() {
 
   const catalogPath = path.join(ROOT, "data", "templates-catalog.json");
   const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
-  const kept = catalog.filter((t) => t.category !== CATEGORY);
+  // Replace only the generated entries; keep any extra ad templates merged
+  // in from Sanity by scripts/fetch-sanity.mjs (which runs before this).
+  const generatedIds = new Set(entries.map((t) => t.id));
+  const kept = catalog.filter((t) => t.category !== CATEGORY || !generatedIds.has(t.id));
   // Catalog is stored minified (single line) — keep it that way.
   await writeFile(catalogPath, JSON.stringify([...kept, ...entries]));
   console.log(`catalog: ${kept.length} existing + ${entries.length} ad templates`);

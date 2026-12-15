@@ -46,3 +46,8 @@ next-env.d.ts
 
 # ad banner backgrounds are generated at build time (prebuild)
 /public/templates/ad-banner-maker/
+
+# Sanity Studio (separate package; deps installed only when deploying studio)
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/
