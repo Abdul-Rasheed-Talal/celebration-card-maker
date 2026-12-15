@@ -3540,3 +3540,220 @@ summary {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ================= EVENT AUTO-THEMING =================
+   Accent overrides only (design D4): hero/banner/buttons shift colour,
+   body/cards/editor/navigation stay untouched. Values mirror the theme
+   colours in src/lib/events.ts — keep in sync when adding events. */
+[data-event] {
+  --teal: var(--event-accent);
+  --teal-dark: var(--event-accent-dark);
+  --teal-tint: var(--event-tint);
+}
+[data-event="christmas"] { --event-accent: #a61c1c; --event-accent-dark: #7f1414; --event-tint: #fbeeee; }
+[data-event="new-year"] { --event-accent: #25357f; --event-accent-dark: #18245c; --event-tint: #eceef9; }
+[data-event="eid-ul-fitr"],
+[data-event="eid-ul-adha"] { --event-accent: #0b6e4f; --event-accent-dark: #084f39; --event-tint: #e6f4ec; }
+[data-event="ramadan"] { --event-accent: #14532d; --event-accent-dark: #0d3b20; --event-tint: #e9f3ec; }
+[data-event="diwali"] { --event-accent: #b35c00; --event-accent-dark: #8a4600; --event-tint: #fdf1e2; }
+[data-event="valentines-day"] { --event-accent: #b0234a; --event-accent-dark: #871a38; --event-tint: #fbeaf0; }
+[data-event="quaid-e-azam-day"],
+[data-event="pakistan-day"],
+[data-event="independence-day-pk"],
+[data-event="defence-day"],
+[data-event="iqbal-day"] { --event-accent: #0b6e2f; --event-accent-dark: #085222; --event-tint: #e8f4ea; }
+[data-event="mothers-day"] { --event-accent: #a34d7c; --event-accent-dark: #7f3a5f; --event-tint: #f9edf3; }
+[data-event="fathers-day"] { --event-accent: #33526e; --event-accent-dark: #243c52; --event-tint: #ebf0f5; }
+[data-event="easter"] { --event-accent: #6d7c2e; --event-accent-dark: #525f22; --event-tint: #f1f4e4; }
+[data-event="halloween"] { --event-accent: #9a4a00; --event-accent-dark: #743700; --event-tint: #fbf0e4; }
+[data-event="thanksgiving"] { --event-accent: #96502a; --event-accent-dark: #723c1f; --event-tint: #f8efe7; }
+
+[data-event] .hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(194 152 59 / 13%), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, var(--event-tint), transparent 60%),
+    var(--cream);
+}
+/* Decorative motif layer, hero only */
+[data-event] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+[data-event="christmas"] .hero::before {
+  background-image:
+    radial-gradient(circle, rgb(166 28 28 / 14%) 1.6px, transparent 1.7px),
+    radial-gradient(circle, rgb(194 152 59 / 20%) 1.2px, transparent 1.3px);
+  background-size: 90px 90px, 56px 56px;
+  background-position: 0 0, 28px 34px;
+}
+[data-event="new-year"] .hero::before {
+  background-image:
+    radial-gradient(circle, rgb(37 53 127 / 16%) 1.6px, transparent 1.7px),
+    radial-gradient(circle, rgb(194 152 59 / 26%) 1.3px, transparent 1.4px);
+  background-size: 72px 72px, 44px 44px;
+  background-position: 0 0, 20px 26px;
+}
+[data-event="eid-ul-fitr"] .hero::before,
+[data-event="eid-ul-adha"] .hero::before,
+[data-event="ramadan"] .hero::before {
+  background-image: radial-gradient(circle, rgb(194 152 59 / 22%) 1.4px, transparent 1.5px);
+  background-size: 64px 64px;
+}
+[data-event="diwali"] .hero::before {
+  background-image: radial-gradient(circle, rgb(179 92 0 / 18%) 1.8px, transparent 1.9px);
+  background-size: 58px 58px;
+}
+[data-event="valentines-day"] .hero::before {
+  background-image: radial-gradient(circle, rgb(176 35 74 / 14%) 2px, transparent 2.1px);
+  background-size: 66px 66px;
+}
+[data-event="quaid-e-azam-day"] .hero::before,
+[data-event="pakistan-day"] .hero::before,
+[data-event="independence-day-pk"] .hero::before,
+[data-event="defence-day"] .hero::before,
+[data-event="iqbal-day"] .hero::before {
+  background: linear-gradient(90deg, rgb(11 110 47 / 10%) 0 25%, transparent 25% 100%);
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: top left;
+  opacity: 1;
+}
+[data-event] .hero-grid { position: relative; }
+
+.event-countdown-chip {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--event-accent, var(--teal));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.hero-pill-event {
+  border-color: var(--event-accent, var(--teal));
+  background: var(--event-tint, var(--teal-tint));
+  color: var(--event-accent-dark, var(--teal-dark));
+  font-weight: 800;
+}
+
+/* Secondary strip (e.g. Quaid-e-Azam Day under the Christmas hero) */
+.event-strip {
+  border-bottom: 1px solid var(--line);
+  background: #e8f4ea;
+}
+.event-strip-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.event-strip-flag {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff 0 25%, #0b6e2f 25% 100%);
+  box-shadow: inset 0 0 0 1px rgb(22 36 32 / 12%);
+}
+.event-strip p {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Gift-box reveal */
+.gift-box-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 14px 4px;
+}
+.gift-box-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1.5px dashed var(--event-accent, var(--teal));
+  border-radius: var(--radius-lg);
+  background: var(--event-tint, var(--teal-tint));
+  color: var(--event-accent-dark, var(--teal-dark));
+  cursor: pointer;
+  text-align: left;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.gift-box-button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.gift-box-icon { color: var(--event-accent, var(--teal)); animation: gift-wiggle 2.4s ease-in-out infinite; }
+@keyframes gift-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(-5deg); }
+  16% { transform: rotate(5deg); }
+  24% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-box-icon { animation: none; }
+}
+.gift-box-text { display: flex; flex-direction: column; gap: 2px; }
+.gift-box-text strong { font-size: 17px; }
+.gift-box-text span { font-size: 13.5px; color: var(--ink-soft); }
+
+.gift-pack {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.gift-pack-message {
+  margin: 0 0 16px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(17px, 2.4vw, 22px);
+  color: var(--ink);
+}
+.gift-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .gift-pack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.gift-pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.gift-pack-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.gift-pack-video {
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  border: 1.5px dashed var(--event-accent, var(--teal));
+  border-radius: var(--radius);
+  background: var(--event-tint, var(--teal-tint));
+  padding: 16px 10px;
+  text-align: center;
+}
+.gift-pack-play { font-size: 26px; color: var(--event-accent, var(--teal)); }
+.gift-pack-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
