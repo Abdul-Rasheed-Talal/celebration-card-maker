@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
           "/editor/",
           "/video-editor/",
           "/watch",
+          "/sorry/view",
           "/login",
           "/signup",
           "/account",

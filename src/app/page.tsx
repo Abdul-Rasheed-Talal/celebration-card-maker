@@ -344,6 +344,24 @@ export default async function Home() {
         </div>
       </section>
 
+
+      {/* Animated Sorry Card promo */}
+      <section className="content-section" id="sorry-card">
+        <div className="sorry-promo">
+          <div>
+            <p className="eyebrow">New · Interactive link</p>
+            <h2>Send a sorry card they can&apos;t say no to</h2>
+            <p>
+              Write your apology, share the link, and watch the No button run away until they
+              accept. Free, no sign-up, made for WhatsApp.
+            </p>
+          </div>
+          <Link className="button button-primary" href="/sorry">
+            Create a sorry card
+          </Link>
+        </div>
+      </section>
+
       <div className="page-width">
         <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} format="horizontal" />
       </div>
