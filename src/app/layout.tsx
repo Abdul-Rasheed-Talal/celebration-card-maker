@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | QuickCard",
   },
   description:
-    "Design free personalised greeting cards and animated video cards in 30 seconds. 500+ portrait, square, and widescreen templates across 25 occasions — no watermark, no sign-up.",
+    "Design free personalised greeting cards and animated video cards in 30 seconds. 580+ portrait, square, and widescreen templates across 33 occasions — no watermark, no sign-up.",
   applicationName: SITE_NAME,
   keywords: [
     "free greeting card maker",
