@@ -1,4 +1,4 @@
-import { getEventStateForDay, getEventStateWithOverride, getUpcomingEvents, dayNumber, eventPrePaintScript } from "../src/lib/events.ts";
+import { getEventState, getEventStateForDay, getEventStateWithOverride, getUpcomingEvents, dayNumber, eventPrePaintScript } from "../src/lib/events.ts";
 let fails = 0;
 const check = (label, cond) => { console.log((cond ? "PASS" : "FAIL") + " " + label); if (!cond) fails++; };
 const at = (y,m,d) => getEventStateForDay(dayNumber(y,m,d));
@@ -41,6 +41,16 @@ check("5Apr easter peak", s.primary?.def.id==="easter" && s.primary.phase==="pea
 // Thanksgiving 2026 = Nov 26
 s = at(2026,11,26);
 check("26Nov thanksgiving peak", s.primary?.def.id==="thanksgiving");
+// Regression 2026-12-16: real date must read lead/countdown, never peak,
+// and must not be flagged preview; the peak copy Abdul saw came from the
+// ?event=christmas&phase=peak preview link, which must carry preview=true
+// so the UI labels it "Preview — simulated date, not today".
+s = getEventState(new Date(2026,11,16));
+check("16Dec real state lead 9d, no preview flag", s.primary?.phase==="lead" && s.primary.daysUntil===9 && !s.preview && s.secondary===null);
+s = getEventStateWithOverride(new Date(2026,11,16), "christmas", "peak");
+check("16Dec christmas peak override is preview", s.preview===true && s.primary?.phase==="peak" && s.secondary?.def.id==="quaid-e-azam-day");
+s = getEventStateWithOverride(new Date(2026,11,16), null, null);
+check("16Dec no override = real state", !s.preview && s.primary?.phase==="lead" && s.primary.daysUntil===9);
 // Override from a quiet date
 s = getEventStateWithOverride(new Date(2027,5,15), "christmas", "peak");
 check("override christmas peak + quaid strip", s.primary?.def.id==="christmas" && s.primary.phase==="peak" && s.secondary?.def.id==="quaid-e-azam-day");

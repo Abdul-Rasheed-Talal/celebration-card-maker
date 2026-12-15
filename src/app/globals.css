@@ -554,7 +554,11 @@ summary {
   min-height: 42px;
   padding: 8px 10px;
   font-size: 13.5px;
-  white-space: nowrap;
+  /* Long event labels ("Make a New Year card free") must wrap inside
+     their half-width mobile column instead of overflowing it. */
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .search-wrap {
@@ -3206,6 +3210,7 @@ summary {
     min-height: 44px;
     padding: 9px 18px;
     font-size: 14px;
+    white-space: nowrap;
   }
 
   .hero-pills {
@@ -3624,6 +3629,39 @@ summary {
 }
 [data-event] .hero-grid { position: relative; }
 
+/* Eyebrow + countdown chip wrap cleanly on narrow phones */
+.hero .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+/* ?event= override must never read as the real date */
+.event-preview-badge {
+  display: inline-flex;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border: 1.5px dashed #b45309;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* New Year wishes line (HTML, wraps — was clipped SVG text) */
+.event-wishes {
+  margin: 10px 0 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(17px, 4.6vw, 22px);
+  font-style: italic;
+  color: var(--event-accent, var(--teal-dark));
+  overflow-wrap: break-word;
+}
+
 .event-countdown-chip {
   display: inline-block;
   margin-left: 10px;
@@ -3980,8 +4018,20 @@ summary {
   height: 100%;
 }
 .hero-grid { position: relative; z-index: 1; }
+.hero-scene-compact { display: none; }
 @media (max-width: 720px) {
+  /* Wide scene slices to a centre strip on tall phone heroes and crops
+     the edge art (Santa/trees) out. Swap to the compact 800x512 scene
+     in a bottom band whose aspect matches phone widths (100vw/64vw),
+     full opacity so the art is actually visible. */
   .hero-scene { opacity: 0.55; }
+  .hero-scene-wide { display: none; }
+  .hero-scene-compact {
+    display: block;
+    inset: auto 0 0 0;
+    height: min(64vw, 300px);
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-atmosphere-canvas { display: none; }

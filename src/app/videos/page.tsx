@@ -77,7 +77,7 @@ export default function VideosGalleryPage() {
         </ol>
         <div style={{ marginTop: 24 }}>
           <Link className="button button-secondary" href="/">
-            Explore 500+ Photo &amp; Printable Cards →
+            Explore 598+ Photo &amp; Printable Cards →
           </Link>
         </div>
       </section>

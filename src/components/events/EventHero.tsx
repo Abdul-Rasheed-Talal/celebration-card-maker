@@ -28,7 +28,7 @@ export function EventHeroCopy({
   /** Search box etc., rendered between CTA row and pills by the caller. */
   children?: ReactNode;
 }) {
-  const { primary } = useEventState();
+  const { primary, preview } = useEventState();
 
   if (!primary) {
     return (
@@ -67,12 +67,20 @@ export function EventHeroCopy({
 
   return (
     <>
+      {preview ? (
+        <p className="event-preview-badge">
+          Preview — simulated date, not today
+        </p>
+      ) : null}
       <p className="eyebrow">
         {def.theme.eyebrow}
         {countdown ? <span className="event-countdown-chip">{countdown}</span> : null}
       </p>
       <h1>{headline}</h1>
       <p className="hero-copy">{def.theme.subcopy}</p>
+      {def.id === "new-year" ? (
+        <p className="event-wishes">Wishing you a bright New Year</p>
+      ) : null}
       <div className="hero-cta-row">
         <Link
           className="button button-primary hero-primary-cta"
@@ -149,7 +157,7 @@ export function EventPills({
  * primary theme and this acknowledges Quaid-e-Azam Day.
  */
 export function EventStrip() {
-  const { secondary } = useEventState();
+  const { secondary, preview } = useEventState();
   if (!secondary) return null;
   const { def, phase, daysUntil } = secondary;
   const when =
@@ -163,6 +171,7 @@ export function EventStrip() {
       <div className="event-strip-inner">
         <span className="event-strip-flag" aria-hidden="true" />
         <p>
+          {preview ? "Preview — " : ""}
           {when}: <strong>{def.name}</strong>
           {def.id === "quaid-e-azam-day"
             ? " — honour the Father of the Nation with a tribute card."

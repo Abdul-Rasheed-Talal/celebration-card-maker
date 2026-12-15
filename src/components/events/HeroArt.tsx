@@ -346,9 +346,7 @@ function EventScene({ eventId }: { eventId: string }) {
           <Skyline />
           <Gift x={238} y={620} s={1.15} body="#25357f" ribbon="#f4d484" />
           <Gift x={1050} y={620} s={0.9} body="#b0234a" ribbon="#f4d484" />
-          <text x="640" y="596" textAnchor="middle" fontFamily="Georgia, serif" fontSize="30" fill="#25357f" opacity="0.75">
-            Wishing you a bright New Year
-          </text>
+          {/* Wishes line is HTML in EventHeroCopy — SVG text clipped on mobile. */}
         </svg>
       );
     case "eid-ul-fitr":
@@ -454,6 +452,160 @@ function EventScene({ eventId }: { eventId: string }) {
   }
 }
 
+/**
+ * Compact mobile scene (800×512). The wide 1280×620 scene with
+ * preserveAspectRatio="slice" cropped to the centre strip on tall
+ * phone heroes, cutting Santa/trees (at the edges) out entirely.
+ * This variant re-composes the same pieces bigger inside a band whose
+ * aspect matches phone widths, so everything stays in frame.
+ */
+function CompactScene({ eventId }: { eventId: string }) {
+  const vb = "0 0 800 512";
+  switch (eventId) {
+    case "christmas":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Tree x={85} y={512} s={1.9} />
+          <Tree x={180} y={512} s={1.35} tone="#15803d" />
+          <Santa x={272} y={510} s={1.65} />
+          <Gift x={408} y={512} s={1.35} body="#b91c1c" ribbon="#f4d484" />
+          <Gift x={488} y={512} s={1} body="#166534" ribbon="#f4d484" />
+          <Gift x={618} y={512} s={1.1} body="#a61c1c" ribbon="#ffffff" />
+          <Tree x={718} y={512} s={1.7} />
+        </svg>
+      );
+    case "new-year":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#18245c" opacity="0.55">
+            <rect x="0" y="362" width="90" height="150" />
+            <rect x="100" y="322" width="70" height="190" />
+            <rect x="630" y="332" width="80" height="180" />
+            <rect x="720" y="372" width="80" height="140" />
+            {Array.from({ length: 16 }, (_, i) => (
+              <rect
+                key={i}
+                x={16 + (i % 4) * 18 + (i > 7 ? 632 : 0)}
+                y={346 + Math.floor((i % 8) / 4) * 36}
+                width="8"
+                height="11"
+                fill="#f4d484"
+                opacity="0.9"
+              />
+            ))}
+          </g>
+          <circle cx="150" cy="80" r="4" fill="#c2983b" />
+          <circle cx="400" cy="52" r="5" fill="#f4d484" />
+          <circle cx="650" cy="86" r="4" fill="#c2983b" />
+          <Gift x={252} y={512} s={1.45} body="#25357f" ribbon="#f4d484" />
+          <Gift x={552} y={512} s={1.15} body="#b0234a" ribbon="#f4d484" />
+        </svg>
+      );
+    case "eid-ul-fitr":
+    case "eid-ul-adha":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Crescent x={688} y={98} s={1.25} />
+          <Lantern x={82} y={145} s={1.25} />
+          <Lantern x={180} y={108} s={0.95} />
+          <Lantern x={588} y={158} s={1.05} />
+          <g fill="#084f39" opacity="0.8">
+            <path d="M0 512 L0 452 L150 452 L150 512 Z" />
+            <path d="M650 512 L650 440 L800 440 L800 512 Z" />
+            <path d="M35 452 C35 402 115 402 115 452 Z" />
+            <path d="M685 440 C685 386 765 386 765 440 Z" />
+          </g>
+        </svg>
+      );
+    case "ramadan":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Crescent x={112} y={98} s={1.25} />
+          <Lantern x={238} y={172} s={0.95} />
+          <Lantern x={528} y={112} s={0.9} />
+          <Lantern x={622} y={152} s={1.3} />
+          <Lantern x={718} y={112} s={1.05} />
+        </svg>
+      );
+    case "diwali":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Diya x={88} y={484} s={1.75} />
+          <Diya x={202} y={497} s={1.3} />
+          <Diya x={400} y={500} s={1.05} />
+          <Diya x={602} y={497} s={1.3} />
+          <Diya x={714} y={484} s={1.75} />
+        </svg>
+      );
+    case "valentines-day":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Heart x={92} y={442} s={1.75} tone="#b0234a" />
+          <Heart x={202} y={484} s={1.2} tone="#e0527d" />
+          <Heart x={708} y={442} s={1.75} tone="#b0234a" />
+          <Heart x={602} y={486} s={1.15} tone="#e0527d" />
+          <Heart x={132} y={118} s={0.85} tone="#f2a7bd" />
+          <Heart x={672} y={108} s={0.8} tone="#f2a7bd" />
+        </svg>
+      );
+    case "quaid-e-azam-day":
+    case "pakistan-day":
+    case "independence-day-pk":
+    case "defence-day":
+    case "iqbal-day":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g transform="scale(0.625 1)">
+            <Bunting />
+          </g>
+          <Crescent x={400} y={428} s={1.3} tone="#0b6e2f" />
+        </svg>
+      );
+    case "halloween":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="688" cy="92" r="50" fill="#fde68a" />
+          <circle cx="666" cy="80" r="44" fill="var(--cream, #faf6ee)" opacity="0.55" />
+          <Pumpkin x={108} y={458} s={1.45} />
+          <Pumpkin x={238} y={488} s={0.95} />
+          <Pumpkin x={700} y={464} s={1.3} />
+        </svg>
+      );
+    case "mothers-day":
+    case "fathers-day":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Flower x={92} y={402} s={1.55} petal={eventId === "mothers-day" ? "#e58bb5" : "#7aa2c4"} />
+          <Flower x={205} y={438} s={1.2} petal={eventId === "mothers-day" ? "#c65b8f" : "#4a6f8f"} />
+          <Flower x={708} y={402} s={1.55} petal={eventId === "mothers-day" ? "#e58bb5" : "#7aa2c4"} />
+          <Flower x={598} y={438} s={1.2} petal={eventId === "mothers-day" ? "#c65b8f" : "#4a6f8f"} />
+        </svg>
+      );
+    case "easter":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Egg x={98} y={458} s={1.45} tone="#f9d5e5" stripe="#c65b8f" />
+          <Egg x={205} y={482} s={1.1} tone="#d7ecd2" stripe="#6d7c2e" />
+          <Flower x={312} y={438} s={1.05} petal="#f2c14e" />
+          <Flower x={492} y={438} s={1.05} petal="#f2c14e" />
+          <Egg x={602} y={482} s={1.1} tone="#fef3c7" stripe="#d97706" />
+          <Egg x={704} y={458} s={1.45} tone="#dbeafe" stripe="#3b82f6" />
+        </svg>
+      );
+    case "thanksgiving":
+      return (
+        <svg viewBox={vb} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Leaf x={98} y={442} s={1.5} tone="#c2611f" rotate={-18} />
+          <Leaf x={215} y={482} s={1.15} tone="#96502a" rotate={22} />
+          <Leaf x={702} y={442} s={1.5} tone="#b45309" rotate={18} />
+          <Leaf x={588} y={482} s={1.15} tone="#d97706" rotate={-22} />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 export default function HeroAtmosphere() {
   const { primary } = useEventState();
   const reduced = useReducedMotion();
@@ -468,9 +620,14 @@ export default function HeroAtmosphere() {
   return (
     <div className="hero-atmosphere" aria-hidden="true">
       {eventId ? (
-        <div className="hero-scene">
-          <EventScene eventId={eventId} />
-        </div>
+        <>
+          <div className="hero-scene hero-scene-wide">
+            <EventScene eventId={eventId} />
+          </div>
+          <div className="hero-scene hero-scene-compact">
+            <CompactScene eventId={eventId} />
+          </div>
+        </>
       ) : null}
       {!reduced && snowing ? <AtmosphereCanvas mode="snow" /> : null}
       {!reduced && fireworks ? <AtmosphereCanvas mode="fireworks" /> : null}

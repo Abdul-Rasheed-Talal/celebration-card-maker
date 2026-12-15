@@ -73,6 +73,12 @@ export type ActiveEvent = {
 export type EventState = {
   primary: ActiveEvent | null;
   secondary: ActiveEvent | null;
+  /**
+   * True when the ?event=&phase= override is simulating another date.
+   * The UI must label this visibly ("Preview") so simulated peak copy
+   * like "Today is Christmas" never reads as the real date.
+   */
+  preview?: boolean;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -460,7 +466,7 @@ export function getEventStateWithOverride(
       : phase === "tail"
         ? occ + def.peakDays
         : occ;
-  return getEventStateForDay(fakeToday);
+  return { ...getEventStateForDay(fakeToday), preview: true };
 }
 
 /** Next occurrence (today or later) per event with a category, soonest first. */
