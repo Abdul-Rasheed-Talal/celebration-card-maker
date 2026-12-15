@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sanity Studio is a separate package with its own deps/toolchain.
+    "sanity/**",
+    "studio/**",
   ]),
 ]);
 
