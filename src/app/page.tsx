@@ -170,7 +170,7 @@ export default async function Home() {
             "@type": "ListItem",
             position: index + 1,
             name: category.name,
-            url: `${siteUrl}/${category.slug}`,
+            url: `${siteUrl}/${category.slug}/`,
           })),
         }}
       />

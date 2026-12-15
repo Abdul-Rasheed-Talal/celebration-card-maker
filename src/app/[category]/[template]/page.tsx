@@ -12,16 +12,17 @@ import { getSamplePreview } from "@/lib/sample-previews";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const categories = await getCategories();
   const entries = await Promise.all(
     categories.map(async (category) => {
       const templates = await getTemplates(category.slug);
-      // Pre-render top 4 flagship templates per category at build time;
-      // remaining templates render on-demand via ISR and cache at the edge.
-      return templates.slice(0, 4).map((template) => ({
+      // Static export: every template page must be pre-rendered.
+      // (Previously only the top 4 per category were built and the rest
+      // rendered on-demand via ISR, which 404s under output: "export".)
+      return templates.map((template) => ({
         category: category.slug,
         template: template.id,
       }));
@@ -86,7 +87,7 @@ export default async function TemplatePage({
           name: template.title,
           description: `Free ${category.event.toLowerCase()} greeting card template you can personalise and download in HD.`,
           image: `${siteUrl}${template.background}`,
-          url: `${siteUrl}/${category.slug}/${template.id}`,
+          url: `${siteUrl}/${category.slug}/${template.id}/`,
           isAccessibleForFree: true,
           creator: { "@type": "Organization", name: SITE_NAME },
         }}
