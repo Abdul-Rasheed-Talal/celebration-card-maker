@@ -40,7 +40,7 @@ export default async function InvitationsHubPage() {
           name: "Free Online Event Invitation Card Maker",
           description:
             "Luxury ready-made digital invitations for Wedding, Nikah, Dholki, Mehndi, Birthday, Engagement, Baby Shower, and Eid Iftar.",
-          url: `${siteUrl}/invitations`,
+          url: `${siteUrl}/invitations/`,
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
         }}
       />
@@ -54,7 +54,7 @@ export default async function InvitationsHubPage() {
             "@type": "ListItem",
             position: idx + 1,
             name: cat.name,
-            url: `${siteUrl}/${cat.slug}`,
+            url: `${siteUrl}/${cat.slug}/`,
           })),
         }}
       />

@@ -74,7 +74,7 @@ export default async function CategoryPage({
           "@type": "CollectionPage",
           name: category.name,
           description: category.description,
-          url: `${siteUrl}/${category.slug}`,
+          url: `${siteUrl}/${category.slug}/`,
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
         }}
       />
@@ -88,7 +88,7 @@ export default async function CategoryPage({
             "@type": "ListItem",
             position: index + 1,
             name: template.title,
-            url: `${siteUrl}/${category.slug}/${template.id}`,
+            url: `${siteUrl}/${category.slug}/${template.id}/`,
             image: `${siteUrl}${template.background}`,
           })),
         }}

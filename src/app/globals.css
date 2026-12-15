@@ -3664,6 +3664,7 @@ summary {
 
 .event-countdown-chip {
   display: inline-block;
+  margin-left: 10px;
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--event-accent, var(--teal));
@@ -4023,6 +4024,7 @@ summary {
      the edge art (Santa/trees) out. Swap to the compact 800x512 scene
      in a bottom band whose aspect matches phone widths (100vw/64vw),
      full opacity so the art is actually visible. */
+  .hero-scene { opacity: 0.55; }
   .hero-scene-wide { display: none; }
   .hero-scene-compact {
     display: block;

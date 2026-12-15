@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import WatchVideoCard from "@/components/video/WatchVideoCard";
+import { Suspense } from "react";
+import WatchClient from "./WatchClient";
 
 export const metadata: Metadata = {
   title: "You Received an Animated Greeting Card",
@@ -7,11 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function WatchPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ d?: string }>;
-}) {
-  const { d } = await searchParams;
-  return <WatchVideoCard encoded={typeof d === "string" ? d : undefined} />;
+export default function WatchPage() {
+  return (
+    <Suspense fallback={null}>
+      <WatchClient />
+    </Suspense>
+  );
 }
