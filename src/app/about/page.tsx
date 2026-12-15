@@ -30,7 +30,7 @@ export default function AboutPage() {
           browser. Every card is composed and exported locally on your own device.
         </li>
         <li>
-          <strong>Studio stationery aesthetics:</strong> We craft 105+ original templates across 21
+          <strong>Studio stationery aesthetics:</strong> We craft 598+ original templates across 34
           global occasions — from birthdays, weddings, and anniversaries to Eid, Diwali, Christmas,
           graduation, and everyday care.
         </li>
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
       <h2>Ready to create a card?</h2>
       <p>
-        Browse all <Link href="/#occasions">21 card occasions</Link> or explore our{" "}
+        Browse all <Link href="/#occasions">34 card occasions</Link> or explore our{" "}
         <Link href="/guides">greeting card wording guides</Link> for heartfelt message inspiration.
       </p>
     </article>

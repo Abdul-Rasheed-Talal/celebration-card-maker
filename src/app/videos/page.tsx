@@ -22,7 +22,7 @@ export default function VideosGalleryPage() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Free Animated Video Greeting Cards",
-          url: `${siteUrl}/videos`,
+          url: `${siteUrl}/videos/`,
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
         }}
       />
@@ -36,7 +36,7 @@ export default function VideosGalleryPage() {
             "@type": "ListItem",
             position: index + 1,
             name: t.title,
-            url: `${siteUrl}/video-editor/${t.id}`,
+            url: `${siteUrl}/video-editor/${t.id}/`,
           })),
         }}
       />
@@ -77,7 +77,7 @@ export default function VideosGalleryPage() {
         </ol>
         <div style={{ marginTop: 24 }}>
           <Link className="button button-secondary" href="/">
-            Explore 500+ Photo &amp; Printable Cards →
+            Explore 598+ Photo &amp; Printable Cards →
           </Link>
         </div>
       </section>
