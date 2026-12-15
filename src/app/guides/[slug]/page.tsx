@@ -61,7 +61,7 @@ export default async function GuidePage({
           description: guide.intro,
           author: { "@type": "Organization", name: SITE_NAME },
           publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
-          mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`,
+          mainEntityOfPage: `${siteUrl}/guides/${guide.slug}/`,
         }}
       />
 

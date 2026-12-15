@@ -139,6 +139,14 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
             </Link>
 
             <Link
+              href="/sorry"
+              className={`nav-link ${pathname.startsWith("/sorry") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Sorry Card
+            </Link>
+
+            <Link
               href="/guides"
               className={`nav-link ${pathname.startsWith("/guides") ? "nav-active" : ""}`}
               onClick={closeMenus}
@@ -208,6 +216,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 <div className="mobile-sheet-pills">
                   <Link href="/invitations" onClick={closeMenus}>All Invitation Cards</Link>
                   <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
+                  <Link href="/sorry" onClick={closeMenus}>Sorry Card</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>
                   <Link href="/about" onClick={closeMenus}>About</Link>
                   <Link href="/contact" onClick={closeMenus}>Contact</Link>
