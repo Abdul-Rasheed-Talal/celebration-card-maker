@@ -7,6 +7,8 @@ import Header from "@/components/layout/Header";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import NavigationProgress from "@/components/layout/NavigationProgress";
 import Analytics from "@/components/seo/Analytics";
+import EventThemeProvider from "@/components/events/EventThemeProvider";
+import { eventPrePaintScript } from "@/lib/events";
 import { getCategories } from "@/lib/api-client";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | QuickCard",
   },
   description:
-    "Design free personalised greeting cards and animated video cards in 30 seconds. 500+ portrait, square, and widescreen templates across 25 occasions — no watermark, no sign-up.",
+    "Design free personalised greeting cards and animated video cards in 30 seconds. 598+ portrait, square, and widescreen templates across 34 occasions — no watermark, no sign-up.",
   applicationName: SITE_NAME,
   keywords: [
     "free greeting card maker",
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Free Personalised Greeting Card & Video Card Maker | QuickCard",
     description:
-      "Choose from 500+ free card designs and 26 animated video cards across 25 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
+      "Choose from 598+ free card and ad banner designs and 26 animated video cards across 34 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
     images: [
       {
         url: "/og-image.png",
@@ -102,8 +104,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Pass only slim nav fields (~1 KB vs ~70 KB) to client navigation components
   const navCategories = categories.map(({ slug, name, event }) => ({ slug, name, event }));
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+        {/* Sets data-event before first paint (accent colours, no flash).
+            Only touches attributes React does not manage. */}
+        <script dangerouslySetInnerHTML={{ __html: eventPrePaintScript() }} />
+        <EventThemeProvider>
         <NavigationProgress />
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -116,6 +122,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <MobileBottomNav categories={navCategories} />
         <CookieConsent />
         <Analytics />
+        </EventThemeProvider>
       </body>
     </html>
   );
