@@ -1,11 +1,13 @@
 import Link from "next/link";
 import CategoryBrowser from "@/components/cards/CategoryBrowser";
-import HeroCardShowcase from "@/components/cards/HeroCardShowcase";
 import LayoutShowcase from "@/components/cards/LayoutShowcase";
 import SearchBox from "@/components/cards/SearchBox";
 import TemplateCard from "@/components/cards/TemplateCard";
 import AdSlot from "@/components/layout/AdSlot";
 import JsonLd from "@/components/seo/JsonLd";
+import { EventDeck, EventHeroCopy, EventPills, EventStrip } from "@/components/events/EventHero";
+import GiftBox, { type GiftPack } from "@/components/events/GiftBox";
+import { EVENTS } from "@/lib/events";
 import VideoTemplateCard from "@/components/video/VideoTemplateCard";
 import { getCategories, getGuides, getTemplates } from "@/lib/api-client";
 import { FEATURED_OCCASION_SLUGS, getSiteUrl, SITE_NAME } from "@/lib/site";
@@ -68,6 +70,33 @@ export default async function Home() {
     findCard("wedding-cards", "-09") ?? findCard("wedding-cards", "-02"),
     findCard("eid-cards", "-11") ?? findCard("eid-cards", "-03"),
   ].filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+  // Event theming: hero deck + gift pack per event category (client swaps
+  // after mount based on the visitor's date; server HTML stays generic).
+  const eventDecks: Record<string, typeof heroCards> = {};
+  const giftPacks: Record<string, GiftPack> = {};
+  for (const event of EVENTS) {
+    if (!event.categorySlug) continue;
+    const templates =
+      templatesByCategory.find((x) => x.category.slug === event.categorySlug)
+        ?.templates ?? [];
+    if (templates.length === 0) continue;
+    const deck = ["-08", "-12", "-05"]
+      .map((suffix) => templates.find((t) => t.id.endsWith(suffix)))
+      .filter((t): t is NonNullable<typeof t> => Boolean(t));
+    if (deck.length === 3) eventDecks[event.id] = deck;
+    const video = event.gift.videoTemplateId
+      ? VIDEO_TEMPLATES.find((v) => v.id === event.gift.videoTemplateId)
+      : undefined;
+    giftPacks[event.id] = {
+      templates: templates
+        .filter((t) => !t.isPremium)
+        .slice(0, 9)
+        .map(({ id, title, background, alt }) => ({ id, title, background, alt })),
+      videoTemplateId: video?.id,
+      videoTitle: video?.title,
+    };
+  }
 
   // Curated Multi-Format Homepage Showcase
   const pickList = (pairs: [string, string][]) =>
@@ -170,7 +199,7 @@ export default async function Home() {
             "@type": "ListItem",
             position: index + 1,
             name: category.name,
-            url: `${siteUrl}/${category.slug}`,
+            url: `${siteUrl}/${category.slug}/`,
           })),
         }}
       />
@@ -190,62 +219,37 @@ export default async function Home() {
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-content">
-            <p className="eyebrow">Free · No watermark · No sign-up</p>
-            <h1>Design a Personalised Greeting Card or Video Card in 30 Seconds</h1>
-            <p className="hero-copy">
-              Pick from {totalTemplates}+ museum-inspired portrait, square, and widescreen
-              templates across {categories.length} occasions — or send an animated video card via
-              a direct link.
-            </p>
+            <EventHeroCopy
+              genericEyebrow="Free · No watermark · No sign-up"
+              genericHeadline="Design a Personalised Greeting Card or Video Card in 30 Seconds"
+              genericCopy={`Pick from ${totalTemplates}+ museum-inspired portrait, square, and widescreen templates across ${categories.length} occasions — or send an animated video card via a direct link.`}
+              genericCtaHref="/editor/birthday-art-deco-sunburst-08"
+              genericCtaLabel="Create Card Free"
+            >
+              <SearchBox
+                items={searchTemplates.map(({ id, title, category, occasion }) => ({
+                  id,
+                  title,
+                  category,
+                  occasion,
+                }))}
+                categories={templatesByCategory.map(({ category, templates }) => ({
+                  slug: category.slug,
+                  name: category.name,
+                  event: category.event,
+                  count: templates.length,
+                }))}
+                videos={VIDEO_TEMPLATES.map(({ id, title, occasion }) => ({
+                  id,
+                  title,
+                  occasion,
+                }))}
+              />
+            </EventHeroCopy>
 
-            <div className="hero-cta-row">
-              <Link
-                className="button button-primary hero-primary-cta"
-                href="/editor/birthday-art-deco-sunburst-08"
-              >
-                Create Card Free
-              </Link>
-              <Link className="button button-secondary hero-secondary-cta" href="/videos">
-                Video Cards ▶
-              </Link>
-            </div>
-
-            <SearchBox
-              items={searchTemplates.map(({ id, title, category, occasion }) => ({
-                id,
-                title,
-                category,
-                occasion,
-              }))}
-              categories={templatesByCategory.map(({ category, templates }) => ({
-                slug: category.slug,
-                name: category.name,
-                event: category.event,
-                count: templates.length,
-              }))}
-              videos={VIDEO_TEMPLATES.map(({ id, title, occasion }) => ({
-                id,
-                title,
-                occasion,
-              }))}
+            <EventPills
+              pills={quickPills.map((cat) => ({ slug: cat.slug, event: cat.event }))}
             />
-
-            <div className="hero-pills" aria-label="Popular occasions">
-              <Link href="/invitations" className="hero-pill">
-                Invitations
-              </Link>
-              <Link href="/dholki-invitations" className="hero-pill">
-                Dholki
-              </Link>
-              <Link href="/mehndi-invitations" className="hero-pill">
-                Mehndi
-              </Link>
-              {quickPills.map((cat) => (
-                <Link key={cat.slug} href={`/${cat.slug}`} className="hero-pill">
-                  {cat.event}
-                </Link>
-              ))}
-            </div>
 
             <ul className="hero-trust" aria-label="QuickCard benefits">
               <li>20 unique designs per occasion</li>
@@ -254,9 +258,12 @@ export default async function Home() {
             </ul>
           </div>
 
-          <HeroCardShowcase cards={heroCards} />
+          <EventDeck defaultCards={heroCards} decks={eventDecks} />
         </div>
       </section>
+
+      <EventStrip />
+      <GiftBox packs={giftPacks} />
 
       {/* Value & Orientation Strip */}
       <section className="home-stats-strip" aria-label="QuickCard highlights">
@@ -334,6 +341,24 @@ export default async function Home() {
           {featuredVideos.map((template) => (
             <VideoTemplateCard key={template.id} template={template} />
           ))}
+        </div>
+      </section>
+
+
+      {/* Animated Sorry Card promo */}
+      <section className="content-section" id="sorry-card">
+        <div className="sorry-promo">
+          <div>
+            <p className="eyebrow">New · Interactive link</p>
+            <h2>Send a sorry card they can&apos;t say no to</h2>
+            <p>
+              Write your apology, share the link, and watch the No button run away until they
+              accept. Free, no sign-up, made for WhatsApp.
+            </p>
+          </div>
+          <Link className="button button-primary" href="/sorry">
+            Create a sorry card
+          </Link>
         </div>
       </section>
 

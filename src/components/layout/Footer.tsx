@@ -88,6 +88,7 @@ export default function Footer({ categories }: { categories: NavCategory[] }) {
             <li><Link href="/mehndi-invitations">Mehndi Invitations</Link></li>
             <li><Link href="/birthday-invitations">Birthday Invitations</Link></li>
             <li><Link href="/videos">Animated Video Cards</Link></li>
+            <li><Link href="/sorry">Animated Sorry Card</Link></li>
             <li><Link href="/guides">Wording Guides</Link></li>
             <li><Link href="/about">About {SITE_NAME}</Link></li>
             <li><Link href="/contact">Contact Us</Link></li>
