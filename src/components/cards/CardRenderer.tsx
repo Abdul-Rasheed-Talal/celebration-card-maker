@@ -43,6 +43,9 @@ function resolveFontFamily(defaultFont: string, key: CardTextKey, fontStyle?: Ca
       ? "var(--font-playfair), Georgia, serif"
       : "var(--font-inter), system-ui, sans-serif";
   }
+  if (defaultFont === "Great Vibes") {
+    return "var(--font-script), var(--font-playfair), Georgia, serif";
+  }
   return defaultFont === "Playfair Display"
     ? "var(--font-playfair), Georgia, serif"
     : "var(--font-inter), system-ui, sans-serif";

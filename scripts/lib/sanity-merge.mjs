@@ -28,6 +28,26 @@ function reqString(problems, label, value) {
   return value;
 }
 
+function optString(value) {
+  return typeof value === "string" && value.trim() !== "" ? value.trim() : undefined;
+}
+
+function optTags(value) {
+  if (!Array.isArray(value)) return undefined;
+  const seen = new Set();
+  const out = [];
+  for (const item of value) {
+    if (typeof item !== "string") continue;
+    const cleaned = item.trim();
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+  }
+  return out.length > 0 ? out : undefined;
+}
+
 function num(problems, label, value) {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     problems.push(`${label}: must be a number`);
@@ -78,8 +98,7 @@ function areaFromSanity(problems, label, area, { required }) {
 
 /**
  * Sanity template doc -> data/templates-catalog.json entry.
- * `backgroundPath` is the site-local path the image will be downloaded to
- * (decided by the fetch script from the asset URL extension).
+ * `backgroundPath` is the site-local .webp path the image will be saved to.
  */
 export function templateFromSanity(doc, { backgroundPath, categoryEvent }, problems) {
   const id = doc?.slug?.current ?? doc?.slug ?? "";
@@ -123,6 +142,9 @@ export function templateFromSanity(doc, { backgroundPath, categoryEvent }, probl
     required: false,
   });
 
+  const title = reqString(problems, `${label}.title`, doc?.title);
+  const alt = optString(doc?.alt) ?? title;
+
   const entry = {
     id,
     occasion:
@@ -130,7 +152,7 @@ export function templateFromSanity(doc, { backgroundPath, categoryEvent }, probl
         ? doc.occasion
         : (categoryEvent ?? ""),
     category,
-    title: reqString(problems, `${label}.title`, doc?.title),
+    title,
     layout,
     isPremium: doc?.isPremium === true,
     background: backgroundPath,
@@ -139,9 +161,18 @@ export function templateFromSanity(doc, { backgroundPath, categoryEvent }, probl
     texts,
     photo,
     photoWindow,
-    alt: reqString(problems, `${label}.alt`, doc?.alt),
+    alt,
   };
   if (doc?.isInvitation === true) entry.isInvitation = true;
+  const seoTitle = optString(doc?.seoTitle);
+  if (seoTitle) entry.seoTitle = seoTitle;
+  const seoDescription = optString(doc?.seoDescription);
+  if (seoDescription) entry.seoDescription = seoDescription;
+  const description = optString(doc?.description);
+  if (description) entry.description = description;
+  const tags = optTags(doc?.tags);
+  if (tags) entry.tags = tags;
+
   if (!entry.occasion) problems.push(`${label}.occasion: empty and category has no event label`);
   return entry;
 }
@@ -151,7 +182,13 @@ export function templateFromSanity(doc, { backgroundPath, categoryEvent }, probl
  * `backgroundPathFor(doc)` returns the site-local background path.
  * Throws an Error listing every validation problem.
  */
-export function mergeSanityContent({ localCategories, localTemplates, sanityCategories, sanityTemplates, backgroundPathFor }) {
+export function mergeSanityContent({
+  localCategories,
+  localTemplates,
+  sanityCategories,
+  sanityTemplates,
+  backgroundPathFor,
+}) {
   const problems = [];
 
   const categories = [...localCategories];

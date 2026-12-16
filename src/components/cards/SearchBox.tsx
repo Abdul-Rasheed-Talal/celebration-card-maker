@@ -8,6 +8,7 @@ type SearchItem = {
   title: string;
   category: string;
   occasion: string;
+  tags?: string[];
 };
 
 type CategoryItem = {
@@ -61,7 +62,8 @@ export default function SearchBox({
       .filter(
         (item) =>
           item.title.toLowerCase().includes(term) ||
-          item.occasion.toLowerCase().includes(term),
+          item.occasion.toLowerCase().includes(term) ||
+          (item.tags?.some((tag) => tag.toLowerCase().includes(term)) ?? false),
       )
       .slice(0, 5);
 

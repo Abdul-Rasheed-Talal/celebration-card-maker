@@ -159,12 +159,19 @@ export default async function Home() {
     VIDEO_TEMPLATES.find((v) => v.id === "congratulations-fireworks"),
   ].filter((v): v is NonNullable<typeof v> => Boolean(v));
 
-  // Lightweight curated search index (3 varied styles per category = 75 cards + all 25 categories + all 26 videos)
-  const searchTemplates = templatesByCategory.flatMap(({ templates }) =>
-    [templates[0], templates[7], templates[18]].filter(
-      (t): t is NonNullable<typeof t> => Boolean(t),
-    ),
-  );
+  // Lightweight curated search index (3 varied styles per category + any manager-tagged templates)
+  const searchTemplates = templatesByCategory.flatMap(({ templates }) => {
+    const picked = new Map<string, (typeof templates)[number]>();
+    for (const candidate of [templates[0], templates[7], templates[18]]) {
+      if (candidate) picked.set(candidate.id, candidate);
+    }
+    for (const candidate of templates) {
+      if (candidate.tags && candidate.tags.length > 0) {
+        picked.set(candidate.id, candidate);
+      }
+    }
+    return Array.from(picked.values());
+  });
 
   return (
     <>
@@ -238,11 +245,12 @@ export default async function Home() {
               genericCtaLabel="Create Card Free"
             >
               <SearchBox
-                items={searchTemplates.map(({ id, title, category, occasion }) => ({
+                items={searchTemplates.map(({ id, title, category, occasion, tags }) => ({
                   id,
                   title,
                   category,
                   occasion,
+                  tags,
                 }))}
                 categories={templatesByCategory.map(({ category, templates }) => ({
                   slug: category.slug,

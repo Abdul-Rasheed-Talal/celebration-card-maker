@@ -1,19 +1,24 @@
 import { defineField, defineType } from "sanity";
+import { TemplateVisualEditor } from "../components/TemplateVisualEditor";
 
 /**
- * Mirrors one entry of data/templates-catalog.json exactly.
+ * Mirrors one entry of data/templates-catalog.json plus optional SEO/tag fields.
  * The build (scripts/fetch-sanity.mjs) merges Sanity templates over the
  * local JSON by id (the slug below): same id replaces, new id is added.
- * Background/overlay images are downloaded at build time into
- * public/templates/<category>/ — the site itself never calls Sanity.
+ * Managers can upload PNG, JPG, or WebP — the build automatically converts
+ * every artwork to optimised WebP and auto-cuts transparent photo windows.
  */
 
 const textField = defineField({
   name: "texts",
-  title: "Editable text lines",
+  title: "Visual Card Designer & Editable Text",
   type: "array",
+  group: "editor",
   description:
-    "Each line the user can edit. Positions are percentages of the card (x: 0 left – 100 right, y: 0 top – 100 bottom). Copy a similar existing template as a starting point.",
+    "Drag text layers & photo frames right on your uploaded PNG/WebP. Every text line is live-editable by visitors on the website.",
+  components: {
+    input: TemplateVisualEditor,
+  },
   of: [
     {
       type: "object",
@@ -53,7 +58,13 @@ const textField = defineField({
           name: "font",
           type: "string",
           initialValue: "Inter",
-          description: "Font name used by the editor, e.g. Playfair Display or Inter.",
+          options: {
+            list: [
+              { title: "Playfair Display (Classic Serif)", value: "Playfair Display" },
+              { title: "Inter (Clean Modern)", value: "Inter" },
+              { title: "Great Vibes (Script)", value: "Great Vibes" },
+            ],
+          },
           validation: (r) => r.required(),
         }),
         defineField({
@@ -86,11 +97,20 @@ const textField = defineField({
   validation: (rule) => rule.required().min(1),
 });
 
-const photoArea = (name: string, title: string, description: string, shapes: string[]) =>
+const photoArea = (
+  name: string,
+  title: string,
+  description: string,
+  shapes: string[],
+  group: string,
+  collapsed = false,
+) =>
   defineField({
     name,
     title,
     type: "object",
+    group,
+    options: { collapsible: true, collapsed },
     description,
     fields: [
       defineField({ name: "x", title: "X %", type: "number", validation: (r) => r.min(0).max(100) }),
@@ -126,13 +146,27 @@ export const template = defineType({
   name: "template",
   title: "Card Template",
   type: "document",
+  groups: [
+    { name: "design", title: "1. Design & Artwork", default: true },
+    { name: "editor", title: "2. Text & Photo Layout" },
+    { name: "seo", title: "3. SEO, Description & Tags" },
+  ],
   fields: [
     defineField({
+      name: "title",
+      title: "Template Title",
+      type: "string",
+      group: "design",
+      description: "Shown on the website & card gallery, e.g. Gold Balloons Birthday Card.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "slug",
-      title: "Template ID (slug)",
+      title: "Template ID (URL slug)",
       type: "slug",
+      group: "design",
       description:
-        "Unique ID and URL part, e.g. birthday-gold-balloons-01. Lowercase letters, numbers and hyphens. Reusing an existing ID replaces that template on the site.",
+        "Click Generate to create automatically from the Title. Lowercase letters, numbers and hyphens only.",
       options: { source: "title", maxLength: 90 },
       validation: (rule) =>
         rule
@@ -144,28 +178,27 @@ export const template = defineType({
           ),
     }),
     defineField({
-      name: "title",
-      title: "Template name",
-      type: "string",
-      description: "Shown on the template page, e.g. Gold Balloons Birthday Card.",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
       name: "category",
       title: "Category",
       type: "reference",
+      group: "design",
       to: [{ type: "category" }],
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "occasion",
-      title: "Occasion label (optional)",
-      type: "string",
-      description: "Leave empty to inherit the category's event label.",
+      name: "background",
+      title: "Template Image (PNG, JPG, or WebP)",
+      type: "image",
+      group: "design",
+      description:
+        "Upload your template artwork as PNG, JPG, or WebP (without the editable words baked in). Automatically converted to fast WebP at build time!",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "layout",
+      title: "Card Layout Size",
       type: "string",
+      group: "design",
       initialValue: "portrait",
       options: {
         list: [
@@ -178,55 +211,111 @@ export const template = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "background",
-      title: "Background image",
-      type: "image",
-      description:
-        "Full card artwork (WebP preferred). Upload at the layout size above. Text and photo sit on top of this.",
-      validation: (rule) => rule.required(),
+      name: "isInvitation",
+      title: "Invitation template",
+      type: "boolean",
+      group: "design",
+      initialValue: false,
+      description: "Turn on for invitations (birthday party, wedding, dholki, mehndi, etc.).",
     }),
-    defineField({
-      name: "overlay",
-      title: "Overlay image (optional)",
-      type: "image",
-      description:
-        "Transparent frame artwork drawn over the user's photo. Only needed for photo-window designs; leave empty otherwise.",
-    }),
-    textField,
-    photoArea(
-      "photo",
-      "Photo area",
-      "Where the user's photo can be placed (centre-based x/y, size in %). Defaults are applied if left empty.",
-      ["rounded", "circle", "oval"],
-    ),
-    photoArea(
-      "photoWindow",
-      "Photo window (optional)",
-      "Cut-out window in the artwork the photo shows through. Leave empty for designs without a window.",
-      ["rounded-rect", "arch", "oval", "circle", "heart", "diamond", "star"],
-    ),
     defineField({
       name: "isPremium",
       title: "Premium template",
       type: "boolean",
+      group: "design",
       initialValue: false,
     }),
     defineField({
-      name: "isInvitation",
-      title: "Invitation template",
-      type: "boolean",
-      initialValue: false,
-      description: "Turn on for invitation designs (adds venue/RSVP handling).",
+      name: "overlay",
+      title: "Custom Overlay PNG (optional — advanced)",
+      type: "image",
+      group: "design",
+      description:
+        "Usually leave empty! If you enable a Photo Window, the build automatically cuts out the transparent photo frame from your background PNG.",
+    }),
+    textField,
+    photoArea(
+      "photoWindow",
+      "Photo window coordinates (synced with visual designer)",
+      "Automatically updated when you drag/resize the Photo Frame above.",
+      ["rounded-rect", "arch", "oval", "circle", "heart", "diamond", "star"],
+      "editor",
+      true,
+    ),
+    photoArea(
+      "photo",
+      "Photo fallback area (optional)",
+      "Defaults are applied automatically if left empty.",
+      ["rounded", "circle", "oval"],
+      "editor",
+      true,
+    ),
+    defineField({
+      name: "seoTitle",
+      title: "SEO Title (Google & browser tab)",
+      type: "string",
+      group: "seo",
+      description:
+        "Optional custom Google title (50–65 chars recommended). Leave blank to auto-generate from Template Title.",
+      validation: (rule) => rule.max(100),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO Meta Description",
+      type: "text",
+      rows: 3,
+      group: "seo",
+      description:
+        "Optional Google snippet description (120–160 chars recommended). Leave blank to auto-generate.",
+      validation: (rule) => rule.max(240),
+    }),
+    defineField({
+      name: "description",
+      title: "Template Description (shown on page)",
+      type: "text",
+      rows: 4,
+      group: "seo",
+      description:
+        "Helpful description shown on the template's page explaining the style, occasion, and best use.",
+    }),
+    defineField({
+      name: "tags",
+      title: "Search & SEO Tags",
+      type: "array",
+      group: "seo",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      description:
+        "Press Enter after each tag (e.g. gold balloons, kids birthday, floral, whatsapp). Helps visitors find this card in Search and boosts SEO.",
     }),
     defineField({
       name: "alt",
-      title: "Image alt text (SEO)",
+      title: "Image Alt Text (SEO & accessibility)",
       type: "string",
-      description: "Describe the design, e.g. Gold balloons birthday card template.",
-      validation: (rule) => rule.required(),
+      group: "seo",
+      description:
+        "Short visual description of the design, e.g. Gold balloons birthday card template. Leave blank to reuse Template Title.",
+    }),
+    defineField({
+      name: "occasion",
+      title: "Occasion label override (optional)",
+      type: "string",
+      group: "seo",
+      description: "Leave empty to automatically inherit the Category's event label.",
     }),
   ],
   preview: {
-    select: { title: "title", subtitle: "slug.current", media: "background" },
+    select: {
+      title: "title",
+      subtitle: "category.name",
+      media: "background",
+    },
+    prepare({ title, subtitle, media }) {
+      return {
+        title: title || "Untitled template",
+        subtitle: subtitle ? `${subtitle}` : "No category selected",
+        media,
+      };
+    },
   },
 });

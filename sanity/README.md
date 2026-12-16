@@ -51,13 +51,24 @@ Treat the deploy-hook URL like a password (anyone with it can trigger builds).
 
 ## Notes / limits
 
+- **Easy PNG/JPG uploads:** Managers can upload **PNG, JPG, or WebP** directly
+  in Studio (`https://quickcards.sanity.studio/`). At build time,
+  `scripts/fetch-sanity.mjs` automatically converts every upload to optimised
+  `.webp` (preserving aspect ratio, max 1440px).
+- **Auto photo-window cutouts:** When a template enables a **Photo Window** in
+  Studio's visual card designer and leaves *Custom Overlay PNG* empty, the build
+  automatically punches out the transparent `<id>-overlay.webp` frame from the
+  background artwork.
+- **Visual Card Designer & SEO:** In Studio, Tab 2 lets managers drag/drop text
+  lines & photo frames directly on top of the uploaded PNG; Tab 3 holds custom
+  SEO Title, SEO Meta Description, Page Description, and Search/SEO Tags.
+- **Seeding all local templates:** From `studio/`, run
+  `npx sanity exec scripts/seed-with-cli.mjs --with-user-token` (resumable;
+  skips templates already in Sanity).
 - Deleting a document in Sanity does **not** delete the local-JSON entry;
   removal still needs a code change. Sanity is additive/replacing.
 - Ad-banner templates are generated each build; extra ad templates added
   in Sanity are preserved (the generator only replaces its own IDs).
-- Background images: WebP at layout size (portrait 900×1200, square
-  1080×1080, landscape 1280×720). Overlay (optional) is transparent PNG/WebP
-  frame art drawn over the user's photo.
 - Free plan (checked Dec 2026, verify at sanity.io/pricing): 20 seats,
   10,000 documents, 2 public datasets, 250k API + 1M CDN requests/month,
   100 GB assets/bandwidth. Build-time-only usage is a tiny fraction.

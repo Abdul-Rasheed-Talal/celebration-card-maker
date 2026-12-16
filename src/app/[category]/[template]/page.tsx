@@ -39,11 +39,15 @@ export async function generateMetadata({
   const { category, template: id } = await params;
   const card = await getTemplate(category, id);
   if (!card) return {};
-  const title = `${card.title} — Free Personalised Template | ${SITE_NAME}`;
-  const description = `Personalise ${card.title} online for free. Add your own name, message, font style${card.photoWindow ? ", and photo" : ""}, then download in 1080×1440 HD with no watermark.`;
+  const title = card.seoTitle || `${card.title} — Free Personalised Template | ${SITE_NAME}`;
+  const description =
+    card.seoDescription ||
+    card.description ||
+    `Personalise ${card.title} online for free. Add your own name, message, font style${card.photoWindow ? ", and photo" : ""}, then download in 1080×1440 HD with no watermark.`;
   return {
     title: { absolute: title },
     description,
+    keywords: card.tags && card.tags.length > 0 ? card.tags : undefined,
     alternates: { canonical: `/${category}/${id}/` },
     openGraph: {
       title,
@@ -85,7 +89,11 @@ export default async function TemplatePage({
           "@context": "https://schema.org",
           "@type": "CreativeWork",
           name: template.title,
-          description: `Free ${category.event.toLowerCase()} greeting card template you can personalise and download in HD.`,
+          description:
+            template.seoDescription ||
+            template.description ||
+            `Free ${category.event.toLowerCase()} greeting card template you can personalise and download in HD.`,
+          keywords: template.tags && template.tags.length > 0 ? template.tags.join(", ") : undefined,
           image: `${siteUrl}${template.background}`,
           url: `${siteUrl}/${category.slug}/${template.id}/`,
           isAccessibleForFree: true,
@@ -127,14 +135,25 @@ export default async function TemplatePage({
             <p className="eyebrow">{category.name}</p>
             <h1>{template.title}</h1>
             <p>
-              Personalise this free {category.event.toLowerCase()} card directly in your browser.
-              Customise the headline, recipient name, personal message, typography style
-              {template.photoWindow
-                ? ", and fit your own photo smoothly inside the framed window"
-                : " — no photo required"}
-              . Download an unwatermarked 1080×1440 HD image ready for WhatsApp, email, or home
-              printing.
+              {template.description || (
+                <>
+                  Personalise this free {category.event.toLowerCase()} card directly in your browser.
+                  Customise the headline, recipient name, personal message, typography style
+                  {template.photoWindow
+                    ? ", and fit your own photo smoothly inside the framed window"
+                    : " — no photo required"}
+                  . Download an unwatermarked 1080×1440 HD image ready for WhatsApp, email, or home
+                  printing.
+                </>
+              )}
             </p>
+            {template.tags && template.tags.length > 0 ? (
+              <ul className="template-tags" aria-label="Template tags">
+                {template.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            ) : null}
 
             <ul className="template-specs">
               <li>
