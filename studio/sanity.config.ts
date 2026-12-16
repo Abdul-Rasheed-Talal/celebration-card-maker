@@ -1,10 +1,12 @@
 import { defineConfig } from "sanity";
 import { structureTool, type StructureBuilder } from "sanity/structure";
+import { UploadGuidePane } from "./components/UploadGuidePane";
 import { schemaTypes } from "./schemas";
 
 /**
  * QuickCards Studio — the admin panel for managing templates & categories.
  * Organized sidebar:
+ *  - How to Upload Templates (built-in beginner guide)
  *  - All Card Templates
  *  - Templates by Category (drill into any of the 34 occasions)
  *  - Card Categories (SEO, intro, FAQs)
@@ -13,6 +15,11 @@ const structure = (S: StructureBuilder) =>
   S.list()
     .title("QuickCards CMS")
     .items([
+      S.listItem()
+        .id("upload-guide")
+        .title("📖 How to Upload Templates (Guide)")
+        .child(S.component(UploadGuidePane).title("How to Upload Templates")),
+      S.divider(),
       S.documentTypeListItem("template").title("All Card Templates"),
       S.listItem()
         .title("Templates by Category")
