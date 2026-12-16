@@ -174,21 +174,24 @@ summary {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 40px;
-  padding: 6px 12px;
+  min-height: 38px;
+  padding: 6px 11px;
   border: 0;
   border-radius: 9px;
   background: transparent;
   color: var(--ink-soft);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background 140ms ease, color 140ms ease;
 }
@@ -259,13 +262,17 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
+.button.header-cta,
 .header-cta {
   display: none;
-  min-height: 40px;
+  min-height: 38px;
   padding: 8px 16px;
   font-size: 13.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .mobile-menu-btn {
@@ -3362,6 +3369,7 @@ summary {
     display: flex;
   }
 
+  .button.header-cta,
   .header-cta {
     display: inline-flex;
   }

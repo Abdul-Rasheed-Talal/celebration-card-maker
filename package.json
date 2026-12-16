@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/fetch-sanity.mjs && node scripts/generate-ad-templates.mjs",
+    "prebuild": "node scripts/fetch-sanity.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

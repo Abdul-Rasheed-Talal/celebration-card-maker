@@ -138,6 +138,10 @@ const OCCASION_SAMPLES: Record<string, SamplePreview> = {
     photoSrc: "/samples/birthday.webp",
     values: {},
   },
+  "ad-banner-maker": {
+    photoSrc: "/samples/product-ad.webp",
+    values: {},
+  },
 };
 
 export function getSamplePreview(template: CardTemplate): SamplePreview {

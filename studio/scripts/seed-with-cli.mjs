@@ -123,6 +123,8 @@ async function main() {
     await readFile(path.join(ROOT, "data", "templates-catalog.json"), "utf8"),
   );
 
+  const forceCat = process.env.SEED_FORCE_CATEGORY?.trim();
+
   // Check which templates already exist in Sanity (with a background image) so we skip them
   const existingIds = new Set(
     await client.fetch(`*[_type == "template" && defined(background.asset)]._id`),
@@ -130,7 +132,8 @@ async function main() {
 
   const missing = [];
   for (const t of allTemplates) {
-    if (existingIds.has(`template-${t.id}`)) continue;
+    if (forceCat && t.category !== forceCat) continue;
+    if (!forceCat && existingIds.has(`template-${t.id}`)) continue;
     const bgPath = path.join(ROOT, "public", t.background.replace(/^[/\\]/, ""));
     if (!(await stat(bgPath).catch(() => null))) {
       console.warn(`[seed] skipping ${t.id}: missing local file ${bgPath}`);

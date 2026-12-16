@@ -6,14 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { OCCASION_GROUPS } from "@/lib/site";
 import type { NavCategory } from "@/lib/types";
 
-const TOP_QUICK_SLUGS = [
-  "birthday-cards",
-  "anniversary-cards",
-  "wedding-cards",
-  "eid-cards",
-  "thank-you-cards",
-];
-
 export default function Header({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,9 +13,6 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
-  const quickCategories = TOP_QUICK_SLUGS.map((slug) => bySlug.get(slug)).filter(
-    (c): c is NavCategory => Boolean(c),
-  );
 
   useEffect(() => {
     const handleOutside = (event: MouseEvent) => {
@@ -119,17 +108,6 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               Invitations
             </Link>
 
-            {quickCategories.slice(0, 3).map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/${cat.slug}`}
-                className={`nav-link ${pathname === `/${cat.slug}` ? "nav-active" : ""}`}
-                onClick={closeMenus}
-              >
-                {cat.event}
-              </Link>
-            ))}
-
             <Link
               href="/ad-banner-maker"
               className={`nav-link ${pathname.startsWith("/ad-banner-maker") ? "nav-active" : ""}`}
@@ -165,7 +143,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
 
           <div className="header-actions">
             <Link className="button button-primary header-cta" href="/editor/birthday-ornate-floral-frame-01" onClick={closeMenus}>
-              Open Card Editor
+              Create Card
             </Link>
             <button
               type="button"
