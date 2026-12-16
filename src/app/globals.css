@@ -3816,8 +3816,8 @@ summary {
 
 [data-event] .hero {
   position: relative;
-  padding-top: 46px;
-  padding-bottom: 112px;
+  padding-top: 52px;
+  padding-bottom: 162px;
   background:
     radial-gradient(ellipse at 20% 0%, rgb(194 152 59 / 14%), transparent 55%),
     radial-gradient(ellipse at 85% 20%, var(--event-tint), transparent 62%),
@@ -3825,9 +3825,23 @@ summary {
 }
 [data-event="christmas"] .hero {
   background:
-    radial-gradient(ellipse at 18% 0%, rgb(166 28 28 / 11%), transparent 48%),
-    radial-gradient(ellipse at 82% 8%, rgb(212 155 39 / 14%), transparent 50%),
-    linear-gradient(180deg, #ddeaf6 0%, #eef4f9 46%, #f9f3eb 100%);
+    radial-gradient(ellipse at 18% 0%, rgb(166 28 28 / 9%), transparent 46%),
+    radial-gradient(ellipse at 82% 8%, rgb(212 155 39 / 13%), transparent 48%),
+    linear-gradient(180deg, #d8e8f5 0%, #ecf3f9 44%, #f8f4ee 100%);
+}
+[data-event] .hero-trust {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 18px;
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgb(22 36 32 / 5%);
+  color: var(--ink-soft);
 }
 [data-event="new-year"] .hero {
   background:
@@ -4378,8 +4392,8 @@ summary {
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(68px, 18vw, 118px);
-  opacity: 0.92;
+  height: clamp(64px, 14vw, 108px);
+  opacity: 0.86;
   pointer-events: none;
 }
 .hero-scene-bottom {
@@ -4387,8 +4401,8 @@ summary {
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(110px, 24vw, 195px);
-  opacity: 0.94;
+  height: clamp(104px, 13vw, 148px);
+  opacity: 0.78;
   pointer-events: none;
 }
 .hero-scene-top svg,
@@ -4403,24 +4417,29 @@ summary {
   width: 100%;
   height: 100%;
 }
-.hero-grid { position: relative; z-index: 1; }
+.hero-grid { position: relative; z-index: 2; }
 [data-event] .hero-deck-caption {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgb(255 253 248 / 82%);
-  backdrop-filter: blur(6px);
+  background: rgb(255 253 248 / 88%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgb(22 36 32 / 6%);
 }
 .hero-scene-compact { display: none; }
 @media (max-width: 959px) {
+  [data-event] .hero {
+    padding-top: 40px;
+    padding-bottom: 118px;
+  }
   .hero-scene-wide { display: none; }
   .hero-scene-compact {
     display: block;
-    height: clamp(92px, 28vw, 152px);
-    opacity: 0.96;
+    height: clamp(78px, 22vw, 108px);
+    opacity: 0.78;
   }
   .hero-scene-top {
-    height: clamp(54px, 16vw, 88px);
+    height: clamp(50px, 14vw, 80px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

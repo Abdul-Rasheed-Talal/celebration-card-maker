@@ -244,35 +244,40 @@ function PineTree({
   x,
   y,
   s,
-  tone = "#166534",
+  tone = "#1e5641",
   snow = true,
+  star = true,
 }: {
   x: number;
   y: number;
   s: number;
   tone?: string;
   snow?: boolean;
+  star?: boolean;
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x="-5" y="-16" width="10" height="16" rx="2" fill="#6b4226" />
-      <polygon points="0,-126 -34,-62 34,-62" fill={tone} />
-      <polygon points="0,-100 -44,-34 44,-34" fill={tone} opacity="0.93" />
-      <polygon points="0,-72 -52,-8 52,-8" fill={tone} opacity="0.88" />
+      <ellipse cx="0" cy="1" rx="44" ry="5" fill="#162420" opacity="0.09" />
+      <rect x="-5" y="-16" width="10" height="16" rx="2.5" fill="#6b4b35" />
+      <polygon points="0,-118 -31,-58 31,-58" fill={tone} />
+      <polygon points="0,-94 -41,-32 41,-32" fill={tone} opacity="0.94" />
+      <polygon points="0,-68 -48,-8 48,-8" fill={tone} opacity="0.88" />
       {snow ? (
         <>
-          <path d="M 0 -126 L -15 -98 Q -5 -90 0 -96 Q 6 -90 15 -98 Z" fill="#f0f7fd" opacity="0.92" />
-          <path d="M -22 -64 Q -10 -56 0 -64 Q 10 -56 22 -64 L 28 -54 Q 12 -46 0 -54 Q -12 -46 -28 -54 Z" fill="#f0f7fd" opacity="0.75" />
+          <path d="M 0 -118 L -14 -92 Q -4 -85 0 -90 Q 5 -85 14 -92 Z" fill="#f5f9fd" opacity="0.92" />
+          <path d="M -21 -60 Q -10 -52 0 -60 Q 10 -52 21 -60 L 26 -50 Q 11 -42 0 -50 Q -11 -42 -26 -50 Z" fill="#f5f9fd" opacity="0.72" />
         </>
       ) : null}
-      <circle cx="-16" cy="-52" r="4.2" fill="#e5b34c" />
-      <circle cx="15" cy="-38" r="4.2" fill="#dc2626" />
-      <circle cx="3" cy="-78" r="3.8" fill="#fde68a" />
-      <circle cx="-22" cy="-24" r="3.8" fill="#dc2626" />
-      <polygon
-        points="0,-140 3.8,-130 13.5,-130 5.8,-124 8.6,-114 0,-120 -8.6,-114 -5.8,-124 -13.5,-130 -3.8,-130"
-        fill="#f4d484"
-      />
+      <circle cx="-15" cy="-48" r="3.4" fill="#dfb459" />
+      <circle cx="14" cy="-36" r="3.4" fill="#b42834" />
+      <circle cx="3" cy="-74" r="3" fill="#f6dfa0" />
+      <circle cx="-20" cy="-22" r="3.2" fill="#b42834" />
+      {star ? (
+        <polygon
+          points="0,-131 3.2,-122 11.5,-122 4.8,-117 7.2,-109 0,-114 -7.2,-109 -4.8,-117 -11.5,-122 -3.2,-122"
+          fill="#dfb459"
+        />
+      ) : null}
     </g>
   );
 }
@@ -292,13 +297,13 @@ function Gift({
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx="0" cy="2" rx="30" ry="5" fill="#162420" opacity="0.12" />
-      <rect x="-26" y="-34" width="52" height="34" rx="5" fill={body} />
-      <rect x="-29" y="-44" width="58" height="12" rx="4" fill={body} />
-      <rect x="-29" y="-44" width="58" height="12" rx="4" fill="#ffffff" opacity="0.12" />
-      <rect x="-5" y="-44" width="10" height="44" fill={ribbon} />
-      <ellipse cx="-11" cy="-52" rx="11" ry="6" fill="none" stroke={ribbon} strokeWidth="4" transform="rotate(-24 -11 -52)" />
-      <ellipse cx="11" cy="-52" rx="11" ry="6" fill="none" stroke={ribbon} strokeWidth="4" transform="rotate(24 11 -52)" />
+      <ellipse cx="0" cy="2" rx="28" ry="4.5" fill="#162420" opacity="0.1" />
+      <rect x="-24" y="-32" width="48" height="32" rx="5" fill={body} />
+      <rect x="-27" y="-41" width="54" height="11" rx="4" fill={body} />
+      <rect x="-27" y="-41" width="54" height="11" rx="4" fill="#ffffff" opacity="0.14" />
+      <rect x="-4.5" y="-41" width="9" height="41" fill={ribbon} />
+      <ellipse cx="-10" cy="-48" rx="10" ry="5.5" fill="none" stroke={ribbon} strokeWidth="3.5" transform="rotate(-22 -10 -48)" />
+      <ellipse cx="10" cy="-48" rx="10" ry="5.5" fill="none" stroke={ribbon} strokeWidth="3.5" transform="rotate(22 10 -48)" />
     </g>
   );
 }
@@ -306,25 +311,69 @@ function Gift({
 function Santa({ x, y, s }: { x: number; y: number; s: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx="0" cy="2" rx="36" ry="6" fill="#162420" opacity="0.14" />
-      <path d="M-34 0 C-36 -44 -22 -66 0 -66 C22 -66 36 -44 34 0 Z" fill="#b91c1c" />
-      <rect x="-34" y="-16" width="68" height="10" fill="#1f2937" />
-      <rect x="-8" y="-15" width="16" height="8" rx="2" fill="none" stroke="#f4d484" strokeWidth="3" />
-      <rect x="-4" y="-66" width="8" height="50" fill="#fff7ea" />
-      <path d="M-30 -52 C-48 -44 -54 -30 -50 -18" fill="none" stroke="#b91c1c" strokeWidth="13" strokeLinecap="round" />
-      <path d="M30 -54 C46 -62 52 -74 48 -86" fill="none" stroke="#b91c1c" strokeWidth="13" strokeLinecap="round" />
-      <circle cx="-50" cy="-16" r="8" fill="#f2c9a4" />
-      <circle cx="48" cy="-88" r="8" fill="#f2c9a4" />
-      <circle cx="0" cy="-84" r="21" fill="#f2c9a4" />
-      <path d="M-21 -82 C-24 -52 -12 -40 0 -40 C12 -40 24 -52 21 -82 C14 -70 -14 -70 -21 -82 Z" fill="#ffffff" />
-      <circle cx="-7" cy="-88" r="2.6" fill="#1f2937" />
-      <circle cx="7" cy="-88" r="2.6" fill="#1f2937" />
-      <circle cx="0" cy="-80" r="4" fill="#e88f7a" />
-      <circle cx="-13" cy="-79" r="4.5" fill="#f3a68f" opacity="0.8" />
-      <circle cx="13" cy="-79" r="4.5" fill="#f3a68f" opacity="0.8" />
-      <path d="M-22 -96 C-10 -122 18 -126 30 -112 C36 -104 30 -96 22 -98 L-22 -98 Z" fill="#b91c1c" />
-      <rect x="-23" y="-102" width="46" height="10" rx="5" fill="#ffffff" />
-      <circle cx="31" cy="-110" r="8" fill="#ffffff" />
+      {/* Soft ground snow shadow */}
+      <ellipse cx="0" cy="2" rx="34" ry="5.5" fill="#162420" opacity="0.12" />
+      {/* Boots */}
+      <ellipse cx="-12" cy="-2" rx="9" ry="5" fill="#262930" />
+      <ellipse cx="12" cy="-2" rx="9" ry="5" fill="#262930" />
+      {/* Cozy draped sleeves seamlessly attached to shoulders */}
+      <path d="M-22 -52 C-38 -48 -46 -36 -43 -22 C-41 -17 -33 -17 -31 -22 C-33 -31 -28 -38 -18 -41 Z" fill="#9e202b" />
+      <path d="M22 -54 C36 -60 44 -71 42 -82 C40 -87 32 -86 30 -81 C31 -73 26 -66 17 -62 Z" fill="#9e202b" />
+      {/* Plush white sleeve cuffs & warm crimson mittens */}
+      <ellipse cx="-37" cy="-20" rx="7.5" ry="4.5" fill="#fffdf9" transform="rotate(-14 -37 -20)" />
+      <circle cx="-39" cy="-14" r="6.5" fill="#7c1d24" />
+      <ellipse cx="36" cy="-83" rx="7.5" ry="4.5" fill="#fffdf9" transform="rotate(20 36 -83)" />
+      <circle cx="38" cy="-90" r="6.5" fill="#7c1d24" />
+      {/* Tailored coat body */}
+      <path d="M-30 -6 C-33 -42 -21 -64 0 -64 C21 -64 33 -42 30 -6 Z" fill="#b42834" />
+      {/* Plush white coat hem & center fur trim */}
+      <rect x="-31" y="-11" width="62" height="8" rx="4" fill="#fffdf9" />
+      <rect x="-4" y="-62" width="8" height="52" rx="3" fill="#fffdf9" />
+      {/* Belt & antique gold buckle */}
+      <rect x="-30" y="-23" width="60" height="8.5" rx="2" fill="#252a32" />
+      <rect x="-7.5" y="-22" width="15" height="6.5" rx="2" fill="none" stroke="#dfb459" strokeWidth="2.6" />
+      {/* Warm face */}
+      <circle cx="0" cy="-79" r="18.5" fill="#f3cfb0" />
+      {/* Soft rosy cheeks */}
+      <ellipse cx="-10.5" cy="-75" rx="4" ry="2.6" fill="#e59784" opacity="0.65" />
+      <ellipse cx="10.5" cy="-75" rx="4" ry="2.6" fill="#e59784" opacity="0.65" />
+      {/* Full cozy scalloped beard & moustache */}
+      <path d="M-19 -77 C-22 -52 -11 -40 0 -39 C11 -40 22 -52 19 -77 C12 -68 -12 -68 -19 -77 Z" fill="#fffdf9" />
+      <path d="M-12 -72 C-7 -76 -2 -74 0 -71 C2 -74 7 -76 12 -72 C8 -67 3 -67 0 -69 C-3 -67 -8 -67 -12 -72 Z" fill="#f6f7f9" />
+      {/* Kind twinkling eyes & button nose */}
+      <circle cx="-6" cy="-83" r="2.1" fill="#242933" />
+      <circle cx="6" cy="-83" r="2.1" fill="#242933" />
+      <circle cx="-5.3" cy="-83.7" r="0.7" fill="#ffffff" />
+      <circle cx="6.7" cy="-83.7" r="0.7" fill="#ffffff" />
+      <ellipse cx="0" cy="-76.5" rx="3.4" ry="2.6" fill="#de8b76" />
+      {/* Cozy tilted Santa cap with soft brim & fluffy pom-pom */}
+      <path d="M-19 -90 C-10 -114 14 -117 26 -104 C31 -98 25 -91 18 -92 L-19 -92 Z" fill="#b42834" />
+      <rect x="-21" y="-96" width="42" height="9" rx="4.5" fill="#fffdf9" />
+      <circle cx="27" cy="-103" r="7" fill="#fffdf9" />
+    </g>
+  );
+}
+
+function DistantSleigh({ x, y, s = 0.7 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="#607b94" opacity="0.22">
+      {/* Subtle sleigh silhouette gliding across winter sky */}
+      <path d="M0 16 Q16 20 34 14 L32 8 Q20 12 4 8 Z" />
+      <path d="M4 18 L34 18 Q40 18 42 13" fill="none" stroke="#607b94" strokeWidth="2" strokeLinecap="round" />
+      <path d="M36 12 L58 10" stroke="#607b94" strokeWidth="1" opacity="0.7" />
+      {/* Two graceful reindeer silhouettes */}
+      <g transform="translate(56 6)">
+        <ellipse cx="8" cy="4" rx="7" ry="3.2" />
+        <path d="M13 2 L17 -4 L20 -3" stroke="#607b94" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        <path d="M16 -4 L15 -9 M16 -4 L19 -8" stroke="#607b94" strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M3 6 L1 12 M11 6 L14 12" stroke="#607b94" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+      <g transform="translate(82 3)">
+        <ellipse cx="8" cy="4" rx="7" ry="3.2" />
+        <path d="M13 2 L17 -4 L20 -3" stroke="#607b94" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        <path d="M16 -4 L15 -9 M16 -4 L19 -8" stroke="#607b94" strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M3 6 L1 12 M11 6 L14 12" stroke="#607b94" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
     </g>
   );
 }
@@ -465,7 +514,8 @@ function TopAtmosphereScene({ eventId }: { eventId: string }) {
     case "christmas":
       return (
         <svg viewBox="0 0 1280 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-          <FairyLightSwag colors={["#c92a2a", "#e5b34c", "#166534", "#f59e0b"]} />
+          <FairyLightSwag colors={["#b42834", "#dfb459", "#1e5641", "#e5a93c"]} />
+          <DistantSleigh x={980} y={56} s={0.85} />
         </svg>
       );
     case "new-year":
@@ -537,19 +587,29 @@ function BottomHorizonWide({ eventId }: { eventId: string }) {
   switch (eventId) {
     case "christmas":
       return (
-        <svg viewBox="0 0 1280 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <svg viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          {/* Soft misty distant hills & alpine silhouettes for atmospheric depth */}
+          <path d="M 0 190 L 0 144 Q 260 110 560 150 Q 920 176 1440 132 L 1440 190 Z" fill="#cfe2f2" opacity="0.45" />
+          <g fill="#7fa3bc" opacity="0.2">
+            <polygon points="320,162 292,118 348,118" />
+            <polygon points="364,168 342,130 386,130" />
+            <polygon points="1080,166 1054,122 1106,122" />
+            <polygon points="1126,162 1104,128 1148,128" />
+          </g>
           {/* Soft winter snowdrifts grounding the scene */}
-          <path d="M 0 230 L 0 194 Q 240 162 520 198 Q 860 226 1280 182 L 1280 230 Z" fill="#ffffff" opacity="0.82" />
-          <path d="M 0 230 L 0 208 Q 360 188 740 208 Q 1040 222 1280 198 L 1280 230 Z" fill="#eaf3fb" opacity="0.72" />
-          <PineTree x={64} y={222} s={1.25} />
-          <PineTree x={136} y={224} s={0.86} tone="#15803d" />
-          <Santa x={212} y={220} s={0.96} />
-          <Gift x={294} y={224} s={0.86} body="#b91c1c" ribbon="#f4d484" />
-          <Gift x={352} y={224} s={0.66} body="#166534" ribbon="#f4d484" />
-          <PineTree x={1216} y={222} s={1.2} />
-          <PineTree x={1142} y={224} s={0.84} tone="#15803d" />
-          <Gift x={1068} y={224} s={0.82} body="#a61c1c" ribbon="#ffffff" />
-          <Gift x={1016} y={224} s={0.64} body="#d49b27" ribbon="#b91c1c" />
+          <path d="M 0 190 L 0 158 Q 300 132 640 162 Q 1020 184 1440 148 L 1440 190 Z" fill="#ffffff" opacity="0.88" />
+          <path d="M 0 190 L 0 172 Q 420 156 840 174 Q 1160 184 1440 164 L 1440 190 Z" fill="#edf5fc" opacity="0.78" />
+          {/* Left alpine vignette: snow-dusted pines + cozy Santa + gifts (all comfortably below top margin) */}
+          <PineTree x={68} y={182} s={0.96} tone="#1b543f" />
+          <PineTree x={136} y={184} s={0.72} tone="#286e54" star={false} />
+          <Santa x={208} y={182} s={0.82} />
+          <Gift x={278} y={184} s={0.72} body="#b42834" ribbon="#dfb459" />
+          <Gift x={328} y={184} s={0.56} body="#1e5641" ribbon="#dfb459" />
+          {/* Right alpine vignette: balanced pines & gifts */}
+          <PineTree x={1372} y={182} s={0.94} tone="#1b543f" />
+          <PineTree x={1302} y={184} s={0.7} tone="#286e54" star={false} />
+          <Gift x={1232} y={184} s={0.72} body="#9e202b" ribbon="#fffdf9" />
+          <Gift x={1182} y={184} s={0.56} body="#d4a038" ribbon="#9e202b" />
         </svg>
       );
     case "new-year":
@@ -660,13 +720,13 @@ function BottomHorizonCompact({ eventId }: { eventId: string }) {
     case "christmas":
       return (
         <svg viewBox={vb} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <path d="M 0 165 L 0 134 Q 180 112 340 138 Q 500 156 640 128 L 640 165 Z" fill="#ffffff" opacity="0.88" />
-          <PineTree x={54} y={158} s={0.96} />
-          <Santa x={136} y={156} s={0.82} />
-          <Gift x={218} y={158} s={0.72} body="#b91c1c" ribbon="#f4d484" />
-          <Gift x={442} y={158} s={0.68} body="#166534" ribbon="#f4d484" />
-          <Gift x={500} y={158} s={0.76} body="#a61c1c" ribbon="#ffffff" />
-          <PineTree x={584} y={158} s={0.92} tone="#15803d" />
+          <path d="M 0 165 L 0 130 Q 180 112 340 136 Q 500 152 640 126 L 640 165 Z" fill="#ffffff" opacity="0.9" />
+          <PineTree x={52} y={158} s={0.78} tone="#1b543f" />
+          <Santa x={126} y={156} s={0.68} />
+          <Gift x={194} y={158} s={0.58} body="#b42834" ribbon="#dfb459" />
+          <Gift x={462} y={158} s={0.56} body="#1e5641" ribbon="#dfb459" />
+          <Gift x={514} y={158} s={0.64} body="#9e202b" ribbon="#fffdf9" />
+          <PineTree x={586} y={158} s={0.76} tone="#286e54" />
         </svg>
       );
     case "new-year":
