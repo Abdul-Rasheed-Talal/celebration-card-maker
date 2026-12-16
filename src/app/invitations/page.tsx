@@ -12,22 +12,49 @@ export const metadata: Metadata = {
   title: "Free Online Invitation Card Maker — Wedding, Dholki, Mehndi & Birthday",
   description:
     "Create luxury ready-made digital invitations for Wedding, Nikah, Walima, Dholki, Mehndi, Birthday Party, Engagement, Baby Shower & Eid Iftar. Edit Event Title, Date, Time, Venue & RSVP — free HD download.",
-  alternates: { canonical: "/invitations" },
+  alternates: { canonical: "/invitations/" },
+  openGraph: {
+    title: "Free Online Invitation Card Maker — Wedding, Dholki, Mehndi & Birthday",
+    description:
+      "Design free luxury invitations with Mughal arches, marigold garlands, and editable Date, Time, Venue & RSVP.",
+    url: "/invitations/",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "QuickCard free invitation card maker" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Online Invitation Card Maker | QuickCard",
+    description: "Create luxury Wedding, Dholki, Mehndi & Birthday invitations free with no watermark.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default async function InvitationsHubPage() {
   const categories = await getCategories();
-  const inviteCategories = INVITATION_SLUGS.map((slug) =>
-    categories.find((c) => c.slug === slug),
-  ).filter((c): c is NonNullable<typeof c> => Boolean(c));
-
-  const groups = await Promise.all(
-    inviteCategories.map(async (category) => ({
-      category: { slug: category.slug, name: category.name, event: category.event },
+  const knownInviteSet = new Set(INVITATION_SLUGS);
+  const allWithTemplates = await Promise.all(
+    categories.map(async (category) => ({
+      category,
       templates: await getTemplates(category.slug),
     })),
   );
 
+  // Automatically include all invitation categories (existing or newly added in Sanity)
+  // plus any template marked isInvitation: true in another category.
+  const groups = allWithTemplates
+    .map(({ category, templates }) => {
+      const isInviteCat =
+        knownInviteSet.has(category.slug) || category.slug.endsWith("-invitations");
+      const inviteTemplates = isInviteCat
+        ? templates
+        : templates.filter((t) => t.isInvitation === true);
+      return {
+        category: { slug: category.slug, name: category.name, event: category.event },
+        templates: inviteTemplates,
+      };
+    })
+    .filter((g) => g.templates.length > 0);
+
+  const inviteCategories = groups.map((g) => g.category);
   const totalInvites = groups.reduce((sum, g) => sum + g.templates.length, 0);
   const siteUrl = getSiteUrl();
 
@@ -40,8 +67,18 @@ export default async function InvitationsHubPage() {
           name: "Free Online Event Invitation Card Maker",
           description:
             "Luxury ready-made digital invitations for Wedding, Nikah, Dholki, Mehndi, Birthday, Engagement, Baby Shower, and Eid Iftar.",
-          url: `${siteUrl}/invitations`,
-          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
+          url: `${siteUrl}/invitations/`,
+          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${siteUrl}/` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Invitation Cards", item: `${siteUrl}/invitations/` },
+          ],
         }}
       />
       <JsonLd
@@ -54,7 +91,7 @@ export default async function InvitationsHubPage() {
             "@type": "ListItem",
             position: idx + 1,
             name: cat.name,
-            url: `${siteUrl}/${cat.slug}`,
+            url: `${siteUrl}/${cat.slug}/`,
           })),
         }}
       />

@@ -4,14 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-sanity.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "make:overlays": "node scripts/make-overlays.mjs",
     "generate:cards": "node scripts/generate-card-templates.mjs",
-    "import:sample-templates": "python scripts/import-sample-templates.py"
+    "import:sample-templates": "python scripts/import-sample-templates.py",
+    "sanity:fetch": "node scripts/fetch-sanity.mjs",
+    "sanity:seed": "node scripts/seed-sanity.mjs",
+    "test:sanity": "node scripts/sanity.test.mjs"
   },
   "dependencies": {
+    "canvas-confetti": "^1.9.4",
     "html-to-image": "^1.11.13",
     "next": "16.5.0",
     "react": "19.3.1",
@@ -19,6 +24,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

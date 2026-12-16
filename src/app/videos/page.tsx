@@ -10,7 +10,20 @@ export const metadata: Metadata = {
   title: "Free Animated Video Greeting Cards for Every Occasion — Share via Link",
   description:
     "Create free animated video greeting cards across all 25 occasions — Birthday, Wedding, Eid, Ramadan, Diwali, Christmas, Anniversary, Graduation, Thank You, and more. Share via a playable link or download as video.",
-  alternates: { canonical: "/videos" },
+  alternates: { canonical: "/videos/" },
+  openGraph: {
+    title: "Free Animated Video Greeting Cards | QuickCard",
+    description:
+      "Make multi-slide photo reel greeting cards with music, transitions & effects — share via link or export HD video free.",
+    url: "/videos/",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "QuickCard animated video greeting cards" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Animated Video Greeting Cards | QuickCard",
+    description: "Create animated photo reel greeting cards with music and share via WhatsApp.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function VideosGalleryPage() {
@@ -22,8 +35,18 @@ export default function VideosGalleryPage() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Free Animated Video Greeting Cards",
-          url: `${siteUrl}/videos`,
-          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
+          url: `${siteUrl}/videos/`,
+          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${siteUrl}/` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Animated Video Cards", item: `${siteUrl}/videos/` },
+          ],
         }}
       />
       <JsonLd
@@ -36,7 +59,7 @@ export default function VideosGalleryPage() {
             "@type": "ListItem",
             position: index + 1,
             name: t.title,
-            url: `${siteUrl}/video-editor/${t.id}`,
+            url: `${siteUrl}/video-editor/${t.id}/`,
           })),
         }}
       />
@@ -77,7 +100,7 @@ export default function VideosGalleryPage() {
         </ol>
         <div style={{ marginTop: 24 }}>
           <Link className="button button-secondary" href="/">
-            Explore 500+ Photo &amp; Printable Cards →
+            Explore 598+ Photo &amp; Printable Cards →
           </Link>
         </div>
       </section>

@@ -84,4 +84,8 @@ export type CardTemplate = {
   photo: PhotoArea;
   photoWindow: PhotoWindow | null;
   alt: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  description?: string;
+  tags?: string[];
 };

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Greeting Card Wording & Message Guides",
   description:
     "Original, heartfelt ideas for what to write in birthday, wedding, Eid, Christmas, anniversary, thank you, and sympathy cards.",
-  alternates: { canonical: "/guides" },
+  alternates: { canonical: "/guides/" },
 };
 
 export default async function GuidesIndexPage() {

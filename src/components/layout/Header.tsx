@@ -6,14 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { OCCASION_GROUPS } from "@/lib/site";
 import type { NavCategory } from "@/lib/types";
 
-const TOP_QUICK_SLUGS = [
-  "birthday-cards",
-  "anniversary-cards",
-  "wedding-cards",
-  "eid-cards",
-  "thank-you-cards",
-];
-
 export default function Header({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,9 +13,14 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
-  const quickCategories = TOP_QUICK_SLUGS.map((slug) => bySlug.get(slug)).filter(
-    (c): c is NavCategory => Boolean(c),
-  );
+  const groupedSlugs = new Set(OCCASION_GROUPS.flatMap((g) => g.slugs));
+  const extraCategories = categories.filter((c) => !groupedSlugs.has(c.slug));
+  const navGroups = [
+    ...OCCASION_GROUPS.filter((g) => g.key !== "all"),
+    ...(extraCategories.length > 0
+      ? [{ key: "more" as const, label: "More Occasions", slugs: extraCategories.map((c) => c.slug) }]
+      : []),
+  ];
 
   useEffect(() => {
     const handleOutside = (event: MouseEvent) => {
@@ -84,7 +81,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               {menuOpen ? (
                 <div className="mega-menu" role="region" aria-label="Browse all card occasions">
                   <div className="mega-menu-grid">
-                    {OCCASION_GROUPS.filter((g) => g.key !== "all").map((group) => (
+                    {navGroups.map((group) => (
                       <div key={group.key} className="mega-col">
                         <p className="mega-col-title">{group.label}</p>
                         <ul>
@@ -119,16 +116,13 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               Invitations
             </Link>
 
-            {quickCategories.slice(0, 4).map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/${cat.slug}`}
-                className={`nav-link ${pathname === `/${cat.slug}` ? "nav-active" : ""}`}
-                onClick={closeMenus}
-              >
-                {cat.event}
-              </Link>
-            ))}
+            <Link
+              href="/ad-banner-maker"
+              className={`nav-link ${pathname.startsWith("/ad-banner-maker") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Ad Banners
+            </Link>
 
             <Link
               href="/videos"
@@ -136,6 +130,14 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               onClick={closeMenus}
             >
               Video Cards
+            </Link>
+
+            <Link
+              href="/sorry"
+              className={`nav-link ${pathname.startsWith("/sorry") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Sorry Card
             </Link>
 
             <Link
@@ -149,7 +151,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
 
           <div className="header-actions">
             <Link className="button button-primary header-cta" href="/editor/birthday-ornate-floral-frame-01" onClick={closeMenus}>
-              Open Card Editor
+              Create Card
             </Link>
             <button
               type="button"
@@ -187,7 +189,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               </button>
             </div>
             <div className="mobile-sheet-body">
-              {OCCASION_GROUPS.filter((g) => g.key !== "all").map((group) => (
+              {navGroups.map((group) => (
                 <div key={group.key} className="mobile-sheet-group">
                   <p className="mobile-sheet-group-title">{group.label}</p>
                   <div className="mobile-sheet-pills">
@@ -207,7 +209,9 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 <p className="mobile-sheet-group-title">Featured Tools &amp; Resources</p>
                 <div className="mobile-sheet-pills">
                   <Link href="/invitations" onClick={closeMenus}>All Invitation Cards</Link>
+                  <Link href="/ad-banner-maker" onClick={closeMenus}>Ad &amp; Product Banners</Link>
                   <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
+                  <Link href="/sorry" onClick={closeMenus}>Animated Sorry Card</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>
                   <Link href="/about" onClick={closeMenus}>About</Link>
                   <Link href="/contact" onClick={closeMenus}>Contact</Link>
