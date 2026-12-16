@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Terms of Use",
   description:
     "Terms of Use governing QuickCard's free online greeting card templates, editor, and downloadable images.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms/" },
 };
 
 export default function TermsPage() {

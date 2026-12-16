@@ -44,11 +44,11 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: `/${category}/${id}` },
+    alternates: { canonical: `/${category}/${id}/` },
     openGraph: {
       title,
       description,
-      url: `/${category}/${id}`,
+      url: `/${category}/${id}/`,
       images: [{ url: card.background, width: card.width, height: card.height, alt: card.title }],
     },
     twitter: {
@@ -90,6 +90,17 @@ export default async function TemplatePage({
           url: `${siteUrl}/${category.slug}/${template.id}/`,
           isAccessibleForFree: true,
           creator: { "@type": "Organization", name: SITE_NAME },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: category.name, item: `${siteUrl}/${category.slug}/` },
+            { "@type": "ListItem", position: 3, name: template.title, item: `${siteUrl}/${category.slug}/${template.id}/` },
+          ],
         }}
       />
 

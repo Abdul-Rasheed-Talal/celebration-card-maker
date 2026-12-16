@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Disclaimer",
   description:
     "General information, template usage, and third-party advertising disclaimer for QuickCard.",
-  alternates: { canonical: "/disclaimer" },
+  alternates: { canonical: "/disclaimer/" },
 };
 
 export default function DisclaimerPage() {

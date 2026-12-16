@@ -9,12 +9,18 @@ import PleaButtons from "./PleaButtons";
 import Celebration from "./Celebration";
 
 /**
- * Receiver shell for interactive cards (design §2.5). Generic machinery:
- * envelope → plea → celebration. Future plays swap payload/copy/theme.
+ * Receiver shell for interactive sorry cards:
+ * envelope (animated wax seal + flap) -> plea (dodging No + mood face) -> celebration (confetti).
  */
 export default function SorryExperience({ payload }: { payload: SorryPayload }) {
-  const theme = SORRY_THEMES[payload.t];
+  const theme = SORRY_THEMES[payload.t] ?? SORRY_THEMES.classic;
   const [stage, setStage] = useState<"envelope" | "plea" | "accepted">("envelope");
+  const [runKey, setRunKey] = useState(0);
+
+  const handleReplay = () => {
+    setRunKey((k) => k + 1);
+    setStage("envelope");
+  };
 
   return (
     <div
@@ -34,7 +40,7 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
           </svg>
         ))}
       </div>
-      <div className="ic-card">
+      <div className="ic-card" key={`${stage}-${runKey}`}>
         {stage === "envelope" ? (
           <Envelope
             theme={theme}
@@ -52,11 +58,11 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
             <PleaButtons theme={theme} onAccept={() => setStage("accepted")} />
           </div>
         ) : (
-          <Celebration theme={theme} payload={payload} />
+          <Celebration theme={theme} payload={payload} onReplay={handleReplay} />
         )}
       </div>
       <p className="ic-powered">
-        Made free with <Link href="/sorry">QuickCard Sorry Cards</Link>
+        Made free with <Link href="/sorry/">QuickCard Sorry Cards</Link>
       </p>
     </div>
   );

@@ -35,6 +35,10 @@ const SMILE =
   "M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-3.5-9a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zm7 0a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM12 18c2.4 0 4.4-1.3 5.4-3.2H6.6C7.6 16.7 9.6 18 12 18z";
 const ROSE =
   "M12 22c-.6 0-1-.4-1-1v-6.2c-2.9-.5-5-3-5-6C6 5.5 8.7 3 12 3s6 2.5 6 5.8c0 3-2.1 5.5-5 6V21c0 .6-.4 1-1 1zM9.5 8.8c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5S13.4 6.3 12 6.3 9.5 7.4 9.5 8.8z";
+const MOON =
+  "M19.5 14.5A8 8 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z";
+const SPARKLE =
+  "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z";
 
 export const SORRY_THEMES: Record<SorryThemeId, InteractiveTheme> = {
   classic: {
@@ -149,6 +153,62 @@ export const SORRY_THEMES: Record<SorryThemeId, InteractiveTheme> = {
     noLabels: ["No", "Really?", "Think again", "Last chance", "You can't catch me", "Okay fine, I accept"],
     celebrateHeadline: "Thank you, my love ❤️",
   },
+  midnight: {
+    id: "midnight",
+    name: "Midnight",
+    tagline: "Calm indigo & starlight, deep",
+    vars: {
+      "--ic-bg": "#e9edf7",
+      "--ic-card": "#ffffff",
+      "--ic-ink": "#18213a",
+      "--ic-accent": "#283c78",
+      "--ic-accent-dark": "#1b2a57",
+      "--ic-gold": "#d4a441",
+      "--ic-soft": "#eef2fb",
+    },
+    motifPath: MOON,
+    envelopeLabel: "A quiet apology",
+    pleaHeadline: "I owe you a real apology",
+    yesLabel: "I forgive you ✨",
+    pleaStages: [
+      "Can we make this right?",
+      "I really mean every word…",
+      "You deserve better than that.",
+      "Still hoping for a second chance ✨",
+      "Even the No button agrees with me…",
+      "Peace restored ✨",
+    ],
+    noLabels: ["No", "Not yet", "Think again", "Almost…", "Too slow!", "Okay fine, I accept"],
+    celebrateHeadline: "Thank you for forgiving me ✨",
+  },
+  bestie: {
+    id: "bestie",
+    name: "Bestie",
+    tagline: "Warm sunset peach & chai truce",
+    vars: {
+      "--ic-bg": "#fdf0e6",
+      "--ic-card": "#fffcf8",
+      "--ic-ink": "#382118",
+      "--ic-accent": "#c85a32",
+      "--ic-accent-dark": "#9e4120",
+      "--ic-gold": "#e5a345",
+      "--ic-soft": "#fae5d4",
+    },
+    motifPath: SPARKLE,
+    envelopeLabel: "Peace offering inside",
+    pleaHeadline: "Bestie, I'm so sorry ☕",
+    yesLabel: "Truce! Chai is on you ☕",
+    pleaStages: [
+      "Can we call a truce?",
+      "Wait — I offered free chai!",
+      "Don't stay mad at your favourite person 🥺",
+      "Look how fast the No button is running…",
+      "Fine, chai AND snacks. Deal?",
+      "Besties forever, No button retired ☕",
+    ],
+    noLabels: ["No", "Still mad", "Hmm…", "Add snacks", "Can't click me!", "Okay fine, truce!"],
+    celebrateHeadline: "Bestie truce official! ☕🎉",
+  },
 };
 
 export const SORRY_PRESET_MESSAGES: { label: string; message: string; accept: string }[] = [
@@ -163,6 +223,18 @@ export const SORRY_PRESET_MESSAGES: { label: string; message: string; accept: st
     message:
       "Oops. I messed up big time and my sorry-o-meter is at maximum. Please press the big friendly button and make everything okay again? 🥺",
     accept: "Yay! You're officially the best. Chai and snacks are on me, no arguments allowed ☕",
+  },
+  {
+    label: "Best friend",
+    message:
+      "Hey bestie, I hated how that went and I'm really sorry. Life is way too boring when we're not talking — can we call a truce over chai?",
+    accept: "Bestie truce accepted! Let's catch up soon — first round of chai is 100% on me ☕",
+  },
+  {
+    label: "Partner ❤️",
+    message:
+      "I'm sorry for being stubborn earlier. Winning an argument means nothing if it makes you sad — you matter to me more than anything.",
+    accept: "Thank you for forgiving me, my love. Big hug waiting for you ❤️",
   },
   {
     label: "Short & sweet",

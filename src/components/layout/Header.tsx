@@ -215,6 +215,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 <p className="mobile-sheet-group-title">Featured Tools &amp; Resources</p>
                 <div className="mobile-sheet-pills">
                   <Link href="/invitations" onClick={closeMenus}>All Invitation Cards</Link>
+                  <Link href="/sorry" onClick={closeMenus}>Animated Sorry Card</Link>
                   <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
                   <Link href="/sorry" onClick={closeMenus}>Sorry Card</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>

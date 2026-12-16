@@ -7,15 +7,17 @@ import type { SorryPayload } from "@/lib/interactive-card";
 import type { InteractiveTheme } from "@/lib/interactive-themes";
 
 /**
- * Accept celebration (design §2.5 stage 4): confetti, sender's thanks
- * message, viral-loop CTA back to the creator.
+ * Accept celebration: dual confetti bursts, sender's thank-you note,
+ * replay button, WhatsApp reply, and viral CTA back to creator.
  */
 export default function Celebration({
   theme,
   payload,
+  onReplay,
 }: {
   theme: InteractiveTheme;
   payload: SorryPayload;
+  onReplay?: () => void;
 }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -50,20 +52,27 @@ export default function Celebration({
       <p className="ic-celebration-thanks">{thanks}</p>
       {payload.from ? <p className="ic-signoff">— {payload.from}</p> : null}
       <div className="ic-celebration-actions">
-        <Link href="/sorry" className="ic-btn ic-btn-yes">
-          Send a sorry card to someone
-        </Link>
         <a
           href={`https://wa.me/?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="ic-btn ic-btn-ghost"
+          className="ic-btn ic-btn-yes"
         >
-          Tell {payload.from || "them"} on WhatsApp
+          Reply to {payload.from || "them"} on WhatsApp
         </a>
-        <Link href="/" className="ic-celebration-home">
-          Or make a free greeting card
+        <Link href="/sorry/" className="ic-btn ic-btn-ghost">
+          Make your own sorry card
         </Link>
+        <div className="ic-celebration-sublinks">
+          {onReplay ? (
+            <button type="button" className="ic-celebration-home" onClick={onReplay}>
+              Replay card ↻
+            </button>
+          ) : null}
+          <Link href="/" className="ic-celebration-home">
+            Browse free greeting cards
+          </Link>
+        </div>
       </div>
     </div>
   );

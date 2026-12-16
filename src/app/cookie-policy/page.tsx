@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
     "Understand how QuickCard uses essential cookies, analytics, and Google AdSense advertising cookies, and how to manage your choices.",
-  alternates: { canonical: "/cookie-policy" },
+  alternates: { canonical: "/cookie-policy/" },
 };
 
 export default function CookiePolicyPage() {

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: `About ${SITE_NAME}`,
   description:
     "Learn about QuickCard — a fast, private, 100% free online greeting card maker built for mobile and desktop.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

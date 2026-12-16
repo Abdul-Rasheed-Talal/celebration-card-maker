@@ -30,11 +30,11 @@ export async function generateMetadata({
   return {
     title: { absolute: category.title },
     description: category.description,
-    alternates: { canonical: `/${category.slug}` },
+    alternates: { canonical: `/${category.slug}/` },
     openGraph: {
       title: category.title,
       description: category.description,
-      url: `/${category.slug}`,
+      url: `/${category.slug}/`,
       ...(preview ? { images: [{ url: preview, width: 900, height: 1200, alt: category.name }] } : {}),
     },
     twitter: {
@@ -75,7 +75,17 @@ export default async function CategoryPage({
           name: category.name,
           description: category.description,
           url: `${siteUrl}/${category.slug}/`,
-          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
+          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${siteUrl}/` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: category.name, item: `${siteUrl}/${category.slug}/` },
+          ],
         }}
       />
       <JsonLd

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: `Contact ${SITE_NAME}`,
   description:
     "Contact QuickCard with feedback, new occasion template requests, bug reports, or privacy inquiries.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

@@ -171,10 +171,19 @@ export default async function Home() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: `${siteUrl}/`,
+          logo: `${siteUrl}/og-image.png`,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "WebSite",
           name: SITE_NAME,
-          url: siteUrl,
-          description: `Free online greeting card & animated video card maker with ${totalTemplates}+ templates and ${VIDEO_TEMPLATES.length} animated video cards across ${categories.length} occasions.`,
+          url: `${siteUrl}/`,
+          description: `Free online greeting card, invitation & animated video card maker with ${totalTemplates}+ templates and ${VIDEO_TEMPLATES.length} animated video cards across ${categories.length} occasions.`,
         }}
       />
       <JsonLd

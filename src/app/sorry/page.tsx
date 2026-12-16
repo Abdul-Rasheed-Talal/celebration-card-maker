@@ -10,13 +10,21 @@ export const metadata: Metadata = {
   title: "Free Animated Sorry Card Link — They Literally Can't Say No",
   description:
     "Create a free animated sorry card link in seconds. They open an envelope, read your apology, and the No button runs away until they accept. Share on WhatsApp — no sign-up, no app.",
-  alternates: { canonical: "/sorry" },
+  alternates: { canonical: "/sorry/" },
   openGraph: {
     title: "Free Animated Sorry Card Link — They Literally Can't Say No",
     description:
       "Send an animated sorry page where the No button dodges, shrinks and surrenders. Free, no sign-up, share on WhatsApp.",
     url: "/sorry/",
     type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "QuickCard animated sorry card maker" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Animated Sorry Card Link — They Literally Can't Say No",
+    description:
+      "Write your apology, share the link, and watch the No button dodge until they accept. Free for WhatsApp.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -129,9 +137,10 @@ export default function SorryPage() {
         </p>
         <p>
           Prefer a classic card instead? Browse our{" "}
-          <Link href="/thinking-of-you-cards">thinking-of-you cards</Link>,{" "}
-          <Link href="/thank-you-cards">thank you cards</Link>, or all{" "}
-          <Link href="/#occasions">33 card occasions</Link> — every template is free to
+          <Link href="/thinking-of-you-cards/">thinking-of-you cards</Link>,{" "}
+          <Link href="/thank-you-cards/">thank you cards</Link>,{" "}
+          <Link href="/invitations/">event invitations</Link>, or all{" "}
+          <Link href="/#occasions">34+ card occasions</Link> — every template is free to
           personalise and download.
         </p>
       </section>

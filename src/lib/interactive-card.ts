@@ -13,9 +13,16 @@
 
 export type InteractiveKind = "sorry";
 
-export type SorryThemeId = "classic" | "cute" | "funny" | "romantic";
+export type SorryThemeId = "classic" | "cute" | "funny" | "romantic" | "midnight" | "bestie";
 
-export const SORRY_THEME_IDS: SorryThemeId[] = ["classic", "cute", "funny", "romantic"];
+export const SORRY_THEME_IDS: SorryThemeId[] = [
+  "classic",
+  "cute",
+  "funny",
+  "romantic",
+  "midnight",
+  "bestie",
+];
 
 export type SorryPayload = {
   v: 1;
