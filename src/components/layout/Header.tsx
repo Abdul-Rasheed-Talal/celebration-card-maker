@@ -13,6 +13,14 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
+  const groupedSlugs = new Set(OCCASION_GROUPS.flatMap((g) => g.slugs));
+  const extraCategories = categories.filter((c) => !groupedSlugs.has(c.slug));
+  const navGroups = [
+    ...OCCASION_GROUPS.filter((g) => g.key !== "all"),
+    ...(extraCategories.length > 0
+      ? [{ key: "more" as const, label: "More Occasions", slugs: extraCategories.map((c) => c.slug) }]
+      : []),
+  ];
 
   useEffect(() => {
     const handleOutside = (event: MouseEvent) => {
@@ -73,7 +81,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               {menuOpen ? (
                 <div className="mega-menu" role="region" aria-label="Browse all card occasions">
                   <div className="mega-menu-grid">
-                    {OCCASION_GROUPS.filter((g) => g.key !== "all").map((group) => (
+                    {navGroups.map((group) => (
                       <div key={group.key} className="mega-col">
                         <p className="mega-col-title">{group.label}</p>
                         <ul>
@@ -181,7 +189,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               </button>
             </div>
             <div className="mobile-sheet-body">
-              {OCCASION_GROUPS.filter((g) => g.key !== "all").map((group) => (
+              {navGroups.map((group) => (
                 <div key={group.key} className="mobile-sheet-group">
                   <p className="mobile-sheet-group-title">{group.label}</p>
                   <div className="mobile-sheet-pills">

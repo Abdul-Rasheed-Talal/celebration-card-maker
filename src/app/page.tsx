@@ -20,7 +20,7 @@ export const revalidate = 86400;
 const HOME_FAQS: [string, string][] = [
   [
     "Is QuickCard completely free to use?",
-    "Yes. All 598+ static card and ad banner templates and 26 animated video greeting cards across 34 occasions are free to personalise, share via link, and download in HD with no watermarks and no account required.",
+    "Yes. All 600+ static card, invitation, and ad banner templates plus 26 animated video greeting cards across 34+ occasions are free to personalise, share via link, and download in HD with no watermarks and no account required.",
   ],
   [
     "Can I share an animated Happy Birthday or Eid video card via a link?",
@@ -169,19 +169,8 @@ export default async function Home() {
     VIDEO_TEMPLATES.find((v) => v.id === "congratulations-fireworks"),
   ].filter((v): v is NonNullable<typeof v> => Boolean(v));
 
-  // Lightweight curated search index (3 varied styles per category + any manager-tagged templates)
-  const searchTemplates = templatesByCategory.flatMap(({ templates }) => {
-    const picked = new Map<string, (typeof templates)[number]>();
-    for (const candidate of [templates[0], templates[7], templates[18]]) {
-      if (candidate) picked.set(candidate.id, candidate);
-    }
-    for (const candidate of templates) {
-      if (candidate.tags && candidate.tags.length > 0) {
-        picked.set(candidate.id, candidate);
-      }
-    }
-    return Array.from(picked.values());
-  });
+  // Full live search index across ALL templates (including every new Sanity-published template)
+  const searchTemplates = templatesByCategory.flatMap(({ templates }) => templates);
 
   return (
     <>

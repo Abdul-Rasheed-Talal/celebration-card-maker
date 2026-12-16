@@ -30,17 +30,31 @@ export const metadata: Metadata = {
 
 export default async function InvitationsHubPage() {
   const categories = await getCategories();
-  const inviteCategories = INVITATION_SLUGS.map((slug) =>
-    categories.find((c) => c.slug === slug),
-  ).filter((c): c is NonNullable<typeof c> => Boolean(c));
-
-  const groups = await Promise.all(
-    inviteCategories.map(async (category) => ({
-      category: { slug: category.slug, name: category.name, event: category.event },
+  const knownInviteSet = new Set(INVITATION_SLUGS);
+  const allWithTemplates = await Promise.all(
+    categories.map(async (category) => ({
+      category,
       templates: await getTemplates(category.slug),
     })),
   );
 
+  // Automatically include all invitation categories (existing or newly added in Sanity)
+  // plus any template marked isInvitation: true in another category.
+  const groups = allWithTemplates
+    .map(({ category, templates }) => {
+      const isInviteCat =
+        knownInviteSet.has(category.slug) || category.slug.endsWith("-invitations");
+      const inviteTemplates = isInviteCat
+        ? templates
+        : templates.filter((t) => t.isInvitation === true);
+      return {
+        category: { slug: category.slug, name: category.name, event: category.event },
+        templates: inviteTemplates,
+      };
+    })
+    .filter((g) => g.templates.length > 0);
+
+  const inviteCategories = groups.map((g) => g.category);
   const totalInvites = groups.reduce((sum, g) => sum + g.templates.length, 0);
   const siteUrl = getSiteUrl();
 
