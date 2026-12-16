@@ -151,6 +151,16 @@ export default async function Home() {
     ["birthday-invitations", "-06"],
   ]);
 
+  // Featured Business & Product Ad Banners (Sale, New Arrival, Fashion, Flash Sale)
+  const adBannerTemplates =
+    templatesByCategory.find((x) => x.category.slug === "ad-banner-maker")?.templates ?? [];
+  const featuredAdBanners = pickList([
+    ["ad-banner-maker", "-01"],
+    ["ad-banner-maker", "-02"],
+    ["ad-banner-maker", "-10"],
+    ["ad-banner-maker", "-17"],
+  ]);
+
   // Curated 4 diverse animated video cards for homepage preview
   const featuredVideos = [
     VIDEO_TEMPLATES.find((v) => v.id === "birthday-confetti-celebration"),
@@ -250,7 +260,10 @@ export default async function Home() {
                   title,
                   category,
                   occasion,
-                  tags,
+                  tags:
+                    category === "ad-banner-maker"
+                      ? [...(tags ?? []), "ads", "banner", "product ad", "promo", "sale", "business"]
+                      : tags,
                 }))}
                 categories={templatesByCategory.map(({ category, templates }) => ({
                   slug: category.slug,
@@ -344,6 +357,26 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* Business & Product Ad Banners Showcase */}
+      {featuredAdBanners.length > 0 ? (
+        <section className="content-section" id="ad-banners">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Business &amp; E-Commerce · 16:9, 1:1 &amp; Stories</p>
+              <h2>Ad Banners &amp; Product Promo Templates</h2>
+            </div>
+            <Link className="text-link" href="/ad-banner-maker">
+              Explore all {adBannerTemplates.length} ad &amp; product banners →
+            </Link>
+          </div>
+          <div className="template-grid">
+            {featuredAdBanners.map((template) => (
+              <TemplateCard key={template.id} template={template} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Animated Video Greeting Cards Showcase */}
       <section className="content-section" id="video-cards">

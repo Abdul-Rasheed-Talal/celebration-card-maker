@@ -18,6 +18,7 @@ export function getAdsenseClient(): string {
 export type OccasionGroupKey =
   | "all"
   | "invitations"
+  | "business"
   | "celebrations"
   | "holidays"
   | "milestones"
@@ -44,6 +45,11 @@ export const OCCASION_GROUPS: {
     key: "invitations",
     label: "Invitations",
     slugs: INVITATION_SLUGS,
+  },
+  {
+    key: "business",
+    label: "Ads & Business",
+    slugs: ["ad-banner-maker"],
   },
   {
     key: "celebrations",
@@ -97,6 +103,7 @@ export const FEATURED_OCCASION_SLUGS = [
   "wedding-cards",
   "eid-cards",
   "christmas-cards",
+  "ad-banner-maker",
   "diwali-cards",
   "thank-you-cards",
   "graduation-cards",

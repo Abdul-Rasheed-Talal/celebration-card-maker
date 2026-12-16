@@ -56,9 +56,11 @@ export default function CategoryBrowser({ items }: { items: Item[] }) {
               <span className="category-card-copy">
                 <strong>{category.name}</strong>
                 <span>
-                  {category.slug.endsWith("-invitations")
-                    ? `${count} luxury invites · Date & Venue`
-                    : `${count} designs + video card`}
+                  {category.slug === "ad-banner-maker"
+                    ? `${count} sale, product & social banners`
+                    : category.slug.endsWith("-invitations")
+                      ? `${count} luxury invites · Date & Venue`
+                      : `${count} designs + video card`}
                 </span>
               </span>
             </Link>

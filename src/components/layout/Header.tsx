@@ -119,7 +119,7 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
               Invitations
             </Link>
 
-            {quickCategories.slice(0, 4).map((cat) => (
+            {quickCategories.slice(0, 3).map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/${cat.slug}`}
@@ -129,6 +129,14 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 {cat.event}
               </Link>
             ))}
+
+            <Link
+              href="/ad-banner-maker"
+              className={`nav-link ${pathname.startsWith("/ad-banner-maker") ? "nav-active" : ""}`}
+              onClick={closeMenus}
+            >
+              Ad Banners
+            </Link>
 
             <Link
               href="/videos"
@@ -215,9 +223,9 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
                 <p className="mobile-sheet-group-title">Featured Tools &amp; Resources</p>
                 <div className="mobile-sheet-pills">
                   <Link href="/invitations" onClick={closeMenus}>All Invitation Cards</Link>
-                  <Link href="/sorry" onClick={closeMenus}>Animated Sorry Card</Link>
+                  <Link href="/ad-banner-maker" onClick={closeMenus}>Ad &amp; Product Banners</Link>
                   <Link href="/videos" onClick={closeMenus}>Video Cards</Link>
-                  <Link href="/sorry" onClick={closeMenus}>Sorry Card</Link>
+                  <Link href="/sorry" onClick={closeMenus}>Animated Sorry Card</Link>
                   <Link href="/guides" onClick={closeMenus}>Wording Guides</Link>
                   <Link href="/about" onClick={closeMenus}>About</Link>
                   <Link href="/contact" onClick={closeMenus}>Contact</Link>
