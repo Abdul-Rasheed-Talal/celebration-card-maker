@@ -709,8 +709,154 @@ function RomanUrduGuide() {
   );
 }
 
+function AiAgentGuide() {
+  return (
+    <>
+      <div style={{ marginBottom: 22 }}>
+        <div
+          style={{
+            display: "inline-block",
+            padding: "4px 12px",
+            borderRadius: 999,
+            background: "rgba(37, 99, 235, 0.14)",
+            color: "#2563eb",
+            fontWeight: 700,
+            fontSize: 12,
+            marginBottom: 8,
+          }}
+        >
+          AI AGENT / BROWSER-BOT PLAYBOOK
+        </div>
+        <h1 style={{ margin: "0 0 8px", fontSize: 26, lineHeight: 1.25 }}>
+          Deterministic Template Upload Spec for AI Agents
+        </h1>
+        <p style={{ margin: 0, opacity: 0.82 }}>
+          Structured instructions, exact schema rules, and a copy-pasteable prompt for browser AI
+          agents (Computer Use / Playwright / Operator) or CLI agents uploading templates to{" "}
+          <strong>https://quickcards.sanity.studio/</strong>.
+        </p>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>1. HARD RULES &amp; SCHEMA CONTRACT</span>
+        <ul style={{ margin: "6px 0 0", paddingLeft: 20 }}>
+          <li>
+            <strong>Blank-text PNG only:</strong> Uploaded <code>background</code> must NOT have
+            editable text baked into pixels. Leave <code>overlay</code> empty—build pipeline
+            auto-converts PNG/JPG → <code>.webp</code> (max 1440px) and auto-cuts{" "}
+            <code>-overlay.webp</code> from <code>photoWindow</code>.
+          </li>
+          <li>
+            <strong>Slug:</strong> <code>^[a-z0-9-]+$</code>, unique (reusing an existing slug
+            overwrites that live template).
+          </li>
+          <li>
+            <strong>Layout:</strong> <code>portrait</code> (900×1200) | <code>square</code>{" "}
+            (1080×1080) | <code>landscape</code> (1280×720).
+          </li>
+          <li>
+            <strong>texts[] (min 1):</strong> <code>key</code> ∈{" "}
+            <code>title | name | message | date | venue | rsvp</code>; <code>x,y</code> ∈{" "}
+            <code>8..92</code>; <code>font</code> ∈{" "}
+            <code>Playfair Display | Inter | Great Vibes</code>; <code>color</code> hex{" "}
+            <code>^#[0-9a-fA-F]&#123;3,8&#125;$</code> (dark hex on light cards, light/gold hex on
+            dark cards); <code>align</code> ∈ <code>left | center | right</code>.
+          </li>
+          <li>
+            <strong>photoWindow (optional):</strong> <code>x + width &lt;= 100</code>,{" "}
+            <code>y + height &lt;= 100</code>, <code>shape</code> ∈{" "}
+            <code>rounded-rect | arch | oval | circle | heart | diamond | star</code>.
+          </li>
+          <li>
+            <strong>SEO fields:</strong> <code>seoTitle</code> (50–65 chars),{" "}
+            <code>seoDescription</code> (120–155 chars), <code>description</code> (2–3 sentences),{" "}
+            <code>tags</code> (5–8 keywords, press Enter per tag), <code>alt</code>.
+          </li>
+        </ul>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>2. BROWSER AUTOMATION PLAYBOOK</span>
+        <div style={tipBox}>
+          <strong>Reliability tip for browser bots:</strong> Instead of dragging on the canvas,
+          click a <strong>Quick Preset</strong> in Tab 2 first, then click{" "}
+          <strong>&ldquo;Show raw coordinate fields ▼&rdquo;</strong> (and expand{" "}
+          <strong>&ldquo;Photo window coordinates&rdquo;</strong>) to type exact deterministic
+          numbers—then visually inspect the live preview for contrast &amp; overlap!
+        </div>
+        <ol style={{ margin: "12px 0 0", paddingLeft: 20 }}>
+          <li>
+            Open <code>https://quickcards.sanity.studio/</code>. If login is required, pause and ask
+            the human operator to sign in.
+          </li>
+          <li>
+            Click <strong>All Card Templates</strong> → click the create (<strong>+</strong>) icon.
+          </li>
+          <li>
+            <strong>Tab 1 (1. Design &amp; Artwork):</strong> Fill <code>Template Title</code> →
+            click <strong>Generate</strong> for slug → select <code>Category</code> (use{" "}
+            <code>Ad Banner Maker</code> for product/business ads) → upload PNG into{" "}
+            <code>Template Image</code> → pick <code>Card Layout Size</code> → set{" "}
+            <code>Invitation template</code> ON only for invitations.
+          </li>
+          <li>
+            <strong>Tab 2 (2. Text &amp; Photo Layout):</strong> Click a preset (
+            <code>+ Classic Card</code>, <code>+ Photo Frame Card</code>,{" "}
+            <code>+ Invitation Card</code>, or <code>+ Minimal Quote</code>) → edit text, font,
+            size, colour, and exact coordinates via inspector + raw coordinate fields → verify clean
+            visual layout on the preview canvas.
+          </li>
+          <li>
+            <strong>Tab 3 (3. SEO, Description &amp; Tags):</strong> Fill <code>SEO Title</code>,{" "}
+            <code>SEO Meta Description</code>, <code>Template Description</code>, 5–8{" "}
+            <code>Search &amp; SEO Tags</code> (Enter after each), and <code>Image Alt Text</code>.
+          </li>
+          <li>
+            Fix any red validation indicators, click <strong>Publish</strong>, wait for{" "}
+            <code>Published</code> state, and verify live at{" "}
+            <code>https://quickcards.bytellia.com/&lt;category&gt;/&lt;slug&gt;/</code> after ~2
+            minutes.
+          </li>
+        </ol>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>3. COPY-PASTE PROMPT FOR BROWSER AGENTS</span>
+        <pre
+          style={{
+            margin: "8px 0 0",
+            padding: 12,
+            borderRadius: 8,
+            background: "rgba(128,128,128,0.12)",
+            fontSize: 12.5,
+            lineHeight: 1.5,
+            whiteSpace: "pre-wrap",
+            overflowX: "auto",
+          }}
+        >
+          {`Upload a new card template to https://quickcards.sanity.studio/:
+- Image file: [LOCAL_BLANK_PNG_PATH]
+- Title: [TEMPLATE_TITLE]
+- Category: [e.g. Birthday Cards / Wedding Invitations / Ad Banner Maker]
+- Layout: [portrait | square | landscape]
+- Is Invitation: [true | false]
+- Has Photo Window: [true | false] (shape: [rounded-rect | arch | circle | oval])
+
+Steps:
+1. If login is shown, stop and ask me to log in.
+2. Create new Card Template in "All Card Templates".
+3. Tab 1: enter Title, click Generate for slug, pick Category, upload PNG, set Layout & Invitation toggle. Leave Custom Overlay PNG empty.
+4. Tab 2: click a Quick Preset, then use the inspector + "Show raw coordinate fields" (and "Photo window coordinates" if photo card) to place text & photo frame cleanly with high text contrast and zero overlap.
+5. Tab 3: add SEO Title (50–65 chars), SEO Meta Description (120–155 chars), Template Description (2–3 sentences), 5–8 Search Tags (Enter per tag), and Image Alt Text.
+6. Ensure zero validation errors, click Publish, and return the live URL: https://quickcards.bytellia.com/<category>/<slug>/.`}
+        </pre>
+      </div>
+    </>
+  );
+}
+
 export function UploadGuidePane() {
-  const [lang, setLang] = useState<"en" | "ur">("en");
+  const [lang, setLang] = useState<"en" | "ur" | "ai">("en");
 
   return (
     <div
@@ -773,10 +919,26 @@ export function UploadGuidePane() {
           >
             Roman Urdu (Aasaan Urdu)
           </button>
+          <button
+            type="button"
+            onClick={() => setLang("ai")}
+            style={{
+              padding: "6px 14px",
+              borderRadius: 999,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: "pointer",
+              border: lang === "ai" ? "1px solid #2563eb" : "1px solid rgba(128,128,128,0.4)",
+              background: lang === "ai" ? "#2563eb" : "transparent",
+              color: lang === "ai" ? "#FFFFFF" : "inherit",
+            }}
+          >
+            🤖 AI Agent / Bot
+          </button>
         </div>
       </div>
 
-      {lang === "en" ? <EnglishGuide /> : <RomanUrduGuide />}
+      {lang === "en" ? <EnglishGuide /> : lang === "ur" ? <RomanUrduGuide /> : <AiAgentGuide />}
     </div>
   );
 }
