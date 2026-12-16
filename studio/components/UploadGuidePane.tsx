@@ -1,11 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 
 const cardBox: React.CSSProperties = {
   padding: "18px 20px",
   borderRadius: 10,
   border: "1px solid rgba(128, 128, 128, 0.28)",
   marginBottom: 16,
-  lineHeight: 1.6,
+  lineHeight: 1.65,
 };
 
 const stepBadge: React.CSSProperties = {
@@ -50,17 +50,9 @@ const cellStyle: React.CSSProperties = {
   textAlign: "left",
 };
 
-export function UploadGuidePane() {
+function EnglishGuide() {
   return (
-    <div
-      style={{
-        maxWidth: 860,
-        margin: "0 auto",
-        padding: "28px 24px 64px",
-        fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        fontSize: 14.5,
-      }}
-    >
+    <>
       <div style={{ marginBottom: 22 }}>
         <div
           style={{
@@ -86,7 +78,6 @@ export function UploadGuidePane() {
         </p>
       </div>
 
-      {/* Quick overview */}
       <div style={cardBox}>
         <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>The 5-Step Flow at a Glance</h2>
         <ol style={{ margin: 0, paddingLeft: 20 }}>
@@ -113,7 +104,6 @@ export function UploadGuidePane() {
         </ol>
       </div>
 
-      {/* Before you start */}
       <div style={cardBox}>
         <span style={stepBadge}>BEFORE YOU START</span>
         <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Preparing Your Template Picture</h2>
@@ -129,9 +119,8 @@ export function UploadGuidePane() {
           Before exporting your PNG from Canva/Photoshop, <strong>hide or remove the text</strong>{" "}
           that users should be able to edit (like &ldquo;Happy Birthday&rdquo;, recipient name,
           message, date, or venue). Keep all decorations (flowers, balloons, gold borders, icons,
-          backgrounds) in the PNG — then place the live editable text in{" "}
-          <strong>Tab 2</strong> so visitors can type their own words, change fonts, and change
-          colours!
+          backgrounds) in the PNG — then place the live editable text in <strong>Tab 2</strong> so
+          visitors can type their own words, change fonts, and change colours!
         </div>
 
         <h3 style={{ margin: "16px 0 6px", fontSize: 15 }}>Recommended Image Sizes</h3>
@@ -176,7 +165,6 @@ export function UploadGuidePane() {
         </div>
       </div>
 
-      {/* Step 1 */}
       <div style={cardBox}>
         <span style={stepBadge}>STEP 1</span>
         <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Create a New Card Template</h2>
@@ -192,10 +180,11 @@ export function UploadGuidePane() {
         </ol>
       </div>
 
-      {/* Step 2 */}
       <div style={cardBox}>
         <span style={stepBadge}>STEP 2 · TAB 1</span>
-        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Fill Out &ldquo;1. Design &amp; Artwork&rdquo;</h2>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
+          Fill Out &ldquo;1. Design &amp; Artwork&rdquo;
+        </h2>
         <ul style={{ margin: 0, paddingLeft: 20 }}>
           <li>
             <strong>Template Title:</strong> Give it a clear, human-friendly name.
@@ -235,7 +224,6 @@ export function UploadGuidePane() {
         </ul>
       </div>
 
-      {/* Step 3 */}
       <div style={cardBox}>
         <span style={stepBadge}>STEP 3 · TAB 2</span>
         <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
@@ -271,24 +259,9 @@ export function UploadGuidePane() {
           <li>
             <strong>Style each text line:</strong> Click any layer button on the right (
             <code>title</code>, <code>name</code>, <code>message</code>, <code>date</code>,{" "}
-            <code>venue</code>, <code>rsvp</code>) to edit:
-            <ul style={{ marginTop: 4, marginBottom: 6 }}>
-              <li>
-                <strong>Default text:</strong> Type realistic sample text visitors will see first
-                (for ad banners: put headline in <code>title</code>, discount/offer in{" "}
-                <code>name</code>, details in <code>message</code>, and &ldquo;Shop Now&rdquo; in{" "}
-                <code>date</code>).
-              </li>
-              <li>
-                <strong>Font:</strong> Pick <em>Playfair Display</em> (classic/elegant),{" "}
-                <em>Inter</em> (clean/modern/ads), or <em>Great Vibes</em> (romantic script).
-              </li>
-              <li>
-                <strong>Font size &amp; Colour:</strong> Use the slider and colour picker/swatches.
-                Always use <strong>dark text on light cards</strong> and{" "}
-                <strong>white or gold text on dark cards</strong> so it&apos;s easy to read.
-              </li>
-            </ul>
+            <code>venue</code>, <code>rsvp</code>) to edit default text, font (
+            <em>Playfair Display</em>, <em>Inter</em>, <em>Great Vibes</em>), size, colour, and
+            alignment. Always use dark text on light cards and light/gold text on dark cards.
           </li>
           <li>
             <strong>Optional — Add/Adjust Photo Frame:</strong> Tick{" "}
@@ -299,26 +272,18 @@ export function UploadGuidePane() {
         </ol>
       </div>
 
-      {/* Step 4 */}
       <div style={cardBox}>
         <span style={stepBadge}>STEP 4 · TAB 3</span>
         <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
           Add SEO, Description &amp; Tags (&ldquo;3. SEO, Description &amp; Tags&rdquo;)
         </h2>
-        <p style={{ margin: "0 0 8px" }}>
-          Good titles, descriptions, and tags help your template rank on Google and show up in site
-          search.
-        </p>
         <ul style={{ margin: 0, paddingLeft: 20 }}>
           <li>
-            <strong>SEO Title (50–65 characters):</strong> What shows up in Google results.
-            <br />
-            <em>Example:</em> <code>Gold Balloons Birthday Card — Free Custom Template</code>
+            <strong>SEO Title (50–65 characters):</strong> e.g.{" "}
+            <code>Gold Balloons Birthday Card — Free Custom Template</code>
           </li>
           <li>
-            <strong>SEO Meta Description (120–155 characters):</strong> Short Google summary.
-            <br />
-            <em>Example:</em>{" "}
+            <strong>SEO Meta Description (120–155 characters):</strong> e.g.{" "}
             <code>
               Personalise this gold balloons birthday card online for free. Edit the name, message
               &amp; photo, then download in HD with no watermark.
@@ -330,27 +295,18 @@ export function UploadGuidePane() {
           </li>
           <li>
             <strong>Search &amp; SEO Tags:</strong> Type a keyword and press <strong>Enter</strong>{" "}
-            (add 5–8 tags).
-            <br />
-            <em>Card example:</em> <code>gold balloons</code>, <code>kids birthday</code>,{" "}
-            <code>photo birthday card</code>, <code>whatsapp wishes</code>
-            <br />
-            <em>Ad banner example:</em> <code>product sale</code>, <code>50% off</code>,{" "}
-            <code>instagram ad</code>, <code>flash sale</code>, <code>ecommerce banner</code>
+            (5–8 tags like <code>gold balloons</code>, <code>kids birthday</code>,{" "}
+            <code>photo card</code>, <code>whatsapp wishes</code>).
           </li>
           <li>
-            <strong>Image Alt Text:</strong> One simple sentence describing the image visually
-            (e.g., <code>Cream birthday greeting card with gold balloons and confetti border</code>
-            ).
+            <strong>Image Alt Text:</strong> Short plain description of the picture.
           </li>
         </ul>
       </div>
 
-      {/* Step 5 */}
       <div style={cardBox}>
         <span style={stepBadge}>STEP 5 · PUBLISH</span>
         <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Final Checklist &amp; Publish</h2>
-        <p style={{ margin: "0 0 8px" }}>Before clicking Publish, do a quick 10-second check:</p>
         <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
           <li>No editable text is baked into the PNG background image.</li>
           <li>All text lines are readable (good contrast) and don&apos;t overlap artwork or edges.</li>
@@ -359,42 +315,468 @@ export function UploadGuidePane() {
           <li>SEO Title, Description, and 5–8 Tags are filled in.</li>
         </ul>
         <p style={{ margin: 0 }}>
-          Click the green <strong>Publish</strong> button at the bottom-right! Your template saves
-          and automatically triggers a website update — within <strong>1–2 minutes</strong>, it will
-          appear live on <strong>https://quickcards.bytellia.com</strong>.
+          Click the green <strong>Publish</strong> button at the bottom-right! Within{" "}
+          <strong>1–2 minutes</strong>, your template appears live on{" "}
+          <strong>https://quickcards.bytellia.com</strong>.
         </p>
       </div>
 
-      {/* FAQ */}
       <div style={cardBox}>
-        <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>Quick Answers to Common Questions</h2>
+        <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>Quick Answers (FAQ)</h2>
         <p style={{ margin: "0 0 8px" }}>
-          <strong>Can I save my work without publishing it yet?</strong>
-          <br />
-          Yes! Sanity automatically saves everything as a <em>Draft</em>. It will not show on the
-          live website until you click <strong>Publish</strong>.
+          <strong>Can I save without publishing?</strong> Yes — Sanity auto-saves drafts until you
+          click <strong>Publish</strong>.
         </p>
         <p style={{ margin: "0 0 8px" }}>
-          <strong>How do I upload a Product Ad or Sale Banner?</strong>
-          <br />
-          Exact same 5 steps! Just choose <strong>Ad Banner Maker</strong> as the Category in Tab 1.
-          Use <code>title</code> for the big headline (e.g., &ldquo;MEGA SALE&rdquo;),{" "}
-          <code>name</code> for the offer (&ldquo;UP TO 50% OFF&rdquo;), <code>message</code> for
-          product details, and <code>date</code> for the button/CTA (&ldquo;Order on WhatsApp&rdquo;).
-        </p>
-        <p style={{ margin: "0 0 8px" }}>
-          <strong>I clicked Publish — why isn&apos;t it on the website immediately?</strong>
-          <br />
-          Publishing starts an automatic build that converts your PNG to WebP and updates the site.
-          Give it about <strong>1–2 minutes</strong>, then refresh the page.
+          <strong>How do I upload a Product Ad or Sale Banner?</strong> Pick{" "}
+          <strong>Ad Banner Maker</strong> as the Category in Tab 1. Use <code>title</code> for
+          the headline (&ldquo;MEGA SALE&rdquo;), <code>name</code> for the offer (&ldquo;50%
+          OFF&rdquo;), <code>message</code> for details, and <code>date</code> for the CTA
+          (&ldquo;Order on WhatsApp&rdquo;).
         </p>
         <p style={{ margin: 0 }}>
-          <strong>How do I fix a typo or move text on an already-published card?</strong>
-          <br />
-          Find the card under <strong>Templates by Category</strong>, make your change, and click{" "}
-          <strong>Publish</strong> again. The live site updates automatically.
+          <strong>Why isn&apos;t it live the exact second I click Publish?</strong> The website
+          automatically converts your PNG to WebP and rebuilds in ~1–2 minutes. Refresh after 2
+          minutes!
         </p>
       </div>
+    </>
+  );
+}
+
+function RomanUrduGuide() {
+  return (
+    <>
+      <div style={{ marginBottom: 22 }}>
+        <div
+          style={{
+            display: "inline-block",
+            padding: "4px 12px",
+            borderRadius: 999,
+            background: "rgba(15, 107, 98, 0.14)",
+            color: "#0F6B62",
+            fontWeight: 700,
+            fontSize: 12,
+            marginBottom: 8,
+          }}
+        >
+          QUICKCARDS TEAM GUIDE (ROMAN URDU)
+        </div>
+        <h1 style={{ margin: "0 0 8px", fontSize: 26, lineHeight: 1.25 }}>
+          Card ya Ad Template Upload Karne Ka Aasaan Tareeqa (Step-by-Step)
+        </h1>
+        <p style={{ margin: 0, opacity: 0.82 }}>
+          Kisi technical knowledge ya coding ki bilkul zaroorat nahi! Bas neeche diye gaye 5 aasaan
+          steps follow karen aur apna PNG/JPG design <strong>quickcards.bytellia.com</strong> par
+          live publish kar den.
+        </p>
+      </div>
+
+      <div style={cardBox}>
+        <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>Poore Process Ka Aasaan Khulasa (5 Steps)</h2>
+        <ol style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            <strong>Apni PNG image tayyar karen:</strong> Sirf background aur decoration rakhen —{" "}
+            <em>editable likhai (text) image ke andar na likhen</em>.
+          </li>
+          <li>
+            <strong>Tab 1 (1. Design &amp; Artwork):</strong> Template ka naam likhen,{" "}
+            <strong>Generate</strong> button dabayen, Category choose karen aur apni PNG upload kar
+            den.
+          </li>
+          <li>
+            <strong>Tab 2 (2. Text &amp; Photo Layout):</strong> Quick Preset choose karen, mouse se
+            text aur photo frame ko drag karke sahi jagah rakhen aur font/colour set karen.
+          </li>
+          <li>
+            <strong>Tab 3 (3. SEO, Description &amp; Tags):</strong> SEO Title, choti si description
+            aur 5–8 search tags likhen.
+          </li>
+          <li>
+            <strong>Publish dabayen:</strong> Bas <strong>1–2 minute</strong> wait karen — naya
+            template khud-ba-khud website par live ho jayega!
+          </li>
+        </ol>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>SHURU KARNE SE PEHLE</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Apni Template Image Kaise Tayyar Karen?</h2>
+        <p style={{ margin: "0 0 10px" }}>
+          Aap <strong>Canva, Photoshop ya Figma</strong> se seedha{" "}
+          <strong>PNG, JPG ya WebP</strong> upload kar sakte hain. Aap ko format convert karne ki
+          zaroorat nahi — website khud aap ki PNG ko fast <strong>WebP</strong> me convert kar deti
+          hai!
+        </p>
+
+        <div style={warnBox}>
+          <strong>Sab Se Zaroori Rule (Editable Text Ke Liye):</strong>
+          <br />
+          Canva ya Photoshop se PNG save/export karne se pehle <strong>woh text hata ya hide kar den</strong>{" "}
+          jise website par user khud edit karega (jaise &ldquo;Happy Birthday&rdquo;, naam, message,
+          date, venue ya sale price).
+          <br />
+          Phool, balloons, gold border, background aur saari sajawat PNG me rehne den — aur editable
+          likhai <strong>Tab 2</strong> me lagayen, taake visitor website par apna naam, message,
+          font aur colour aasaani se badal sake!
+        </div>
+
+        <h3 style={{ margin: "16px 0 6px", fontSize: 15 }}>Behtareen Image Sizes (Cheat Sheet)</h3>
+        <table style={tableStyle}>
+          <thead>
+            <tr>
+              <th style={cellStyle}>Layout</th>
+              <th style={cellStyle}>Size (Pixels)</th>
+              <th style={cellStyle}>Kis Kaam Ke Liye</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style={cellStyle}>
+                <strong>Portrait</strong> (Lamba)
+              </td>
+              <td style={cellStyle}>900 × 1200 px (3:4)</td>
+              <td style={cellStyle}>Birthday cards, shaadi/mehndi invites, WhatsApp status</td>
+            </tr>
+            <tr>
+              <td style={cellStyle}>
+                <strong>Square</strong> (Chakor)
+              </td>
+              <td style={cellStyle}>1080 × 1080 px (1:1)</td>
+              <td style={cellStyle}>Instagram/WhatsApp posts, product sale ads</td>
+            </tr>
+            <tr>
+              <td style={cellStyle}>
+                <strong>Landscape</strong> (Chora)
+              </td>
+              <td style={cellStyle}>1280 × 720 px (16:9)</td>
+              <td style={cellStyle}>Website ad banners, Facebook covers, wide cards</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style={tipBox}>
+          <strong>Photo Frame Cards (Photoshop Me Cutting Ki Zaroorat Nahi!):</strong> Agar card me
+          user ki tasveer lagni hai, toh PNG me tasveer wali jagah sirf saaf chhor den. Tab 2 me{" "}
+          <strong>Enable Photo Window</strong> tick karen aur green box ko frame ke upar set kar den
+          — system khud-ba-khud photo window ka transparent cutout bana dega!
+        </div>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>STEP 1</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Naya Template Kaise Banayen?</h2>
+        <ol style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            Left side menu me <strong>All Card Templates</strong> par click karen (ya{" "}
+            <strong>Templates by Category</strong> khol kar apni matlooba category choose karen).
+          </li>
+          <li>
+            List ke upar <strong>pencil / create (+) icon</strong> par click karen — aik naya khali{" "}
+            <strong>Card Template</strong> form khul jayega.
+          </li>
+        </ol>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>STEP 2 · TAB 1</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
+          &ldquo;1. Design &amp; Artwork&rdquo; Tab Bharna
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            <strong>Template Title:</strong> Card ka saaf aur achha naam likhen jo website par nazar
+            ayega.
+            <br />
+            <em>Achha naam:</em> <code>Gold Balloons Birthday Card</code> ya{" "}
+            <code>Summer Flash Sale 50% Off Banner</code>
+            <br />
+            <em>Aisa na likhen:</em> <code>card1</code> ya <code>final_png</code>
+          </li>
+          <li>
+            <strong>Template ID (URL slug):</strong> Box ke saath bane <strong>Generate</strong>{" "}
+            button par click kar den — yeh khud chote letters me link bana dega (jaise{" "}
+            <code>gold-balloons-birthday-card</code>).
+          </li>
+          <li>
+            <strong>Category:</strong> Sahi category select karen — maslan <em>Birthday Cards</em>,{" "}
+            <em>Wedding Invitations</em>, <em>Eid Cards</em>, ya agar product/business ka ad hai toh{" "}
+            <strong>Ad Banner Maker</strong> select karen.
+          </li>
+          <li>
+            <strong>Template Image (PNG, JPG, or WebP):</strong> Apni tayyar shuda PNG/JPG file
+            yahan drag karen ya <em>Upload</em> par click karke select karen.
+          </li>
+          <li>
+            <strong>Card Layout Size:</strong> Apni image ke mutabiq <em>Portrait</em>,{" "}
+            <em>Square</em> ya <em>Landscape</em> select karen.
+          </li>
+          <li>
+            <strong>Invitation template:</strong> Sirf dawat-naamay (wedding, dholki, mehndi,
+            birthday party invite) ke liye <strong>ON</strong> karen. Aam cards aur ad banners ke
+            liye OFF rehne den.
+          </li>
+          <li>
+            <strong>Custom Overlay PNG:</strong> Ise <strong>khali chhor den</strong> — photo
+            window khud cut ho jati hai!
+          </li>
+        </ul>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>STEP 3 · TAB 2</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
+          Editable Text Aur Photo Frame Lagana (&ldquo;2. Text &amp; Photo Layout&rdquo;)
+        </h2>
+        <p style={{ margin: "0 0 8px" }}>
+          Upar <strong>2. Text &amp; Photo Layout</strong> tab par click karen. Left side par aap ko
+          apni upload ki hui picture live nazar ayegi!
+        </p>
+        <ol style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            <strong>Tezi se shuru karne ke liye Quick Preset dabayen:</strong>
+            <ul style={{ marginTop: 4, marginBottom: 6 }}>
+              <li>
+                <strong>+ Classic Card</strong> — Title, Naam aur Message
+              </li>
+              <li>
+                <strong>+ Photo Frame Card</strong> — Title, Photo Box, Naam aur Message
+              </li>
+              <li>
+                <strong>+ Invitation Card</strong> — Title, Naam, Message, Date, Venue aur RSVP
+              </li>
+              <li>
+                <strong>+ Minimal Quote</strong> — Sirf Title aur Message
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Mouse se drag karke text set karen:</strong> Picture par nazar aane wale kisi
+            bhi text ko pakar kar upar/neeche jahan chaahen rakh den. Beech me laane par woh khud
+            halka sa center (50%) par snap ho jata hai.
+          </li>
+          <li>
+            <strong>Har text line ko style karen:</strong> Right side par button (
+            <code>title</code>, <code>name</code>, <code>message</code>, <code>date</code>,{" "}
+            <code>venue</code>, <code>rsvp</code>) par click karen aur set karen:
+            <ul style={{ marginTop: 4, marginBottom: 6 }}>
+              <li>
+                <strong>Default text:</strong> Sample text likhen jo visitor ko pehle nazar ayega
+                (jaise &ldquo;Happy Birthday!&rdquo;, &ldquo;Dear Sarah&rdquo;).
+              </li>
+              <li>
+                <strong>Font:</strong> <em>Playfair Display</em> (shaandaar classic),{" "}
+                <em>Inter</em> (saaf modern / ads ke liye), ya <em>Great Vibes</em> (khubsurat
+                cursive script).
+              </li>
+              <li>
+                <strong>Font size &amp; Colour:</strong> Slider se size set karen aur colour choose
+                karen. <strong>Halke (light) card par gehra (dark) colour</strong> aur{" "}
+                <strong>gehre (dark) card par white ya gold colour</strong> rakhen taake text saaf
+                parha jaye!
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Photo Frame Lagana (Agar card me photo ho):</strong>{" "}
+            <strong>Enable Photo Window</strong> par tick karen, shape choose karen (
+            <em>Rounded Rect</em>, <em>Arch</em>, <em>Circle</em>, <em>Oval</em>, <em>Heart</em>),
+            green box ko photo wali jagah drag karen aur us ke neeche-right corner par chote blue
+            handle se size chota/bara kar len.
+          </li>
+        </ol>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>STEP 4 · TAB 3</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>
+          SEO, Description Aur Tags Likhen (&ldquo;3. SEO, Description &amp; Tags&rdquo;)
+        </h2>
+        <p style={{ margin: "0 0 8px" }}>
+          Yeh maloomat Google search aur website ki search bar me aap ka card upar laane me madad
+          karti hain:
+        </p>
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            <strong>SEO Title (50–65 letters):</strong> Google par nazar aane wala title.
+            <br />
+            <em>Misal:</em> <code>Gold Balloons Birthday Card — Free Custom Template</code>
+          </li>
+          <li>
+            <strong>SEO Meta Description (120–155 letters):</strong> 1–2 line me batayen ke card
+            kaisa hai aur free HD download ho sakta hai.
+            <br />
+            <em>Misal:</em>{" "}
+            <code>
+              Personalise this gold balloons birthday card online for free. Edit the name, message
+              &amp; photo, then download in HD with no watermark.
+            </code>
+          </li>
+          <li>
+            <strong>Template Description:</strong> 2–3 aasaan jumlay jo template ke page par visitors
+            ko nazar aayen (design style aur kis mauqay ke liye best hai).
+          </li>
+          <li>
+            <strong>Search &amp; SEO Tags:</strong> Aik aik lafz likh kar <strong>Enter</strong>{" "}
+            dabayen (5 se 8 tags lagayen).
+            <br />
+            <em>Card misal:</em> <code>gold balloons</code>, <code>kids birthday</code>,{" "}
+            <code>photo birthday card</code>, <code>whatsapp wishes</code>
+            <br />
+            <em>Ad banner misal:</em> <code>product sale</code>, <code>50% off</code>,{" "}
+            <code>instagram ad</code>, <code>flash sale</code>, <code>ecommerce banner</code>
+          </li>
+          <li>
+            <strong>Image Alt Text:</strong> Aik chota jumla jis me tasveer ka bayan ho (maslan{" "}
+            <code>White birthday card with gold balloons and confetti</code>).
+          </li>
+        </ul>
+      </div>
+
+      <div style={cardBox}>
+        <span style={stepBadge}>STEP 5 · PUBLISH</span>
+        <h2 style={{ margin: "0 0 8px", fontSize: 18 }}>Aakhri Check Aur Publish!</h2>
+        <p style={{ margin: "0 0 8px" }}>
+          Publish dabane se pehle bas 10 second me yeh 5 cheezen check kar len:
+        </p>
+        <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
+          <li>Editable text PNG image ke andar likha hua na ho (sirf Tab 2 me ho).</li>
+          <li>Saari likhai saaf parhi ja rahi ho aur kinaroon ya phoolon ke upar na charh rahi ho.</li>
+          <li>Sahi Category aur sahi Layout Size (Portrait / Square / Landscape) select ho.</li>
+          <li>Agar photo card hai toh Photo Window box frame ke bilkul andar set ho.</li>
+          <li>SEO Title, Description aur 5–8 Tags bhare hue hon.</li>
+        </ul>
+        <p style={{ margin: 0 }}>
+          Ab neeche right corner par green <strong>Publish</strong> button daba den!{" "}
+          <strong>1–2 minute</strong> me website khud update ho jayegi aur aap ka naya template{" "}
+          <strong>https://quickcards.bytellia.com</strong> par live nazar aa jayega!
+        </p>
+      </div>
+
+      <div style={cardBox}>
+        <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>
+          Product Ads / Sale Banners Upload Karne Ka Khaas Tareeqa
+        </h2>
+        <p style={{ margin: "0 0 8px" }}>
+          Bilkul wohi 5 steps hain, bas Tab 1 me Category <strong>Ad Banner Maker</strong> select
+          karen aur Tab 2 me text is tarah rakhen:
+        </p>
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>
+            <code>title</code> → Bari headline (maslan: <em>MEGA SUMMER SALE</em>)
+          </li>
+          <li>
+            <code>name</code> → Discount ya product ka naam (maslan: <em>UP TO 50% OFF</em>)
+          </li>
+          <li>
+            <code>message</code> → Offer ki tafseel (maslan: <em>Sirf is weekend ke liye</em>)
+          </li>
+          <li>
+            <code>date</code> → Contact ya button text (maslan: <em>Order on WhatsApp 0300-0000000</em>)
+          </li>
+        </ul>
+      </div>
+
+      <div style={cardBox}>
+        <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>Aam Sawalaat Aur Un Ke Jawab (FAQ)</h2>
+        <p style={{ margin: "0 0 8px" }}>
+          <strong>Kya main aadha kaam save karke baad me publish kar sakta hoon?</strong>
+          <br />
+          Ji haan! Sanity aap ka kaam khud <em>Draft</em> me save karta rehta hai. Jab tak aap{" "}
+          <strong>Publish</strong> nahi dabayenge, card website par show nahi hoga.
+        </p>
+        <p style={{ margin: "0 0 8px" }}>
+          <strong>Publish daba diya, lekin website par foran kyun nazar nahi aya?</strong>
+          <br />
+          Publish dabane ke baad system aap ki PNG ko WebP me convert karke website rebuild karta
+          hai, jis me <strong>1–2 minute</strong> lagte hain. 2 minute baad website refresh karen!
+        </p>
+        <p style={{ margin: "0 0 8px" }}>
+          <strong>Agar ghalti se PNG ke andar text reh gaya ho toh kya karen?</strong>
+          <br />
+          Canva/Photoshop me text hide karke dobara blank PNG save karen, Tab 1 me image ke upar
+          three dots (⋮) par click karke <strong>Replace</strong> karen aur dobara{" "}
+          <strong>Publish</strong> daba den.
+        </p>
+        <p style={{ margin: 0 }}>
+          <strong>Publish button par laal (!) nishan kyun aa raha hai?</strong>
+          <br />
+          Iska matlab koi zaroori box khali reh gaya hai (aksar Title, Slug, Category, Image ya kam
+          az kam 1 text line). Laal highlight wala box bhar den toh Publish active ho jayega.
+        </p>
+      </div>
+    </>
+  );
+}
+
+export function UploadGuidePane() {
+  const [lang, setLang] = useState<"en" | "ur">("en");
+
+  return (
+    <div
+      style={{
+        maxWidth: 860,
+        margin: "0 auto",
+        padding: "24px 24px 64px",
+        fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        fontSize: 14.5,
+      }}
+    >
+      {/* Language Switcher */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 10,
+          padding: "10px 14px",
+          marginBottom: 20,
+          borderRadius: 10,
+          border: "1px solid rgba(128, 128, 128, 0.28)",
+          background: "rgba(15, 107, 98, 0.06)",
+        }}
+      >
+        <span style={{ fontSize: 13, fontWeight: 600 }}>
+          Select Guide Language / Zubaan Chunen:
+        </span>
+        <div style={{ display: "flex", gap: 8 }}>
+          <button
+            type="button"
+            onClick={() => setLang("en")}
+            style={{
+              padding: "6px 14px",
+              borderRadius: 999,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: "pointer",
+              border: lang === "en" ? "1px solid #0F6B62" : "1px solid rgba(128,128,128,0.4)",
+              background: lang === "en" ? "#0F6B62" : "transparent",
+              color: lang === "en" ? "#FFFFFF" : "inherit",
+            }}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang("ur")}
+            style={{
+              padding: "6px 14px",
+              borderRadius: 999,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: "pointer",
+              border: lang === "ur" ? "1px solid #0F6B62" : "1px solid rgba(128,128,128,0.4)",
+              background: lang === "ur" ? "#0F6B62" : "transparent",
+              color: lang === "ur" ? "#FFFFFF" : "inherit",
+            }}
+          >
+            Roman Urdu (Aasaan Urdu)
+          </button>
+        </div>
+      </div>
+
+      {lang === "en" ? <EnglishGuide /> : <RomanUrduGuide />}
     </div>
   );
 }
