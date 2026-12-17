@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "rea
 import {
   SORRY_LIMITS,
   SORRY_THEME_IDS,
+  createSorryIdentifier,
   encodeSorryPayload,
   type SorryPayload,
   type SorryThemeId,
@@ -36,6 +37,8 @@ export default function CreatorForm() {
   const [previewMode, setPreviewMode] = useState<PreviewMode>("plea");
   const [previewRunKey, setPreviewRunKey] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [generatedId, setGeneratedId] = useState("");
+  const [errors, setErrors] = useState<{ to?: string; from?: string; message?: string }>({});
 
   const origin = useOrigin();
   const theme = SORRY_THEMES[themeId];
@@ -54,11 +57,35 @@ export default function CreatorForm() {
   );
 
   const link = useMemo(
-    () => `${origin}/sorry/view/?d=${encodeSorryPayload(payload)}`,
-    [origin, payload],
+    () =>
+      generatedId
+        ? `${origin}/sorry/view/?id=${generatedId}&d=${encodeSorryPayload(payload)}`
+        : "",
+    [generatedId, origin, payload],
   );
 
-  const canShare = message.trim().length > 0;
+  const canShare = generatedId.length > 0;
+
+  function generateLink() {
+    const nextErrors: { to?: string; from?: string; message?: string } = {};
+    if (!to.trim()) nextErrors.to = "Please enter the receiver's name.";
+    if (!from.trim()) nextErrors.from = "Please enter your name.";
+    if (!message.trim()) nextErrors.message = "Please write an apology.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+    setGeneratedId(createSorryIdentifier());
+  }
+
+  function updateField(
+    field: "to" | "from" | "message",
+    value: string,
+  ) {
+    if (field === "to") setTo(value);
+    if (field === "from") setFrom(value);
+    if (field === "message") setMessage(value);
+    setGeneratedId("");
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
 
   async function copyLink() {
     if (!canShare) return;
@@ -97,29 +124,40 @@ export default function CreatorForm() {
     `${to.trim() ? `${to.trim()}, ` : ""}I made something for you 💌 ${link}`,
   )}`;
 
+  const customNumber = process.env.NEXT_PUBLIC_QUICKCARD_WHATSAPP_NUMBER?.trim().replace(/[^\d]/g, "");
+  const customWhatsAppHref = customNumber
+    ? `https://wa.me/${customNumber}?text=${encodeURIComponent("Hi QuickCard! I'd like to ask about a custom Sorry Page.")}`
+    : `https://wa.me/?text=${encodeURIComponent("Hi QuickCard! I'd like to ask about a custom Sorry Page.")}`;
+
   return (
     <div className="ic-creator">
-      <form className="ic-creator-form" onSubmit={(e) => e.preventDefault()}>
+      <form className="ic-creator-form" onSubmit={(e) => { e.preventDefault(); generateLink(); }}>
         <div className="ic-field-row">
           <label className="ic-field">
             <span>Their name</span>
             <input
               value={to}
               maxLength={SORRY_LIMITS.name}
-              onChange={(e) => setTo(e.target.value)}
+              onChange={(e) => updateField("to", e.target.value)}
               placeholder="e.g. Ayesha"
               autoComplete="off"
+              aria-invalid={Boolean(errors.to)}
+              aria-describedby={errors.to ? "ic-error-to" : undefined}
             />
+            {errors.to ? <small id="ic-error-to" className="ic-field-error">{errors.to}</small> : null}
           </label>
           <label className="ic-field">
             <span>Your name</span>
             <input
               value={from}
               maxLength={SORRY_LIMITS.name}
-              onChange={(e) => setFrom(e.target.value)}
+              onChange={(e) => updateField("from", e.target.value)}
               placeholder="e.g. Ali"
               autoComplete="off"
+              aria-invalid={Boolean(errors.from)}
+              aria-describedby={errors.from ? "ic-error-from" : undefined}
             />
+            {errors.from ? <small id="ic-error-from" className="ic-field-error">{errors.from}</small> : null}
           </label>
         </div>
 
@@ -134,6 +172,8 @@ export default function CreatorForm() {
                 onClick={() => {
                   setMessage(preset.message);
                   setAccept(preset.accept);
+                  setGeneratedId("");
+                  setErrors((current) => ({ ...current, message: undefined }));
                 }}
               >
                 {preset.label}
@@ -153,9 +193,12 @@ export default function CreatorForm() {
             value={message}
             maxLength={SORRY_LIMITS.message}
             rows={4}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => updateField("message", e.target.value)}
             placeholder="Say it like you mean it…"
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "ic-error-message" : undefined}
           />
+          {errors.message ? <small id="ic-error-message" className="ic-field-error">{errors.message}</small> : null}
         </label>
 
         <label className="ic-field">
@@ -169,7 +212,10 @@ export default function CreatorForm() {
             value={accept}
             maxLength={SORRY_LIMITS.accept}
             rows={2}
-            onChange={(e) => setAccept(e.target.value)}
+            onChange={(e) => {
+              setAccept(e.target.value);
+              setGeneratedId("");
+            }}
             placeholder="Thank you for forgiving me…"
           />
         </label>
@@ -189,6 +235,7 @@ export default function CreatorForm() {
                   style={{ "--ic-swatch": t.vars["--ic-accent"] } as CSSProperties}
                   onClick={() => {
                     setThemeId(id);
+                    setGeneratedId("");
                     setPreviewRunKey((k) => k + 1);
                   }}
                 >
@@ -208,9 +255,12 @@ export default function CreatorForm() {
         </div>
 
         <div className="ic-share-row">
+          <button type="submit" className="button button-primary">
+            Generate Sorry Page
+          </button>
           <button
             type="button"
-            className="button button-primary"
+            className="button button-secondary"
             onClick={copyLink}
             disabled={!canShare}
           >
@@ -241,6 +291,14 @@ export default function CreatorForm() {
             aria-disabled={!canShare}
           >
             Open Full View
+          </a>
+          <a
+            className="button button-ghost"
+            href={customWhatsAppHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Need a Custom Sorry Page?
           </a>
         </div>
         {!canShare ? (

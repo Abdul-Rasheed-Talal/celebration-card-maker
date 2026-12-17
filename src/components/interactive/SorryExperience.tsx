@@ -55,6 +55,17 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
             {payload.to ? <p className="ic-dear">Dear {payload.to},</p> : null}
             <p className="ic-message">{payload.m}</p>
             {payload.from ? <p className="ic-signoff">— {payload.from}</p> : null}
+            <div className="ic-heart" aria-label="Beating heart">♥</div>
+            <div className="ic-sorry-meter" aria-label="How sorry the sender is">
+              <div className="ic-sorry-meter-label">
+                <span>Sorry meter</span>
+                <strong>100%</strong>
+              </div>
+              <div className="ic-sorry-meter-track">
+                <span />
+              </div>
+              <p>100% Truly Sorry!</p>
+            </div>
             <PleaButtons theme={theme} onAccept={() => setStage("accepted")} />
           </div>
         ) : (

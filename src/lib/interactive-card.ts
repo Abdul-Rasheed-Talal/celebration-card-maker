@@ -40,6 +40,19 @@ export type SorryPayload = {
 
 export const SORRY_LIMITS = { name: 30, message: 220, accept: 160 } as const;
 
+export function createSorryIdentifier(): string {
+  const bytes = new Uint8Array(18);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
 /** Hard cap on the encoded string so crafted links can't stuff the URL. */
 const MAX_ENCODED_LENGTH = 1200;
 
