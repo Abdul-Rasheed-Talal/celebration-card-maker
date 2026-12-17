@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -9,6 +10,10 @@ import {
 import SorryExperience from "@/components/interactive/SorryExperience";
 
 export default function SorryViewClient() {
+  useEffect(() => {
+    document.body.classList.add("ic-view-active");
+    return () => document.body.classList.remove("ic-view-active");
+  }, []);
   const params = useSearchParams();
   const demo = params.get("demo") === "1";
   const encoded = params.get("d") ?? "";

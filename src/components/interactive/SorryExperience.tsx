@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import type { SorryPayload } from "@/lib/interactive-card";
 import { SORRY_THEMES } from "@/lib/interactive-themes";
@@ -15,12 +15,11 @@ import Celebration from "./Celebration";
 export default function SorryExperience({ payload }: { payload: SorryPayload }) {
   const theme = SORRY_THEMES[payload.t] ?? SORRY_THEMES.classic;
   const [stage, setStage] = useState<"envelope" | "plea" | "accepted">("envelope");
-  const [runKey, setRunKey] = useState(0);
 
-  const handleReplay = () => {
-    setRunKey((k) => k + 1);
-    setStage("envelope");
-  };
+  useEffect(() => {
+    document.body.classList.add("ic-view-active");
+    return () => document.body.classList.remove("ic-view-active");
+  }, []);
 
   return (
     <div
@@ -40,7 +39,7 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
           </svg>
         ))}
       </div>
-      <div className="ic-card" key={`${stage}-${runKey}`}>
+      <div className="ic-card">
         {stage === "envelope" ? (
           <Envelope
             theme={theme}
@@ -50,26 +49,14 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
           />
         ) : stage === "plea" ? (
           <div className="ic-plea-card">
-            <p className="ic-eyebrow">{theme.envelopeLabel}</p>
-            <h1>{theme.pleaHeadline}</h1>
             {payload.to ? <p className="ic-dear">Dear {payload.to},</p> : null}
             <p className="ic-message">{payload.m}</p>
-            {payload.from ? <p className="ic-signoff">— {payload.from}</p> : null}
             <div className="ic-heart" aria-label="Beating heart">♥</div>
-            <div className="ic-sorry-meter" aria-label="How sorry the sender is">
-              <div className="ic-sorry-meter-label">
-                <span>Sorry meter</span>
-                <strong>100%</strong>
-              </div>
-              <div className="ic-sorry-meter-track">
-                <span />
-              </div>
-              <p>100% Truly Sorry!</p>
-            </div>
-            <PleaButtons theme={theme} onAccept={() => setStage("accepted")} />
+            <h1>Can You Forgive Me? ❤️</h1>
+            <PleaButtons theme={theme} exact onAccept={() => setStage("accepted")} />
           </div>
         ) : (
-          <Celebration theme={theme} payload={payload} onReplay={handleReplay} />
+          <Celebration theme={theme} />
         )}
       </div>
       <p className="ic-powered">

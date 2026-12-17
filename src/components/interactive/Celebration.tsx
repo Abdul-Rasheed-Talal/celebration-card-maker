@@ -3,21 +3,15 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import confetti from "canvas-confetti";
-import type { SorryPayload } from "@/lib/interactive-card";
 import type { InteractiveTheme } from "@/lib/interactive-themes";
 
 /**
- * Accept celebration: dual confetti bursts, sender's thank-you note,
- * replay button, WhatsApp reply, and viral CTA back to creator.
+ * Accept celebration: dual confetti bursts and the viral creator CTA.
  */
 export default function Celebration({
   theme,
-  payload,
-  onReplay,
 }: {
   theme: InteractiveTheme;
-  payload: SorryPayload;
-  onReplay?: () => void;
 }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -34,13 +28,6 @@ export default function Celebration({
     return () => window.clearTimeout(t);
   }, [theme]);
 
-  const thanks =
-    payload.a.trim() ||
-    "Thank you for forgiving me. It means the world to me.";
-  const whatsappText = encodeURIComponent(
-    `Okay ${payload.from || "you"}, I accept your sorry 💛`,
-  );
-
   return (
     <div className="ic-celebration">
       <span className="ic-celebration-motif" aria-hidden="true">
@@ -48,31 +35,14 @@ export default function Celebration({
           <path d={theme.motifPath} />
         </svg>
       </span>
-      <h2>{theme.celebrateHeadline}</h2>
-      <p className="ic-celebration-thanks">{thanks}</p>
-      {payload.from ? <p className="ic-signoff">— {payload.from}</p> : null}
+      <h2>Yay! Thank You for Forgiving Me! ❤️</h2>
       <div className="ic-celebration-actions">
-        <a
-          href={`https://wa.me/?text=${whatsappText}`}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/sorry/"
           className="ic-btn ic-btn-yes"
         >
-          Reply to {payload.from || "them"} on WhatsApp
-        </a>
-        <Link href="/sorry/" className="ic-btn ic-btn-ghost">
-          Make your own sorry card
+          Create Your Own Sorry Page ❤️
         </Link>
-        <div className="ic-celebration-sublinks">
-          {onReplay ? (
-            <button type="button" className="ic-celebration-home" onClick={onReplay}>
-              Replay card ↻
-            </button>
-          ) : null}
-          <Link href="/" className="ic-celebration-home">
-            Browse free greeting cards
-          </Link>
-        </div>
       </div>
     </div>
   );

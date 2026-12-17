@@ -31,7 +31,9 @@ export default function Envelope({
 
   return (
     <div className="ic-envelope-wrap">
-      <p className="ic-envelope-label">{theme.envelopeLabel}</p>
+      <p className="ic-envelope-label">
+        {to ? `Hey ${to}! Someone has something to tell you...` : "Someone has something to tell you..."}
+      </p>
       <button
         type="button"
         className={`ic-envelope${opening ? " ic-envelope-opening" : ""}`}
