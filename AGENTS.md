@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:bytellia-design -->
+## Design: antislop + DESIGN.md (mandatory for UI/copy work)
+
+Before generating, editing, or reviewing UI, web pages, or user-facing copy
+in this repo, load `DESIGN.md` (Signal Ink direction) and the antislop
+skills in `.agents/skills/` (antislop core always; antislop-ui,
+antislop-human, antislop-layoutmobile, antislop-copywriting, antislop-code,
+antislop-pixel as the task needs). antislop is the filter, DESIGN.md is the
+direction; neither replaces the other. Installed from antislop-ai v4.1.1
+(`npx antislop-ai`); update by re-running the installer or copying the new
+skills over `.agents/skills/antislop*`, keeping DESIGN.md as-is.
+<!-- END:bytellia-design -->
