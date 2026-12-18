@@ -51,16 +51,17 @@ export default function Header({ categories }: { categories: NavCategory[] }) {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="QuickCard home" onClick={closeMenus}>
+          <Link className="brand" href="/" aria-label="QuickCards home" onClick={closeMenus}>
             <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-                <rect width="28" height="28" rx="8" fill="#0F6B62" />
-                <rect x="6" y="8" width="16" height="12" rx="1.8" fill="#FFFDF8" />
-                <path d="M6.5 9 14 15 21.5 9" stroke="#C9A227" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 48 48" width="28" height="28" fill="none" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#0A0A0A" />
+                <rect x="8" y="7" width="7" height="34" rx="2" fill="#FAFAF9" />
+                <rect x="19" y="7" width="17" height="13" rx="3" fill="#A3E635" />
+                <rect x="17" y="24" width="20" height="17" rx="3" fill="#FAFAF9" />
               </svg>
             </span>
             <span>
-              Quick<span className="brand-accent">Card</span>
+              quick<span className="brand-accent">cards</span>
             </span>
           </Link>
 

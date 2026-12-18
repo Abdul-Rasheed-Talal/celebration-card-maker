@@ -21,7 +21,7 @@ export default function GlobalError({
         }}
       >
         <main style={{ maxWidth: 480, textAlign: "center" }}>
-          <p style={{ color: "#0f6b62", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          <p style={{ color: "#0a0a0a", fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase" }}>
             QuickCard
           </p>
           <h1 style={{ fontSize: 28, margin: "8px 0 12px" }}>Something went wrong</h1>
@@ -32,7 +32,7 @@ export default function GlobalError({
             type="button"
             onClick={() => reset()}
             style={{
-              background: "#0f6b62",
+              background: "#0a0a0a",
               color: "#ffffff",
               border: 0,
               borderRadius: 10,
