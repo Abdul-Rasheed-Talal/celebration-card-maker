@@ -48,6 +48,7 @@ npm run generate:cards
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Full HTTPS production URL (used for canonical tags, sitemap, robots, JSON-LD). | Yes (Production) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Support email shown on Contact, Privacy, Terms, and Footer. | Recommended |
+| `NEXT_PUBLIC_QUICKCARD_WHATSAPP_NUMBER` | Optional QuickCard WhatsApp business number for custom Sorry Page requests (digits with country code). | Optional |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (`G-XXXXXXXXXX`). | Optional |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console meta verification token. | Optional |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Google AdSense Publisher ID (`ca-pub-xxxxxxxxxxxxxxxx`). Leave blank until approved. | After AdSense approval |

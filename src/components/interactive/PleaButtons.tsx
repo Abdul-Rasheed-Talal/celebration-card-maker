@@ -62,10 +62,12 @@ export default function PleaButtons({
   theme,
   onAccept,
   compact = false,
+  exact = false,
 }: {
   theme: InteractiveTheme;
   onAccept: () => void;
   compact?: boolean;
+  exact?: boolean;
 }) {
   const [attempts, setAttempts] = useState(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -106,10 +108,12 @@ export default function PleaButtons({
 
   return (
     <div className="ic-plea">
-      {!compact ? <MoodBadge attempts={attempts} surrendered={surrendered} /> : null}
-      <p className="ic-plea-line" aria-live="polite">
-        {theme.pleaStages[stage]}
-      </p>
+      {!compact && !exact ? <MoodBadge attempts={attempts} surrendered={surrendered} /> : null}
+      {!exact ? (
+        <p className="ic-plea-line" aria-live="polite">
+          {theme.pleaStages[stage]}
+        </p>
+      ) : null}
       <div className={`ic-plea-arena${compact ? " ic-plea-arena-compact" : ""}`} ref={arenaRef}>
         <button
           type="button"
@@ -117,7 +121,7 @@ export default function PleaButtons({
           style={{ transform: `scale(${yesScale})` }}
           onClick={onAccept}
         >
-          {theme.yesLabel}
+          {exact ? "Yes, I Forgive You ❤️" : theme.yesLabel}
         </button>
         <button
           type="button"
@@ -139,7 +143,7 @@ export default function PleaButtons({
           }
           onClick={surrendered ? onAccept : dodge}
         >
-          {noLabel}
+          {exact ? "No 😢" : noLabel}
         </button>
       </div>
     </div>

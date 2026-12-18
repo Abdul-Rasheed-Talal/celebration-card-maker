@@ -31,7 +31,9 @@ export default function Envelope({
 
   return (
     <div className="ic-envelope-wrap">
-      <p className="ic-envelope-label">{theme.envelopeLabel}</p>
+      <p className="ic-envelope-label">
+        {to ? `Hey ${to}! Someone has something to tell you...` : "Someone has something to tell you..."}
+      </p>
       <button
         type="button"
         className={`ic-envelope${opening ? " ic-envelope-opening" : ""}`}
@@ -39,6 +41,10 @@ export default function Envelope({
         aria-label={`Open your sorry card${to ? `, for ${to}` : ""}`}
       >
         <span className="ic-envelope-flap" aria-hidden="true" />
+        <span className="ic-envelope-letter" aria-hidden="true">
+          <span>For {to || "you"}</span>
+          <i>💌</i>
+        </span>
         <span className="ic-envelope-seal" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
             <path d={theme.motifPath} />
