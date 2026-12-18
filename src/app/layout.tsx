@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono, Great_Vibes, Playfair_Display } from "next/font/google";
 import CookieConsent from "@/components/layout/CookieConsent";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import NavigationProgress from "@/components/layout/NavigationProgress";
 import Analytics from "@/components/seo/Analytics";
+import EventThemeProvider from "@/components/events/EventThemeProvider";
+import { eventPrePaintScript } from "@/lib/events";
 import { getCategories } from "@/lib/api-client";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
+  display: "swap",
+});
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 const playfair = Playfair_Display({
@@ -31,7 +38,7 @@ const greatVibes = Great_Vibes({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f6b62",
+  themeColor: "#0a0a0a",
 };
 
 const siteUrl = getSiteUrl();
@@ -43,17 +50,20 @@ export const metadata: Metadata = {
     template: "%s | QuickCard",
   },
   description:
-    "Design free personalised greeting cards and animated video cards in 30 seconds. 500+ portrait, square, and widescreen templates across 25 occasions — no watermark, no sign-up.",
+    "Design free personalised greeting cards and animated video cards in 30 seconds. 600+ portrait, square, and widescreen templates across 34 occasions — no watermark, no sign-up.",
   applicationName: SITE_NAME,
   keywords: [
     "free greeting card maker",
     "personalised birthday card",
     "animated birthday video card",
+    "free wedding invitation maker",
+    "dholki invitation card maker",
+    "mehndi invitation card online",
+    "animated sorry card link",
     "photo card maker online",
     "free eid mubarak card",
     "ramadan kareem card maker",
-    "wedding card maker",
-    "thank you card creator",
+    "free ad banner maker",
     "download greeting card hd",
   ],
   alternates: {
@@ -65,7 +75,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Free Personalised Greeting Card & Video Card Maker | QuickCard",
     description:
-      "Choose from 500+ free card designs and 26 animated video cards across 25 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
+      "Choose from 600+ free card and ad banner designs and 26 animated video cards across 34 occasions, fit your photo cleanly, personalise your message, and download in HD with no watermark.",
     images: [
       {
         url: "/og-image.png",
@@ -102,8 +112,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Pass only slim nav fields (~1 KB vs ~70 KB) to client navigation components
   const navCategories = categories.map(({ slug, name, event }) => ({ slug, name, event }));
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geist.variable} ${geistMono.variable} ${playfair.variable} ${greatVibes.variable}`}>
+        {/* Sets data-event before first paint (accent colours, no flash).
+            Only touches attributes React does not manage. */}
+        <script dangerouslySetInnerHTML={{ __html: eventPrePaintScript() }} />
+        <EventThemeProvider>
         <NavigationProgress />
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -116,6 +130,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <MobileBottomNav categories={navCategories} />
         <CookieConsent />
         <Analytics />
+        </EventThemeProvider>
       </body>
     </html>
   );
