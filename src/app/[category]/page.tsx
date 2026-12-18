@@ -30,11 +30,11 @@ export async function generateMetadata({
   return {
     title: { absolute: category.title },
     description: category.description,
-    alternates: { canonical: `/${category.slug}` },
+    alternates: { canonical: `/${category.slug}/` },
     openGraph: {
       title: category.title,
       description: category.description,
-      url: `/${category.slug}`,
+      url: `/${category.slug}/`,
       ...(preview ? { images: [{ url: preview, width: 900, height: 1200, alt: category.name }] } : {}),
     },
     twitter: {
@@ -74,8 +74,18 @@ export default async function CategoryPage({
           "@type": "CollectionPage",
           name: category.name,
           description: category.description,
-          url: `${siteUrl}/${category.slug}`,
-          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
+          url: `${siteUrl}/${category.slug}/`,
+          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${siteUrl}/` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: category.name, item: `${siteUrl}/${category.slug}/` },
+          ],
         }}
       />
       <JsonLd
@@ -88,7 +98,7 @@ export default async function CategoryPage({
             "@type": "ListItem",
             position: index + 1,
             name: template.title,
-            url: `${siteUrl}/${category.slug}/${template.id}`,
+            url: `${siteUrl}/${category.slug}/${template.id}/`,
             image: `${siteUrl}${template.background}`,
           })),
         }}
@@ -108,9 +118,13 @@ export default async function CategoryPage({
       <div className="content-section category-intro">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: category.name }]} />
         <p className="eyebrow">
-          {category.slug.endsWith("-invitations")
-            ? `${templates.length} luxury invitations · Editable Date, Time, Venue & RSVP`
-            : `${templates.length} free designs · ${categoryVideos.length} animated video card${categoryVideos.length === 1 ? "" : "s"}`}
+          {category.slug === "ad-banner-maker"
+            ? `${templates.length} studio ad & product banners · 16:9, 1:1 & Stories`
+            : category.slug.endsWith("-invitations")
+              ? `${templates.length} luxury invitations · Editable Date, Time, Venue & RSVP`
+              : categoryVideos.length > 0
+                ? `${templates.length} free designs · ${categoryVideos.length} animated video card${categoryVideos.length === 1 ? "" : "s"}`
+                : `${templates.length} free personalised designs · HD download`}
         </p>
         <h1>Free {category.name} — Tap Any Design to Edit</h1>
         <p className="category-short-lead">{category.description}</p>

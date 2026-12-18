@@ -41,5 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# downloaded museum source artwork (regenerated templates live in public/templates/)
+# downloaded museum & raw ad source artwork (optimised WebP templates live in public/templates/)
 /scripts/public-domain-art/
+/scripts/ad-art/
+
+# Sanity Studio (separate package; deps installed only when deploying studio)
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/

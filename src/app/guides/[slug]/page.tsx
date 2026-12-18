@@ -24,12 +24,12 @@ export async function generateMetadata({
   return {
     title: { absolute: `${guide.title} | ${SITE_NAME}` },
     description: guide.intro,
-    alternates: { canonical: `/guides/${slug}` },
+    alternates: { canonical: `/guides/${slug}/` },
     openGraph: {
       type: "article",
       title: guide.title,
       description: guide.intro,
-      url: `/guides/${slug}`,
+      url: `/guides/${slug}/`,
     },
   };
 }
@@ -56,12 +56,23 @@ export default async function GuidePage({
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Wording Guides", item: `${siteUrl}/guides/` },
+            { "@type": "ListItem", position: 3, name: guide.title, item: `${siteUrl}/guides/${guide.slug}/` },
+          ],
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "Article",
           headline: guide.title,
           description: guide.intro,
           author: { "@type": "Organization", name: SITE_NAME },
           publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
-          mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`,
+          mainEntityOfPage: `${siteUrl}/guides/${guide.slug}/`,
         }}
       />
 

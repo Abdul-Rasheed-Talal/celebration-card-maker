@@ -3,12 +3,12 @@ export const SITE_TAGLINE = "Free Personalised Greeting Cards for Every Occasion
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return "https://quickcard.app";
+  if (!raw) return "https://quickcards.bytellia.com";
   return raw.replace(/\/+$/, "");
 }
 
 export function getContactEmail(): string {
-  return process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@quickcard.app";
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@bytellia.com";
 }
 
 export function getAdsenseClient(): string {
@@ -18,6 +18,7 @@ export function getAdsenseClient(): string {
 export type OccasionGroupKey =
   | "all"
   | "invitations"
+  | "business"
   | "celebrations"
   | "holidays"
   | "milestones"
@@ -44,6 +45,11 @@ export const OCCASION_GROUPS: {
     key: "invitations",
     label: "Invitations",
     slugs: INVITATION_SLUGS,
+  },
+  {
+    key: "business",
+    label: "Ads & Business",
+    slugs: ["ad-banner-maker"],
   },
   {
     key: "celebrations",
@@ -97,6 +103,7 @@ export const FEATURED_OCCASION_SLUGS = [
   "wedding-cards",
   "eid-cards",
   "christmas-cards",
+  "ad-banner-maker",
   "diwali-cards",
   "thank-you-cards",
   "graduation-cards",
