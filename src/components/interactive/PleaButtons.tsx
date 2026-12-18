@@ -121,7 +121,7 @@ export default function PleaButtons({
           style={{ transform: `scale(${yesScale})` }}
           onClick={onAccept}
         >
-          {exact ? "Yes, I Forgive You ❤️" : theme.yesLabel}
+          {exact ? "Yes, I Forgive You" : theme.yesLabel}
         </button>
         <button
           type="button"
@@ -143,7 +143,7 @@ export default function PleaButtons({
           }
           onClick={surrendered ? onAccept : dodge}
         >
-          {exact ? "No 😢" : noLabel}
+          {exact ? "No" : noLabel}
         </button>
       </div>
     </div>

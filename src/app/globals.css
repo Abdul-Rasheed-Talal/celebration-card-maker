@@ -4237,46 +4237,6 @@ summary {
   36% { transform: rotate(-4deg) scale(1.08); }
   48% { transform: rotate(-4deg) scale(1); }
 }
-.ic-sorry-meter {
-  max-width: 340px;
-  margin: 12px auto 16px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--ic-accent) 18%, transparent);
-  border-radius: 16px;
-  background: var(--ic-soft);
-}
-.ic-sorry-meter-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 7px;
-  font-size: 13px;
-  color: var(--ic-accent-dark);
-}
-.ic-sorry-meter-track {
-  height: 9px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ic-accent) 12%, #fff);
-}
-.ic-sorry-meter-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--ic-accent), var(--ic-gold));
-  transform-origin: left;
-  animation: ic-meter-fill 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.ic-sorry-meter p {
-  margin: 7px 0 0;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ic-accent);
-}
-@keyframes ic-meter-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
 .ic-powered { position: relative; z-index: 1; margin: 0; font-size: 13px; color: var(--muted); }
 .ic-powered a { color: var(--ic-accent); font-weight: 600; }
 
@@ -4452,7 +4412,7 @@ summary {
   position: absolute; top: 18px; right: 18px;
   width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--teal); color: #fff; font-weight: 900;
+  background: var(--signal, #a3e635); color: var(--on-signal, #101410); font-weight: 900;
   box-shadow: 0 8px 16px rgb(22 36 32 / 18%);
   animation: ic-card-in 0.35s ease both;
 }
@@ -4529,7 +4489,7 @@ summary {
 .ic-custom-button { display: block; margin: 8px 8px 4px; text-align: center; border-radius: 999px; padding: 11px 12px; background: #ece7ff; color: #5d4c92; font-size: 13px; font-weight: 800; }
 .ic-choose-button { display: flex; width: min(260px, 100%); margin: 26px auto 0; }
 .ic-simple-form { max-width: 980px; margin: 0 auto; }
-.ic-back-button { border: 0; background: transparent; color: var(--teal-dark); font-weight: 800; cursor: pointer; padding: 8px 0; margin-bottom: 12px; }
+.ic-back-button { border: 0; background: transparent; color: var(--teal-dark); font-weight: 800; cursor: pointer; padding: 12px 4px; min-height: 44px; margin-bottom: 12px; }
 .ic-simple-form-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 5vw, 56px); align-items: center; }
 .ic-simple-preview { border-radius: 24px; padding: 14px; background: var(--surface); box-shadow: var(--shadow-lg); }
 .ic-simple-preview .ic-design-preview { height: 360px; }
@@ -4665,8 +4625,7 @@ body.ic-view-active .ic-shell { min-height: 100dvh; }
   .ic-theme-row, .ic-share-row { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ic-motif, .ic-envelope, .ic-envelope-hint, .ic-btn-pulse, .ic-heart { animation: none; }
-  .ic-sorry-meter-track span { animation: none; transform: scaleX(1); }
+  .ic-motif, .ic-envelope, .ic-envelope-hint, .ic-btn-pulse, .ic-heart, .ic-mini-heart, .ic-heart-preview, .ic-mini-letter, .ic-mini-rose, .ic-mini-cute, .ic-cute-heart, .ic-mini-stars, .ic-ready-heart { animation: none; }
   .ic-envelope-letter { transition: none; }
   .ic-envelope-opening .ic-envelope-letter { transform: translateY(-38%); }
   .ic-card, .ic-celebration-motif { animation-duration: 0.01s; }

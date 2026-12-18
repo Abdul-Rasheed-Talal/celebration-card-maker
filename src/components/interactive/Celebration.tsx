@@ -35,13 +35,13 @@ export default function Celebration({
           <path d={theme.motifPath} />
         </svg>
       </span>
-      <h2>Yay! Thank You for Forgiving Me! ❤️</h2>
+      <h2>Yay! Thank You for Forgiving Me!</h2>
       <div className="ic-celebration-actions">
         <Link
           href="/sorry/"
           className="ic-btn ic-btn-yes"
         >
-          Create Your Own Sorry Page ❤️
+          Create Your Own Sorry Page
         </Link>
       </div>
     </div>
