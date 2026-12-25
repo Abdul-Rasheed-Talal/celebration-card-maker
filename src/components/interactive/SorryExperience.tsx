@@ -52,7 +52,7 @@ export default function SorryExperience({ payload }: { payload: SorryPayload }) 
             {payload.to ? <p className="ic-dear">Dear {payload.to},</p> : null}
             <p className="ic-message">{payload.m}</p>
             <div className="ic-heart" aria-label="Beating heart">♥</div>
-            <h1>Can You Forgive Me? ❤️</h1>
+            <h1>Can You Forgive Me?</h1>
             <PleaButtons theme={theme} exact onAccept={() => setStage("accepted")} />
           </div>
         ) : (

@@ -44,7 +44,7 @@ export default function CreatorForm() {
       to: to.trim(),
       from: "",
       m: message.trim(),
-      a: "Yay! Thank you for forgiving me. It means so much ❤️",
+      a: "Yay! Thank you for forgiving me. It means so much",
       t: themeId,
     }),
     [to, message, themeId],
@@ -61,7 +61,7 @@ export default function CreatorForm() {
     : `https://wa.me/?text=${encodeURIComponent("Hi QuickCard! I'd like to request a custom Sorry Page.")}`;
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `Hey! Someone has something special to tell you ❤️ Open this Sorry Page: ${link}`,
+    `Hey! Someone has something special to tell you Open this Sorry Page: ${link}`,
   )}`;
 
   function selectDesign(id: SorryThemeId) {
@@ -102,7 +102,7 @@ export default function CreatorForm() {
     return (
       <section className="ic-simple-ready" aria-live="polite">
         <span className="ic-ready-heart" aria-hidden="true">♥</span>
-        <h2>Your Sorry Page Is Ready! ❤️</h2>
+        <h2>Your Sorry Page Is Ready!</h2>
         <label className="ic-link-field">
           <span>Shareable link</span>
           <input value={link} readOnly onFocus={(event) => event.currentTarget.select()} />
@@ -250,6 +250,7 @@ export default function CreatorForm() {
             </button>
           );
         })}
+        {customNumber ? (
         <a
           className="ic-design-card ic-custom-card"
           href={customWhatsAppHref}
@@ -266,6 +267,7 @@ export default function CreatorForm() {
           </span>
           <span className="ic-custom-button">Request Custom Design</span>
         </a>
+        ) : null}
       </div>
       <button type="button" className="button button-primary ic-choose-button" onClick={continueToForm}>
         Continue
