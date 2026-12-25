@@ -33,7 +33,7 @@ export default function VideoTemplateCard({ template }: { template: VideoTemplat
           >
             <Image
               src={samplePhoto}
-              alt={`Photo preview for the ${template.title} ${template.occasion} video card template`}
+              alt=""
               fill
               sizes="(max-width: 640px) 44vw, 220px"
               style={{ objectFit: "cover" }}
