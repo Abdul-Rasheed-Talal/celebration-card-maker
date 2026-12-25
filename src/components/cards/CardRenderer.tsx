@@ -122,7 +122,7 @@ function CardRenderer({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photoSrc}
-                alt={editable ? "Your uploaded photo" : `${template.occasion} sample photo`}
+                alt={editable ? "Your uploaded photo" : `Sample photo in the ${template.title} ${template.occasion} card template`}
                 className="card-photo-image"
                 loading={eager ? "eager" : "lazy"}
                 decoding="async"
