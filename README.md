@@ -1,5 +1,7 @@
 # QuickCard — Free Personalised Greeting Card Maker
 
+> Repository: `Bytellia/celebration-card-maker` — a Bytellia product, live at [quickcards.bytellia.com](https://quickcards.bytellia.com).
+
 QuickCard is a fast, SEO-optimised, mobile-first greeting card maker built with Next.js App Router, React, TypeScript, and Tailwind CSS. It ships with **105 original, print-studio-grade card templates across 21 occasions** (4 precision photo-frame designs + 1 illustrated no-photo keepsake per occasion), **8 in-depth card wording guides**, full structured data (JSON-LD), and a browser-only card editor where user photos never leave their device.
 
 ## Key Features
